@@ -498,7 +498,7 @@ const ridge = (m, len) => {
   const jag = 0.1 * Math.sin(m * 0.42) + 0.06 * Math.sin(m * 1.05 + 1) + 0.03 * Math.sin(m * 2.6 + 2);
   return Math.max(0.12, massif + jag);
 };
-const panJS = `(function(){document.querySelectorAll('.pan').forEach(function(p){function u(){p.classList.toggle('more-left',p.scrollLeft>4);p.classList.toggle('more-right',p.scrollLeft+p.clientWidth<p.scrollWidth-4);var h=p.closest('.hero-card');if(h&&p.scrollLeft>40)h.classList.add('panned');}p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();});})();`;
+const panJS = `(function(){document.querySelectorAll('.pan').forEach(function(p){function u(){p.classList.toggle('more-left',p.scrollLeft>4);p.classList.toggle('more-right',p.scrollLeft+p.clientWidth<p.scrollWidth-4);var h=p.closest('.hero-card');if(h&&p.dataset.moved)h.classList.add('panned');}p.scrollLeft=p.scrollWidth;p.addEventListener('touchstart',function(){p.dataset.moved=1},{passive:true});p.addEventListener('wheel',function(){p.dataset.moved=1},{passive:true});p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();});})();`;
 
 // Town skylines: a small vocabulary of shapes (houses, trees, blocks, towers, water towers,
 // silos) composed per town. Stylized, not portraits of real buildings.
@@ -537,48 +537,16 @@ function skyline(name, cx, base) {
   return { d, top };
 }
 
-// Ways to draw the structures, all as lines (pick one with opts.structures):
-//  ticks: one short tick per structure below the track
-//  ties: ticks crossing the track, like crossties
-//  tally: grouped into 4-mile bins, each structure a dash stacked into a little tally
-//  clusters: ticks, with a bracket and count under each cluster
-function structureMarks(g, X, TRACK, mode) {
-  const tick = (st, y1, y2, extra = '') => `<g class="s ${st.status === 'complete' ? 'done' : 'wip'}" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(X(st.mi) - 2.5)}" y="${Math.min(y1, y2) - 2}" width="5" height="${Math.abs(y2 - y1) + 4}"/><line x1="${n1(X(st.mi))}" x2="${n1(X(st.mi))}" y1="${y1}" y2="${y2}"${extra}/></g>`;
-  const byMi = [...g.S].sort((a, b) => a.mi - b.mi);
-  if (mode === 'ties') return byMi.map((st) => tick(st, TRACK - 7, TRACK + 7)).join('');
-  if (mode === 'tally') {
-    const BIN = 4, bins = new Map();
-    for (const st of byMi) { const k = Math.floor(st.mi / BIN); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(st); }
-    let out = '';
-    for (const [k, list] of bins) {
-      const cx = X(k * BIN + BIN / 2);
-      list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'complete' ? -1 : 1));
-      list.forEach((st, i) => {
-        const y = TRACK + 9 + i * 3.4;
-        out += `<g class="s ${st.status === 'complete' ? 'done' : 'wip'}" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(cx - 7)}" y="${n1(y - 1.7)}" width="14" height="3.4"/><line x1="${n1(cx - 6)}" x2="${n1(cx + 6)}" y1="${n1(y)}" y2="${n1(y)}"/></g>`;
-      });
-    }
-    return out;
-  }
-  let out = byMi.map((st) => tick(st, TRACK + 7, TRACK + 17)).join('');
-  if (mode === 'clusters') {
-    const groups = [];
-    for (const st of byMi) {
-      const last = groups[groups.length - 1];
-      if (last && st.mi - last[last.length - 1].mi <= 2.6) last.push(st); else groups.push([st]);
-    }
-    for (const grp of groups) {
-      if (grp.length < 4) continue;
-      const a = X(grp[0].mi) - 2, b = X(grp[grp.length - 1].mi) + 2;
-      const done = grp.filter((s) => s.status === 'complete').length;
-      out += `<path class="bracket" d="M${n1(a)} ${TRACK + 21}v3H${n1(b)}v-3"/><text class="count" x="${n1((a + b) / 2)}" y="${TRACK + 35}" text-anchor="middle">${done}/${grp.length}</text>`;
-    }
-  }
-  return out;
+// Structures: one short tick per structure below the track, dark when complete, orange
+// while underway.
+function structureMarks(g, X, TRACK) {
+  return [...g.S].sort((a, b) => a.mi - b.mi).map((st) => {
+    const x = n1(X(st.mi));
+    return `<g class="s ${st.status === 'complete' ? 'done' : 'wip'}" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(X(st.mi) - 2.5)}" y="${TRACK + 5}" width="5" height="14"/><line x1="${x}" x2="${x}" y1="${TRACK + 7}" y2="${TRACK + 17}"/></g>`;
+  }).join('');
 }
 
-export function heroHorizontal(opts = {}) {
-  const mode = opts.structures || 'clusters';
+export function heroHorizontal() {
   const g = heroGeo();
   const W = 960, H = 320, x0 = 70, x1 = 890;
   const X = (mi) => x0 + (mi / g.len) * (x1 - x0);
@@ -618,8 +586,9 @@ export function heroHorizontal(opts = {}) {
   const pw = pillTxt.length * 7 + 16;
   const marker = `<g class="marker" tabindex="0" data-tip="${g.railheadTip}">
       ${g.t.laid === 0 ? `<circle class="pulse" cx="${n1(rx)}" cy="${TRACK}" r="6"/>` : ''}<circle class="dot" cx="${n1(rx)}" cy="${TRACK}" r="4.5"/>
-      <rect class="pill-bg" x="${n1(rx - pw - 8)}" y="${TRACK - 36}" width="${pw}" height="20" rx="4"/>
-      <text class="pill-txt" x="${n1(rx - pw / 2 - 8)}" y="${TRACK - 22}" text-anchor="middle">${pillTxt}</text></g>`;
+      <line class="stem" x1="${n1(rx)}" x2="${n1(rx)}" y1="${TRACK - 46}" y2="${TRACK - 6}"/>
+      <rect class="pill-bg" x="${n1(rx - pw + 12)}" y="${TRACK - 66}" width="${pw}" height="20" rx="4"/>
+      <text class="pill-txt" x="${n1(rx - pw / 2 + 12)}" y="${TRACK - 52}" text-anchor="middle">${pillTxt}</text></g>`;
 
   return `
     <div class="pan" tabindex="0" role="group" aria-label="The 119 miles under construction">
@@ -632,17 +601,14 @@ export function heroHorizontal(opts = {}) {
         ${rivers}${towns}
         ${ends}
         <line class="rail" x1="${x0}" x2="${x1}" y1="${TRACK}" y2="${TRACK}"/>
-        ${laid}${structureMarks(g, X, TRACK, mode)}${marker}
+        ${laid}${structureMarks(g, X, TRACK)}${marker}
       </svg>
     </div>
     <script>${panJS}</script>`;
 }
 
-export function heroKey(opts = {}) {
-  const mode = opts.structures || 'clusters';
-  const sample = mode === 'tally'
-    ? (cls) => `<svg viewBox="0 0 16 16"><line x1="2" x2="14" y1="8" y2="8" class="${cls}"/></svg>`
-    : (cls) => `<svg viewBox="0 0 16 16"><line x1="8" x2="8" y1="2" y2="14" class="${cls}"/></svg>`;
+export function heroKey() {
+  const sample = (cls) => `<svg viewBox="0 0 16 16"><line x1="8" x2="8" y1="2" y2="14" class="${cls}"/></svg>`;
   return `<div class="hero-key">
       <span>${sample('k-done')}Structure complete</span>
       <span>${sample('k-wip')}Structure underway</span>

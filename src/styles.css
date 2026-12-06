@@ -626,6 +626,5 @@ details.more-feed[open] summary { display: none; }
 .hero-h .beyond { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .7; }
 .hero-h .endcap { stroke: var(--text-3); stroke-width: 1.5; }
 .hero-h .s.wip line { stroke: var(--accent); opacity: 1; stroke-width: 2.4; }
-.hero-h .bracket { fill: none; stroke: var(--text-3); stroke-width: 1; }
-.hero-h .count { font-family: var(--mono); font-size: 10.5px; fill: var(--text-2); }
+.hero-h .marker .stem { stroke: var(--st-track); stroke-width: 1.2; }
 .hero-key .k-wip { stroke: var(--accent); stroke-width: 2.6; }

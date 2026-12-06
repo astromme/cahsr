@@ -83,7 +83,7 @@ function hero() {
 
   return `
   <section class="card hero-card hero-horiz" aria-labelledby="hero-h">
-    <div class="hh-head">${head}<span class="pan-hint">Scroll to follow the route →</span></div>
+    <div class="hh-head">${head}<span class="pan-hint">← Scroll to follow the route</span></div>
     <div class="hh-fig">${gfx.heroHorizontal()}</div>
     ${gfx.heroKey()}
     <div class="hero">
