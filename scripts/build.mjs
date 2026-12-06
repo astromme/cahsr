@@ -444,7 +444,8 @@ function shell({ title, description, body, current, path = '' }) {
 ${body}
 <footer class="site-footer"><div class="inner">
   <h2>Built by rail fans</h2>
-  <p>This is an <strong>unofficial fan site</strong>, not affiliated with the California High-Speed Rail Authority. Figures come from the Authority's releases and reports, the Inspector General, the Legislative Analyst's Office and news coverage; every number links to its source. <a href="${path}about.html">How this works</a> · <a href="${esc(site.repo)}">Source on GitHub</a> · Inspired by <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a></p>
+  <p>This is an <strong>unofficial fan site</strong>, not affiliated with the California High-Speed Rail Authority. Figures come from the Authority's releases and reports, the Inspector General, the Legislative Analyst's Office and news coverage; every number links to its source. <a href="${path}about.html">How this works</a> · <a href="${esc(site.repo)}">Source on GitHub</a></p>
+  <p>Other rail fan sites: <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a> (the Hudson River tunnel)</p>
   <p class="muted">Data last reviewed ${fmtDate(site.dataReviewed)} · Feeds refreshed ${fmtDate(feeds.fetchedAt || BUILT.toISOString())} · Built ${fmtDate(BUILT.toISOString())}</p>
 </div></footer>
 <script>${TIP_JS}</script>
@@ -484,7 +485,6 @@ function aboutPage() {
   <article class="card prose">
     <h2>What is this?</h2>
     <p>${esc(site.name)} is an unofficial, fan-made tracker for <strong>California High-Speed Rail</strong>, the 494-mile line planned to link San Francisco and Los Angeles/Anaheim in under three hours. It tries to answer one question at a glance: <em>how far along is it, really?</em></p>
-    <p>The idea comes from <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a>, a progress tracker for the new Hudson River rail tunnel. We wanted the same kind of at-a-glance page for California.</p>
     <p>Construction began in 2015 on 119 miles in the Central Valley. The first passenger service is planned between Merced and Bakersfield (171 miles), with the rest of the route environmentally cleared but not yet funded.</p>
 
     <h2>What we track</h2>
@@ -501,6 +501,11 @@ function aboutPage() {
 
     <h2>Not official</h2>
     <p>This site isn't affiliated with or endorsed by the California High-Speed Rail Authority or the State of California. Photos and videos are the Authority's, shown with credit.</p>
+
+    <h2>Other rail fan sites</h2>
+    <ul>
+      <li><a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a> tracks the new Hudson River rail tunnel between New Jersey and New York.</li>
+    </ul>
 
     <h2>Sources</h2>
     <ul class="sources-list">${list}</ul>
