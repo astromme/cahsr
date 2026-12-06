@@ -44,6 +44,8 @@ Good places to check:
 - Office of the Inspector General: https://hsr.ca.gov/about/office-of-the-inspector-general/
 - Legislative Analyst's Office: https://lao.ca.gov/Transportation
 
+The full list of official, press, oversight and community sources, with the RSS/JSON feeds that work from CI, is in [docs/sources.md](docs/sources.md).
+
 ## Not official
 
 Not affiliated with the California High-Speed Rail Authority. Photos and videos are the Authority's, shown with credit.
