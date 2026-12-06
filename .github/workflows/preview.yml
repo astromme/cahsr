@@ -45,11 +45,13 @@ jobs:
 
       - name: Publish preview
         if: env.CLOSED != 'true'
-        run: bash scripts/publish-pages.sh "pr-preview/pr-$PR" dist "Preview PR #$PR at ${{ github.event.pull_request.head.sha }}"
+        run: |
+          bash scripts/publish-pages.sh "pr-preview/pr-$PR" dist "Preview PR #$PR at ${{ github.event.pull_request.head.sha }}"
 
       - name: Remove preview
         if: env.CLOSED == 'true'
-        run: bash scripts/publish-pages.sh "pr-preview/pr-$PR" --remove "Remove preview for PR #$PR"
+        run: |
+          bash scripts/publish-pages.sh "pr-preview/pr-$PR" --remove "Remove preview for PR #$PR"
 
       - name: Comment preview link
         run: |
