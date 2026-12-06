@@ -4,6 +4,8 @@ An unofficial fan site tracking the progress of **California High-Speed Rail**: 
 
 Inspired by [hudson.tube](https://hudson.tube/).
 
+![HSR Watch on desktop](docs/preview-desktop.png)
+
 ## How it works
 
 - A static site with no dependencies, built by `scripts/build.mjs` from the JSON files in `data/`.
