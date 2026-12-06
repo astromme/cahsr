@@ -383,6 +383,9 @@ details.table-view summary { cursor: pointer; color: var(--text-2); }
 .feed .text { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .feed .post img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
 .feed .more { font-size: 12.5px; }
+.feed.news li { padding: 9px 0; }
+.feed.news .headline { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--text); text-decoration: none; }
+.feed.news .headline:hover { color: var(--accent-text); text-decoration: underline; }
 details.more-feed summary { cursor: pointer; font-size: 13px; color: var(--accent-text); padding-top: 10px; list-style: none; }
 details.more-feed summary::-webkit-details-marker { display: none; }
 details.more-feed[open] summary { display: none; }
