@@ -10,7 +10,9 @@ Inspired by [hudson.tube](https://hudson.tube/).
 
 - A static site with no dependencies, built by `scripts/build.mjs` from the JSON files in `data/`.
 - `scripts/fetch-feeds.mjs` pulls CHSRA's public Bluesky posts and YouTube uploads into `data/feeds.json` (no API keys). If a source is down, the last saved copy is kept.
-- A GitHub Action (`.github/workflows/deploy.yml`) refreshes the feeds, rebuilds and deploys to GitHub Pages on every push to `main` and once a day.
+- `.github/workflows/deploy.yml` refreshes the feeds, rebuilds and publishes to the `gh-pages` branch on every push to `main` and once a day.
+- `.github/workflows/preview.yml` builds every pull request to `gh-pages:/pr-preview/pr-<number>/` and comments the link on the PR; the preview is removed when the PR closes.
+- GitHub Pages setting: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
 
 ```bash
 npm run fetch   # refresh Bluesky / YouTube feeds

@@ -1,5 +1,9 @@
 name: Build and deploy
 
+# Publishes dist/ to the root of the gh-pages branch. PR previews live under
+# gh-pages:/pr-preview/ (see preview.yml) and are left untouched here.
+# Pages setting: Settings → Pages → Source: "Deploy from a branch", gh-pages, / (root).
+
 on:
   push:
     branches: [main]
@@ -8,16 +12,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: gh-pages-main
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,16 +30,10 @@ jobs:
         run: npm run fetch
       - name: Build site
         run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
