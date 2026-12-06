@@ -2,7 +2,10 @@ name: PR preview
 
 # Builds each pull request and publishes it to gh-pages:/pr-preview/pr-<number>/,
 # then comments the preview link on the PR. The preview is removed when the PR closes.
-# Works for branches in this repository (not forks).
+# Only for branches in this repository (not forks).
+#
+# Note: this repository uses SHA-256 git objects, which actions/checkout can't fetch,
+# so the workflow clones with plain git.
 
 on:
   pull_request:
@@ -18,19 +21,55 @@ concurrency:
 
 jobs:
   preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.number }}
+      CLOSED: ${{ github.event.action == 'closed' }}
+      # Build the PR branch; on close the branch may be gone, so use the default branch for the scripts.
+      REF: ${{ github.event.action == 'closed' && github.event.repository.default_branch || github.head_ref }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out
+        run: git clone --quiet --depth 1 --branch "$REF" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
       - uses: actions/setup-node@v4
-        if: github.event.action != 'closed'
+        if: env.CLOSED != 'true'
         with:
           node-version: 22
+
       - name: Build site
-        if: github.event.action != 'closed'
+        if: env.CLOSED != 'true'
         run: npm run build
-      - name: Deploy or remove preview
-        uses: rossjrw/pr-preview-action@v1
-        with:
-          source-dir: dist
-          preview-branch: gh-pages
-          umbrella-dir: pr-preview
+
+      - name: Publish preview
+        if: env.CLOSED != 'true'
+        run: bash scripts/publish-pages.sh "pr-preview/pr-$PR" dist "Preview PR #$PR at ${{ github.event.pull_request.head.sha }}"
+
+      - name: Remove preview
+        if: env.CLOSED == 'true'
+        run: bash scripts/publish-pages.sh "pr-preview/pr-$PR" --remove "Remove preview for PR #$PR"
+
+      - name: Comment preview link
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          url="https://${owner,,}.github.io/${repo}/pr-preview/pr-${PR}/"
+          sha="${{ github.event.pull_request.head.sha }}"
+          marker="<!-- pr-preview -->"
+          if [ "$CLOSED" = true ]; then
+            body="${marker}
+          **Preview removed** because the pull request was closed."
+          else
+            body="${marker}
+          **Preview:** ${url}
+
+          Built from \`${sha:0:12}\` at $(date -u '+%Y-%m-%d %H:%M UTC'). It can take a minute or two for GitHub Pages to update.
+          _Requires Settings → Pages → Source: \`gh-pages\` branch._"
+          fi
+          id="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"${marker}\"))][0].id // empty")"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -f body="$body" >/dev/null
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -f body="$body" >/dev/null
+          fi

@@ -3,6 +3,9 @@ name: Build and deploy
 # Publishes dist/ to the root of the gh-pages branch. PR previews live under
 # gh-pages:/pr-preview/ (see preview.yml) and are left untouched here.
 # Pages setting: Settings → Pages → Source: "Deploy from a branch", gh-pages, / (root).
+#
+# Note: this repository uses SHA-256 git objects, which actions/checkout can't fetch,
+# so the workflows clone with plain git.
 
 on:
   push:
@@ -21,8 +24,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out
+        run: git clone --quiet --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,9 +37,4 @@ jobs:
       - name: Build site
         run: npm run build
       - name: Publish to gh-pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: dist
-          branch: gh-pages
-          clean-exclude: pr-preview/
-          force: false
+        run: bash scripts/publish-pages.sh root dist "Deploy ${GITHUB_SHA::12} (${{ github.event_name }})"
