@@ -35,16 +35,25 @@
       "value": null,
       "status": "complete",
       "statusLabel": "Complete",
-      "sources": ["railhead"]
+      "sources": ["railhead", "railheadFactsheet"]
     },
     {
       "name": "Track & systems",
-      "scope": "Rail, overhead electrification, signals and communications for the 119 miles; options for the extensions",
+      "scope": "Rail, overhead electrification, signals and communications for the 119 miles; options for the extensions. Phased: each section gets track once its civil work is done",
       "contractor": "Kiewit / Stacy and Witbeck / Herzog JV",
       "value": "up to $3.5B",
       "status": "starting",
       "statusLabel": "Starting",
-      "sources": ["trackSystems"]
+      "sources": ["trackSystems", "trackPkg2"]
+    },
+    {
+      "name": "Track & systems: first section (work package 2)",
+      "scope": "Track and overhead wires on the ~22 mi of Construction Package 4 in Kern County, nearest the Wasco railhead. Contract targets: track laying starts by Nov 30, 2026; track done Jun 14, 2027; overhead wires done Oct 18, 2027",
+      "contractor": "Kiewit / Stacy and Witbeck / Herzog JV",
+      "value": "$260.8M",
+      "status": "starting",
+      "statusLabel": "Notice to proceed",
+      "sources": ["trackPkg2", "fresnoBeeTrack"]
     },
     {
       "name": "Trainsets",

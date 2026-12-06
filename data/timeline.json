@@ -21,10 +21,11 @@
     {
       "step": "Track, power & signals",
       "status": "active",
-      "detail": "$3.5B contract awarded Jun 2026. Materials staged at the Wasco railhead; first rail expected by end of 2026.",
+      "detail": "$3.5B contract awarded Jun 2026, phased so each section gets track once its civil work is done. First up: the ~22 miles in Kern County nearest the Wasco railhead, with track due by Jun 2027. First rail expected by end of 2026.",
       "when": "Starting now",
       "sources": [
         "trackSystems",
+        "trackPkg2",
         "fresnoBee"
       ]
     },
@@ -97,6 +98,20 @@
       "label": "New Program Delivery Partner contract award (planned; replaces five consultant contracts)",
       "sources": [
         "ceoReportOct2026"
+      ]
+    },
+    {
+      "date": "Jun 2027",
+      "label": "Track complete on the first ~22 miles, Kern County (contract target)",
+      "sources": [
+        "trackPkg2"
+      ]
+    },
+    {
+      "date": "Oct 2027",
+      "label": "Overhead wires complete on the first ~22 miles (contract target)",
+      "sources": [
+        "trackPkg2"
       ]
     },
     {

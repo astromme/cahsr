@@ -11,6 +11,25 @@ a source you have actually read. Prefer the primary document (Authority news rel
 board PDF, Inspector General report, LAO handout) over a news story about it. If a figure
 is from a secondary source, say so in the source title, like the `fresnoBee` entry.
 
+## Leave notes as you go
+
+Research is slow and the next agent starts from nothing, so write down what you learn in the
+same commit as the data change:
+
+- **Every source you read and might cite** goes in `data/sources.json`, even if only one
+  figure uses it. Mark secondary sources in the title. A source listed but not yet cited is
+  fine (it shows on the About page).
+- **New feeds, blocked sites and dead ends** go in `docs/sources.md`: what works from a
+  script, what needs a browser, what returned 403 or an empty page.
+- **Topic research** (how something works, what is still unknown, where to look next) goes
+  in a note under `docs/`, like `docs/track-installation.md`. Extend the existing note for a
+  topic rather than starting a new one; add a pointer here and in `docs/updating.md` when you
+  create one.
+- **Update notes when facts change.** If a target date passes, a gap gets filled or a
+  secondary source is replaced by the primary document, edit the note and its "as of" date
+  rather than appending a contradiction.
+- Record what you could not confirm, not just what you found, so nobody repeats the search.
+
 ## Commands
 
 ```bash
@@ -36,7 +55,9 @@ npm run dev        # build and serve at http://localhost:4321
 | `data/site.json` | Name, repo, `dataReviewed` | Bump `dataReviewed` after each full review |
 | `data/feeds.json` | Fetched automatically; do not edit by hand | `npm run fetch`, and daily in CI |
 
-`docs/updating.md` is the step-by-step playbook. `docs/sources.md` lists every source,
+`docs/updating.md` is the step-by-step playbook. `docs/track-installation.md` holds what is
+known about how and where track will be laid, and what is still unknown; extend it rather
+than searching from scratch. `docs/sources.md` lists every source,
 official and otherwise, with the feeds that work from scripts and the sites that do not.
 
 ## Things that bite

@@ -32,7 +32,7 @@ for an issue or pull request.
 | You found | Edit |
 |---|---|
 | News release with structure, guideway or jobs counts | `metrics.counters` (value, display, note, asOf, sources); the matching prose in `timeline.checklist` and `corridor.sections`; add to `timeline.recent` |
-| First track laid, or more track miles | `metrics.track`: `laid`, `status`, `statusTone` (`active`), `headline`, `detail`, `asOf`, `sources`; `corridor.focus` draws the laid miles from the railhead automatically |
+| First track laid, or more track miles | `metrics.track`: `laid`, `status`, `statusTone` (`active`), `headline`, `detail`, `asOf`, `sources`; `corridor.focus` draws the laid miles from the railhead automatically; the track work packages in `packages.json` and `timeline.upcoming`; background in `docs/track-installation.md` |
 | Contract awarded, completed or re-scoped | `packages.packages` (status, statusLabel, contractor, value); `corridor.sections` stage if a section moves from `procuring` to `construction`; `timeline.recent` |
 | Monthly capital outlay report | `money.spent` (value, display, asOf) |
 | Business plan (draft Feb, final May, even years) or Project Update Report (Mar, odd years) | `schedule.points` (new row), `money.segmentCost`, `money.phase1`, `metrics.service`, `timeline.upcoming`, `timeline.checklist` dates |
