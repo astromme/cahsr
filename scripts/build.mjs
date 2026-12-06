@@ -46,43 +46,52 @@ gfx.init({ esc, src, asOf, fmtDate, data: { site, sources, metrics, corridor, pa
 // ---------- sections ----------
 function hero() {
   const t = metrics.track;
-  const pct = (t.laid / t.total) * 100;
   const s = metrics.service;
   const yearsAway = s.target - BUILT.getFullYear();
-  const counters = metrics.counters.map((c) => `
-      <div class="counter">
-        <div class="label">${esc(c.label)}</div>
-        <div class="value">${esc(c.display)}${c.ofDisplay ? ` <span class="of">of ${esc(c.ofDisplay)}</span>` : ''}</div>
-        ${c.of ? `<div class="minibar" role="img" aria-label="${Math.round((c.value / c.of) * 100)}% complete"><span style="width:${((c.value / c.of) * 100).toFixed(1)}%"></span></div>` : ''}
-        <div class="sub">${esc(c.note)}</div>
-        <div class="sub">${asOf(c.asOf)} · ${src(c.sources)}</div>
-      </div>`).join('');
-  return `
-  <section class="card" aria-labelledby="hero-h">
-    <div class="hero">
-      <div>
-        <div class="hero-top">
+  // Structures: show our per-structure tally so the number matches the picture; the
+  // Authority's headline count is kept in the sources list below.
+  const tally = structures ? structures.structures.filter((x) => x.status === 'complete').length : null;
+  const stat = (c) => {
+    const isS = c.id === 'structures' && tally != null;
+    const value = isS ? String(tally) : c.display;
+    const of = isS ? String(structures.total) : c.ofDisplay;
+    const label = isS ? 'structures complete' : c.label.replace(/^\w/, (m) => m.toLowerCase());
+    return `<div class="hstat"><span class="v">${esc(value)}</span>${of ? `<span class="of"> of ${esc(of)}</span>` : ''}<span class="l">${esc(label)}</span></div>`;
+  };
+  const notes = [
+    `<li><strong>The graphic:</strong> the ${corridor.focus.to - corridor.focus.from} miles from Madera to Poplar Avenue. Each tick or dot is one major structure at its mile; rivers are placed at the viaducts that cross them. The mountains and town skylines are stylized. ${asOf(structures.asOf)} · ${src(structures.sources)}</li>`,
+    `<li><strong>Track:</strong> Contractor: ${esc(t.contractor)}. ${asOf(t.asOf)} · ${src(t.sources)}</li>`,
+    tally != null ? `<li><strong>Structures:</strong> ${tally} of ${structures.total} by our count of each structure. The Authority's headline was "${esc(structures.officialCount.display)} complete, ${structures.officialCount.underway} underway". ${src(structures.officialCount.sources)}</li>` : '',
+    ...metrics.counters.filter((c) => !(c.id === 'structures' && tally != null)).map((c) =>
+      `<li><strong>${esc(c.label)}:</strong> ${esc(c.note)}. ${asOf(c.asOf)} · ${src(c.sources)}</li>`),
+    `<li><strong>First passengers:</strong> ${esc(s.officialLabel)}, ${esc(s.segment)}. ${esc(s.riskLabel)} ${esc(s.risk)}. ${src(s.sources)}</li>`,
+  ].join('');
+  const head = `<div class="hero-top">
           <p class="eyebrow" id="hero-h">Track laid · Merced – Bakersfield</p>
           <span class="pill ${esc(t.statusTone)}">${esc(t.status)}</span>
-        </div>
-        <div class="hero-number"><span class="big">${t.laid}</span><span class="of">of <strong>${t.total}</strong> ${esc(t.unit)} of mainline track</span></div>
-        <h1>${esc(t.headline)}</h1>
-        <p class="lede">${esc(t.detail)}</p>
-        <div class="trackbar" role="img" aria-label="${pct.toFixed(1)}% of ${t.total} miles of track laid">
-          <div class="rail"><div class="fill" style="width:${pct}%"></div>${t.laid === 0 ? '<div class="start"></div>' : ''}</div>
-          <div class="scale"><span>${pct.toFixed(1)}%</span><span>${t.total} mi</span></div>
-        </div>
-        <p class="small muted">Contractor: ${esc(t.contractor)} · ${asOf(t.asOf)} · ${src(t.sources)}</p>
-      </div>
-      <aside class="service-tile" aria-label="Passenger service target">
+        </div>`;
+  const number = `<div class="hero-number"><span class="big">${t.laid}</span><span class="of">of <strong>${t.total}</strong> ${esc(t.unit)} of mainline track</span></div>
+        <p class="lede">${esc(t.detail)}</p>`;
+  const service = `<aside class="service-tile" aria-label="Passenger service target">
         <p class="eyebrow">First passengers</p>
         <div class="year">${s.target}</div>
-        <div class="small muted">${esc(s.officialLabel)}, ${esc(s.segment)} · about ${yearsAway} years away</div>
-        <div class="risk">${esc(s.riskLabel)} <strong>${esc(s.risk)}</strong></div>
-        <div>${src(s.sources)}</div>
-      </aside>
+        <div class="small muted">${esc(s.officialLabel)} · about ${yearsAway} years away</div>
+        <div class="risk">IG: could slip to <strong>${esc(s.risk)}</strong></div>
+      </aside>`;
+  const stats = `<div class="hstats">${metrics.counters.map(stat).join('')}</div>`;
+  const about = `<details class="about-graphic hero-sources"><summary>About this graphic, dates and sources</summary><ul>${notes}</ul></details>`;
+
+  return `
+  <section class="card hero-card hero-horiz" aria-labelledby="hero-h">
+    <div class="hh-head">${head}<span class="pan-hint">← Scroll to follow the route</span></div>
+    <div class="hh-fig">${gfx.heroHorizontal()}</div>
+    ${gfx.heroKey()}
+    <div class="hero">
+      <div>${number}</div>
+      ${service}
     </div>
-    <div class="counters">${counters}</div>
+    ${stats}
+    ${about}
   </section>`;
 }
 
