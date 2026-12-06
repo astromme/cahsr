@@ -450,7 +450,6 @@ details.more-feed[open] summary { display: none; }
 .camap { width: 100%; height: auto; display: block; }
 .camap text { font-family: var(--sans); fill: var(--text); }
 .camap .state { fill: var(--land); stroke: var(--land-edge); stroke-width: 1; stroke-linejoin: round; }
-.camap .ocean { font-size: 10px; letter-spacing: .2em; fill: var(--text-3); font-weight: 600; }
 .camap .route { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .camap .hit { fill: none; stroke: transparent; stroke-width: 16; }
 .camap .sec:hover .route, .camap .sec:focus .route { filter: brightness(1.12); }
