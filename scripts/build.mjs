@@ -1,5 +1,6 @@
 // Builds the static site into dist/ from data/*.json. No dependencies.
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import * as gfx from './graphics.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -8,9 +9,10 @@ const load = async (name, fallback) => {
   catch (e) { if (fallback !== undefined) return fallback; throw e; }
 };
 
-const [site, sources, metrics, corridor, packages, money, schedule, oig, timeline, feeds] = await Promise.all([
+const [site, sources, metrics, corridor, packages, money, schedule, oig, timeline, feeds, route, structures, systems, service] = await Promise.all([
   load('site'), load('sources'), load('metrics'), load('corridor'), load('packages'),
   load('money'), load('schedule'), load('oig'), load('timeline'), load('feeds', {}),
+  load('route'), load('structures', null), load('systems', null), load('service', null),
 ]);
 for (const k of ['bluesky', 'youtube', 'videos', 'news']) feeds[k] ||= [];
 
@@ -39,6 +41,7 @@ function src(ids, { label = 'Source' } = {}) {
   return ids.length > 1 ? `<span class="src">Sources: ${links.join(', ')}</span>` : `<span class="src">${links[0]}</span>`;
 }
 const asOf = (iso) => `<span class="asof">as of ${fmtDate(iso)}</span>`;
+gfx.init({ esc, src, asOf, fmtDate, data: { site, sources, metrics, corridor, packages, money, schedule, oig, timeline, route, structures, systems, service } });
 
 // ---------- sections ----------
 function hero() {
@@ -163,7 +166,8 @@ function corridorDiagram() {
       <div><p class="eyebrow">The route</p><h2 id="corr-h">San Francisco to Los Angeles/Anaheim</h2></div>
       <span class="scroll-hint">Scroll sideways →</span>
     </div>
-    <div class="legend">${legend}</div>
+    ${gfx.profile()}
+    <h3 class="subhead">Schematic, with the 119 miles zoomed</h3>
     <div class="scroll-x">
       <svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="corr-desc">
         <desc id="corr-desc">Schematic of the 494-mile Phase 1 route. San Francisco to San Jose shares Caltrain's electrified tracks. The 119 miles from Madera to Poplar Avenue are under construction, the Merced and Bakersfield extensions are in design and procurement, and all other sections are environmentally cleared but not funded. ${laidMi} miles of track have been laid.</desc>
@@ -180,6 +184,7 @@ function corridorDiagram() {
       </svg>
     </div>
     <p class="note">${esc(corridor.note)} Hover or tap a section for details. ${src(['oct29', 'nov12'])}</p>
+    ${gfx.structuresStrip()}
   </section>`;
 }
 
@@ -235,9 +240,10 @@ function moneySection() {
     <div class="card-head"><div><p class="eyebrow">Money</p><h2 id="money-h">What it costs and who pays</h2></div></div>
     <div class="stat-row">
       <div class="stat"><div class="label">${esc(m.spent.label)}</div><div class="value">${esc(m.spent.display)}</div><div class="sub">${asOf(m.spent.asOf)} · ${src(m.spent.sources)}</div></div>
-      <div class="stat"><div class="label">${esc(m.segmentCost.label)}</div><div class="value">${esc(m.segmentCost.display)}</div><div class="sub">${esc(m.segmentCost.withFinancingLabel)}: <strong>${esc(m.segmentCost.withFinancing)}</strong>. ${src(m.segmentCost.sources)}</div></div>
+      <div class="stat"><div class="label">${esc(m.segmentCost.label)}</div><div class="value">${esc(m.segmentCost.display)}</div><div class="sub">${esc(m.segmentCost.detail)} ${src(m.segmentCost.sources)}</div></div>
       <div class="stat"><div class="label">${esc(m.phase1.label)}</div><div class="value">${esc(m.phase1.rightSized)} <small>to ${esc(m.phase1.full)}</small></div><div class="sub">${esc(m.phase1.detail)} ${src(m.phase1.sources)}</div></div>
     </div>
+    ${gfx.costLadder()}
 
     <h3 class="subhead">${esc(m.gap.title)}</h3>
     <div class="legend">${gapLegend}</div>
@@ -246,11 +252,12 @@ function moneySection() {
       <div class="axis"><span></span><div class="ticks">${ticks}</div></div>
     </div>
     <p class="note">${esc(m.gap.note)} ${src(m.gap.sources)}</p>
+    ${gfx.cashRunway()}
 
     <h3 class="subhead">${esc(m.sourcesOfFunds.title)}</h3>
     <div class="funds">${funds}</div>
 
-    <h3 class="subhead">${esc(m.federal.title)}</h3>
+    ${gfx.grantFlow()}
     <ul class="fedlist">${fed}</ul>
     <p class="note">${src(m.federal.sources)}</p>
   </section>`;
@@ -409,6 +416,7 @@ function sidebar() {
       ${posts.length > 5 ? `<details class="more-feed"><summary>Show more updates</summary><ul class="feed">${posts.slice(5).join('')}</ul></details>` : ''}
     </section>` : '';
   return `
+    ${gfx.caMap()}
     <section class="card" aria-labelledby="up-h">
       <div class="card-head"><h2 class="eyebrow" id="up-h">Upcoming milestones</h2></div>
       <ul class="miles">${up}</ul>
@@ -478,7 +486,9 @@ function homePage() {
     <div class="main-col">
       ${hero()}
       ${corridorDiagram()}
+      ${gfx.layersCard()}
       ${checklist()}
+      ${gfx.serviceCard()}
       ${moneySection()}
       ${igSection()}
       ${scheduleChart()}
@@ -508,13 +518,14 @@ function aboutPage() {
     <h2>What we track</h2>
     <ul>
       <li><strong>Track laid</strong> is the headline number. Civil works (the bridges, viaducts and roadbed) are mostly done; laying rail is the next big phase and the clearest sign of progress over the next few years.</li>
-      <li><strong>Structures, guideway and jobs</strong> come from the Authority's construction updates.</li>
+      <li><strong>Structures, guideway and jobs</strong> come from the Authority's construction updates. The structures strip lists every one of the 92 major structures the Authority counts, from its monthly Central Valley Status Report.</li>
+      <li><strong>The route graphics</strong> (the elevation profile, the map, the cross-section) are drawn by hand from the Authority's environmental documents and fact sheets. They are schematic: elevations are exaggerated, alignments simplified, and tunnels placed approximately.</li>
       <li><strong>Money and risks</strong> come from the Authority's business plans, its independent Inspector General and the Legislative Analyst's Office. We summarize warnings as written and link to the original reports, including the Authority's responses.</li>
       <li><strong>Schedule history</strong> compares the first passenger-service date promised in each plan.</li>
     </ul>
 
     <h2>How it's updated</h2>
-    <p>The Authority's posts, photos and videos refresh automatically every day from its public Bluesky and YouTube accounts. The "In the news" list comes from Google News and from the high-speed rail feeds of Streetsblog California, KVPR and Fresnoland; the independent videos come from YouTube channels that follow the project. None of that is edited by hand, so expect the occasional opinion piece or aggregator. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The route diagram is drawn by hand and is schematic, not a map.</p>
+    <p>The Authority's posts, photos and videos refresh automatically every day from its public Bluesky and YouTube accounts. The "In the news" list comes from Google News and from the high-speed rail feeds of Streetsblog California, KVPR and Fresnoland; the independent videos come from YouTube channels that follow the project. None of that is edited by hand, so expect the occasional opinion piece or aggregator. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The diagrams are drawn by hand and are schematic, not maps or engineering drawings.</p>
     <p>The full list of places we check, official and otherwise, is in <a href="${esc(site.repo)}/blob/main/docs/sources.md">docs/sources.md</a> in the repository.</p>
     <p>Spotted something out of date or wrong? <a href="${esc(site.repo)}/issues">Open an issue</a> with a link to the source.</p>
 

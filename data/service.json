@@ -1,0 +1,70 @@
+{
+  "trainsets": {
+    "ordered": 3,
+    "delivered": 0,
+    "options": 19,
+    "maker": "Siemens Mobility",
+    "model": "American Pioneer 220 (Velaro Novo)",
+    "speed": "220 mph",
+    "value": "$772M contract cap",
+    "detail": "Seven-car, 450-seat trainsets built in Germany, for testing and the first service, with options for up to 19 more at $62M each and ten years of maintenance.",
+    "milestones": [
+      {
+        "date": "Oct 2026",
+        "label": "Contract approved",
+        "done": true
+      },
+      {
+        "date": "2027–29",
+        "label": "Built in Germany, milestone payments"
+      },
+      {
+        "date": "Early 2030",
+        "label": "Delivered for testing in the Central Valley (Feb 2030 at the latest)"
+      },
+      {
+        "date": "2033",
+        "label": "Passenger service (target)"
+      }
+    ],
+    "asOf": "2026-10-29",
+    "sources": [
+      "oct29",
+      "trainsetMemo",
+      "trainsetsDeck"
+    ]
+  },
+  "trip": {
+    "title": "Merced to Bakersfield, 171 miles",
+    "note": "High-speed times are from the Authority's service timetable for the 2024 plan (about 50 minutes non-stop). Amtrak is the current San Joaquins schedule. Driving is the Authority's estimate for a 5 pm weekday trip.",
+    "modes": [
+      {
+        "label": "High-speed rail with stops, planned",
+        "minutes": 71,
+        "display": "~1 h 10 min",
+        "hsr": true,
+        "sources": [
+          "ridership2024",
+          "bp2026"
+        ]
+      },
+      {
+        "label": "Amtrak San Joaquins today",
+        "minutes": 195,
+        "display": "~3 h 15 min",
+        "sources": [
+          "amtrakSJ"
+        ]
+      },
+      {
+        "label": "Driving on CA-99",
+        "minutes": 170,
+        "display": "~2 h 50 min",
+        "sources": [
+          "bp2026"
+        ]
+      }
+    ],
+    "frequency": "Eight trains a day each way planned at opening"
+  }
+}

@@ -4,35 +4,66 @@
     "display": "~$15.9B",
     "label": "Spent to date, all sources",
     "asOf": "2026-08-31",
-    "sources": ["spending"]
+    "sources": [
+      "spending"
+    ]
   },
   "segmentCost": {
     "value": 35.7,
     "display": "$35.7B",
     "label": "Merced – Bakersfield cost estimate",
-    "detail": "Scaled-back scope: shorter route, temporary Bakersfield terminal, relocated Merced station.",
-    "withFinancing": "$47.7B",
-    "withFinancingLabel": "Inspector General, including financing and settlement costs the plan leaves out",
-    "sources": ["bp2026", "oig2026"]
+    "detail": "Scaled-back scope: shorter route, mostly single track, temporary Bakersfield terminal, relocated Merced station.",
+    "oigAllIn": "$42–45B",
+    "oigAllInValue": 43.8,
+    "oigAllInLabel": "Inspector General, adding contingency, interest and the Shafter extension the plan leaves out",
+    "fullScope": "$47.7B",
+    "fullScopeValue": 47.7,
+    "fullScopeLabel": "Full 171-mile, double-track segment the 2022 law (SB 198) requires",
+    "sources": [
+      "bp2026",
+      "oig2026"
+    ]
   },
   "phase1": {
     "rightSized": "$126B",
     "full": "$231B",
     "label": "San Francisco – Los Angeles/Anaheim (Phase 1)",
     "detail": "The 2026 plan re-estimated the original scope at $231B and proposes a \"right-sized\" $126B version that shares more track with other railroads.",
-    "sources": ["bp2026", "ktvuCost"]
+    "sources": [
+      "bp2026",
+      "ktvuCost"
+    ],
+    "rightSizedValue": 126,
+    "fullValue": 231
   },
   "gap": {
     "title": "Merced – Bakersfield: available vs needed, through 2045",
     "note": "Legislative Analyst's Office reading of the Draft 2026 Business Plan. \"Available\" counts future cap-and-invest revenue through 2045, not cash on hand. For the full 171-mile segment the LAO says costs are likely a few billion more.",
     "bars": [
-      { "label": "Available", "value": 39, "display": "~$39B" },
-      { "label": "Needed", "value": 40, "display": "~$40B", "parts": [
-        { "label": "Construction", "value": 36 },
-        { "label": "Borrowing costs", "value": 4 }
-      ] }
+      {
+        "label": "Available",
+        "value": 39,
+        "display": "~$39B"
+      },
+      {
+        "label": "Needed",
+        "value": 40,
+        "display": "~$40B",
+        "parts": [
+          {
+            "label": "Construction",
+            "value": 36
+          },
+          {
+            "label": "Borrowing costs",
+            "value": 4
+          }
+        ]
+      }
     ],
-    "sources": ["lao2026"]
+    "sources": [
+      "lao2026"
+    ]
   },
   "sourcesOfFunds": {
     "title": "Where the money comes from",
@@ -42,34 +73,288 @@
         "amount": "~$9B for HSR",
         "status": "Mostly spent",
         "detail": "Voter-approved in 2008 ($9.95B total, of which ~$950M for connecting rail). The last of it was appropriated in 2022-23.",
-        "sources": ["laoOversight2026"]
+        "sources": [
+          "laoOversight2026"
+        ]
       },
       {
         "name": "State cap-and-invest",
         "amount": "$1B / year to 2045",
         "status": "The main funding source",
         "detail": "About $8.2B received through Nov 2025. A 2025 law (SB 840 / AB 1207) guarantees $1B a year from 2026 through 2045, about $20B more. The LAO warns the revenue can be volatile.",
-        "sources": ["sb840", "draftBp2026", "laoOversight2026"]
+        "sources": [
+          "sb840",
+          "draftBp2026",
+          "laoOversight2026"
+        ]
       },
       {
         "name": "Federal grants",
         "amount": "$2.55B kept",
         "status": "~$4B cancelled",
         "detail": "The 2009 stimulus grant ($2.55B) was spent long ago. In July 2025 the federal government terminated two grants worth about $4B ($929M and $3.07B). California sued, then dropped the case in Dec 2025, and Congress rescinded the $929M in Feb 2026.",
-        "sources": ["fraTermination", "usaspendingFsp", "lawsuitDropped"]
+        "sources": [
+          "fraTermination",
+          "usaspendingFsp",
+          "lawsuitDropped"
+        ]
       }
     ]
   },
   "federal": {
     "title": "Federal money: awarded, then withdrawn",
     "events": [
-      { "date": "2010", "label": "Stimulus (ARRA) grant", "amount": 2.55, "kind": "award", "detail": "Spent on Central Valley construction by 2017; not affected by later cuts." },
-      { "date": "2010", "label": "FY10 grant", "amount": 0.93, "kind": "award", "detail": "Cancelled in 2019, restored in 2021." },
-      { "date": "Dec 2023", "label": "Federal-State Partnership grant", "amount": 3.07, "kind": "award", "detail": "The largest federal award, for track, stations and trainsets." },
-      { "date": "Jul 2025", "label": "Both grants terminated", "amount": -4.0, "kind": "cut", "detail": "After a compliance review found the Authority in default. Only ~$1.4M of the $3.07B grant had been spent." },
-      { "date": "Aug 2025", "label": "$175M more withdrawn", "amount": -0.18, "kind": "cut", "detail": "Four smaller awards, including the Madera station and Le Grand overcrossing." },
-      { "date": "Feb 2026", "label": "$929M rescinded by Congress", "amount": 0, "display": "", "kind": "info", "detail": "Made the FY10 grant cancellation permanent." }
+      {
+        "date": "2010",
+        "label": "Stimulus (ARRA) grant",
+        "amount": 2.55,
+        "kind": "award",
+        "detail": "Spent on Central Valley construction by 2017; not affected by later cuts.",
+        "short": "Stimulus (ARRA)"
+      },
+      {
+        "date": "2010",
+        "label": "FY10 grant",
+        "amount": 0.93,
+        "kind": "award",
+        "detail": "Cancelled in 2019, restored in 2021.",
+        "short": "FY10 grant"
+      },
+      {
+        "date": "Dec 2023",
+        "label": "Federal-State Partnership grant",
+        "amount": 3.07,
+        "kind": "award",
+        "detail": "The largest federal award, for track, stations and trainsets.",
+        "short": "Fed-State grant"
+      },
+      {
+        "date": "2022–24",
+        "label": "Four smaller grants",
+        "amount": 0.18,
+        "kind": "award",
+        "detail": "For the Madera station, the Le Grand overcrossing and other work.",
+        "short": "Smaller grants"
+      },
+      {
+        "date": "Jul 2025",
+        "label": "Both grants terminated",
+        "amount": -4.0,
+        "kind": "cut",
+        "detail": "After a compliance review found the Authority in default. Only ~$1.4M of the $3.07B grant had been spent.",
+        "short": "Terminated"
+      },
+      {
+        "date": "Aug 2025",
+        "label": "$175M more withdrawn",
+        "amount": -0.18,
+        "kind": "cut",
+        "detail": "Four smaller awards, including the Madera station and Le Grand overcrossing.",
+        "short": "Withdrawn"
+      },
+      {
+        "date": "Feb 2026",
+        "label": "$929M rescinded by Congress",
+        "amount": 0,
+        "display": "",
+        "kind": "info",
+        "detail": "Made the FY10 grant cancellation permanent.",
+        "short": "Rescinded"
+      }
     ],
-    "sources": ["fraTermination", "usaspendingFsp", "lawsuitDropped"]
+    "sources": [
+      "fraTermination",
+      "usaspendingFsp",
+      "lawsuitDropped"
+    ]
+  },
+  "cashflow": {
+    "title": "Cash runway: money in hand vs. the spending planned",
+    "aria": "Cumulative spending rises from under $1 billion in 2014 to $15.9 billion in August 2026. The 2026 plan's spending more than doubles after that and crosses the money available, about $22 billion, around the end of 2027.",
+    "note": "Spending is the Authority's capital outlay by fiscal year. 'Money in hand' is cash at the end of August 2026 plus the state's $1B a year of cap-and-invest and the last Prop 1A bonds; it assumes no borrowing and no new federal money. Approximate: assembled from the Authority's finance reports, the 2026-27 state budget and the Inspector General's funding table.",
+    "marker": {
+      "year": 2027.96,
+      "label": "Dec 2027: cash runs out",
+      "detail": "Inspector General, July 2026: the Authority \"will exhaust its current funding resources as soon as December 2027 if it does not secure financing\", and needs to borrow up to $9.5B over five years."
+    },
+    "series": [
+      {
+        "label": "Spent",
+        "color": "var(--accent)",
+        "points": [
+          {
+            "year": 2014.5,
+            "value": 0.77,
+            "label": "FY 2013-14"
+          },
+          {
+            "year": 2015.5,
+            "value": 1.17,
+            "label": "FY 2014-15"
+          },
+          {
+            "year": 2016.5,
+            "value": 2.19,
+            "label": "FY 2015-16"
+          },
+          {
+            "year": 2017.5,
+            "value": 3.41,
+            "label": "FY 2016-17"
+          },
+          {
+            "year": 2018.5,
+            "value": 4.44,
+            "label": "FY 2017-18"
+          },
+          {
+            "year": 2019.5,
+            "value": 5.55,
+            "label": "FY 2018-19"
+          },
+          {
+            "year": 2020.5,
+            "value": 7.02,
+            "label": "FY 2019-20"
+          },
+          {
+            "year": 2021.5,
+            "value": 8.19,
+            "label": "FY 2020-21"
+          },
+          {
+            "year": 2022.5,
+            "value": 9.37,
+            "label": "FY 2021-22"
+          },
+          {
+            "year": 2023.5,
+            "value": 10.7,
+            "label": "FY 2022-23"
+          },
+          {
+            "year": 2024.5,
+            "value": 12.52,
+            "label": "FY 2023-24"
+          },
+          {
+            "year": 2025.5,
+            "value": 13.99,
+            "label": "FY 2024-25"
+          },
+          {
+            "year": 2026.5,
+            "value": 15.61,
+            "label": "FY 2025-26"
+          },
+          {
+            "year": 2026.67,
+            "value": 15.88,
+            "label": "Aug 2026"
+          }
+        ]
+      },
+      {
+        "label": "Planned spending",
+        "color": "var(--accent)",
+        "dashed": true,
+        "points": [
+          {
+            "year": 2026.67,
+            "value": 15.88,
+            "label": "Aug 2026"
+          },
+          {
+            "year": 2027.5,
+            "value": 19.27,
+            "label": "FY 2026-27",
+            "note": "Budget: $3.66B this year, more than double last year's spending"
+          },
+          {
+            "year": 2028.5,
+            "value": 22.99,
+            "label": "FY 2027-28",
+            "note": "Plan: $3.72B"
+          },
+          {
+            "year": 2029.5,
+            "value": 26.65,
+            "label": "FY 2028-29",
+            "note": "Plan: $3.66B"
+          },
+          {
+            "year": 2030.5,
+            "value": 29.99,
+            "label": "FY 2029-30",
+            "note": "Plan: $3.34B"
+          },
+          {
+            "year": 2031.5,
+            "value": 32.57,
+            "label": "FY 2030-31",
+            "note": "Plan: $2.58B"
+          },
+          {
+            "year": 2032.5,
+            "value": 34.35,
+            "label": "FY 2031-32",
+            "note": "Plan: $1.78B. Merced – Bakersfield complete"
+          }
+        ]
+      },
+      {
+        "label": "Money in hand + $1B a year",
+        "color": "var(--c1)",
+        "dashed": true,
+        "points": [
+          {
+            "year": 2026.67,
+            "value": 19.2,
+            "label": "Aug 2026",
+            "note": "$15.9B spent plus about $3.35B cash on hand"
+          },
+          {
+            "year": 2027.5,
+            "value": 20.5,
+            "label": "FY 2026-27",
+            "note": "Rest of this year's $1.46B state budget"
+          },
+          {
+            "year": 2028.5,
+            "value": 22.0,
+            "label": "FY 2027-28",
+            "note": "$1.52B: cap-and-invest plus the last Prop 1A bonds"
+          },
+          {
+            "year": 2029.5,
+            "value": 23.0,
+            "label": "FY 2028-29",
+            "note": "$1B a year of cap-and-invest"
+          },
+          {
+            "year": 2030.5,
+            "value": 24.0,
+            "label": "FY 2029-30"
+          },
+          {
+            "year": 2031.5,
+            "value": 25.0,
+            "label": "FY 2030-31"
+          },
+          {
+            "year": 2032.5,
+            "value": 26.0,
+            "label": "FY 2031-32"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "capOutlay2026",
+      "capOutlayMar2026",
+      "fundCash2026",
+      "laoSpendPlan2026",
+      "oig2026"
+    ]
   }
 }

@@ -106,5 +106,77 @@
   "caltrain": {
     "title": "CHSRA: program overview (bookend investments)",
     "url": "https://www.hsr.ca.gov/high-speed-rail-in-california/overview/"
+  },
+  "cvsr2026": {
+    "title": "CHSRA Finance & Audit Committee: Central Valley Status Report, October 2026 (data through Aug 31, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/10/FA-Central-Valley-Status-Report-October-2026-A11Y.pdf"
+  },
+  "wikiConstruction": {
+    "title": "Wikipedia: Construction of California High-Speed Rail (structure tables, citing buildhsr.com)",
+    "url": "https://en.wikipedia.org/wiki/Construction_of_California_High-Speed_Rail"
+  },
+  "aug11": {
+    "title": "CHSRA news release: Corcoran Highway grade separation, the 62nd structure (Aug 11, 2026)",
+    "url": "https://hsr.ca.gov/2026/08/11/news-release-california-high-speed-rail-completes-corcoran-highway-grade-separation-in-kings-county/"
+  },
+  "may22": {
+    "title": "CHSRA news release: Road 26, the 60th structure (May 22, 2026)",
+    "url": "https://hsr.ca.gov/2026/05/22/news-release-high-speed-rail-completes-60th-structure-with-opening-of-road-26-in-madera-county/"
+  },
+  "capOutlay2026": {
+    "title": "CHSRA Finance & Audit Committee: Capital Outlay Budget and Expenditure Report, October 2026 (data through Aug 31, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/10/FA-Capital-Outlay-Budget-and-Expenditures-Report-October-2026-A11Y.pdf"
+  },
+  "capOutlayMar2026": {
+    "title": "CHSRA Finance & Audit Committee: Capital Outlay Budget and Expenditure Report, March 2026 (data through Dec 31, 2025)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/02/FA-Capital-Outlay-Budget-and-Expenditures-Report-March-2026-A11Y.pdf"
+  },
+  "fundCash2026": {
+    "title": "CHSRA Finance & Audit Committee: Funding and Cash Management Report, October 2026 (data through Aug 31, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/10/FA-Funding-and-Cash-Management-Report-October-2026-A11Y.pdf"
+  },
+  "laoSpendPlan2026": {
+    "title": "Legislative Analyst's Office: The 2026-27 California Spending Plan, transportation",
+    "url": "https://lao.ca.gov/Publications/Report/5200"
+  },
+  "ridership2024": {
+    "title": "CHSRA: Ridership and Revenue Forecasting Report to the 2024 Business Plan, service timetable",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2024/04/Ridership-and-Revenue-Forecasting-Report-to-the-2024-Business-Plan-service-Timetable.pdf"
+  },
+  "amtrakSJ": {
+    "title": "Amtrak San Joaquins timetable",
+    "url": "https://content.amtrak.com/content/timetable/San%20Joaquins.pdf"
+  },
+  "trainsetMemo": {
+    "title": "CHSRA Board memo: trainsets contract award, agenda item 4 (Oct 28, 2026)",
+    "url": "https://www.railwayage.com/wp-content/uploads/2026/10/2026-10-28-Agenda-Item-4-Board-Memo-Trainsets-A11Y.pdf"
+  },
+  "senateBg2026": {
+    "title": "Senate Transportation Committee: background paper on the 2026 Draft Business Plan (Apr 2026)",
+    "url": "https://stran.senate.ca.gov/system/files/2026-04/hsr-2026-draft-business-plan-background-paper.pdf"
+  },
+  "tunnelFact": {
+    "title": "CHSRA tunneling fact sheet (Dec 2023): 40 to 50 miles of tunnels in Phase 1",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2023/12/Tunneling-Factsheet-English.pdf"
+  },
+  "pbTunnel": {
+    "title": "CHSRA Palmdale to Burbank tunneling fact sheet (Jun 2024)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2024/06/SENER-P-B-EIRS-Tunneling-Fact-Sheet-2pgs-ver01rev05-Remediated-061124.pdf"
+  },
+  "bpStreetsblog": {
+    "title": "Streetsblog LA: Bakersfield to Palmdale section plan, 9 tunnels and 15 miles of viaduct (Mar 2020)",
+    "url": "https://la.streetsblog.org/2020/03/16/high-speed-rail-central-valley-director-diana-gomez-on-bakersfield-palmdale-section-plan"
+  },
+  "wikiRoute": {
+    "title": "Wikipedia: Route of California High-Speed Rail",
+    "url": "https://en.wikipedia.org/wiki/Route_of_California_High-Speed_Rail"
+  },
+  "jmEir": {
+    "title": "CHSRA San Jose to Merced Final EIR/EIS, chapter 2: alternatives and the Pacheco Pass tunnels (Feb 2022)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2022/02/Final_EIRS_JM_V1-08_CH_2_Alternatives.pdf"
+  },
+  "svcPlan2026": {
+    "title": "CHSRA Service Planning technical report to the 2026 Business Plan",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/06/26BP-Service-Planning-Tech-Report-A11Y.pdf"
   }
 }

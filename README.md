@@ -30,15 +30,32 @@ Construction counts, costs and milestones are entered by hand; check CHSRA's new
 |---|---|
 | `data/metrics.json` | Track miles laid (the headline), structures, guideway, trainsets, jobs, service target |
 | `data/corridor.json` | Route sections and their stage, stations, and the 119-mile zoom |
+| `data/route.json` | Elevation profile (terrain, mountain ranges, tunnels) and the stylized map (state outline, station coordinates) |
+| `data/structures.json` | Every major structure on the 119 miles: type, mile, package, status, completion date |
+| `data/systems.json` | The five layers built on the 119 miles: guideway, track, overhead power, signals, testing |
+| `data/service.json` | Trainsets ordered and delivered, and the Merced–Bakersfield travel-time comparison |
 | `data/timeline.json` | "What's left" checklist, upcoming milestones, recent events |
-| `data/money.json` | Spending, cost estimates, funding gap, funding sources, federal grants |
+| `data/money.json` | Spending, cost estimates, funding gap, funding sources, federal grants, and the cash-runway series |
 | `data/oig.json` | Inspector General findings |
 | `data/schedule.json` | First-service date promised in each plan |
 | `data/packages.json` | Contracts table |
 | `data/sources.json` | Every source, by id |
 | `data/site.json` | Site name, repo link, and the date the data was last reviewed |
 
-When track laying starts, update `metrics.json` → `track.laid`, `status`, `statusTone` (`pending` → `active`) and `headline`; the hero bar and the route diagram fill in automatically.
+When track laying starts, update `metrics.json` → `track.laid`, `status`, `statusTone` (`pending` → `active`) and `headline`; the hero bar, the profile's track marker and the route diagram fill in automatically. Also bump `systems.json` → the `track` layer's `done` miles.
+
+When a structure is finished, flip its `status` in `structures.json` to `complete` and set `done`; the strip and the count update. The Authority's monthly Central Valley Status Report lists every structure with its percent complete.
+
+## The graphics
+
+All drawn as inline SVG by `scripts/graphics.mjs`, in the spirit of [hudson.tube](https://hudson.tube/)'s project overview:
+
+- **Elevation profile**: side view of the whole Phase 1 route with the mountain crossings and tunnels, the 119 miles highlighted, and a track-laying marker that moves as `track.laid` grows.
+- **Stylized California map** in the sidebar, colored by stage.
+- **Structures strip**: a track chart with one symbol per structure, by type and status.
+- **Layer by layer**: a guideway cross-section next to progress bars for guideway, track, power, signals and testing.
+- **The service**: trainset silhouettes (delivered, ordered, options) and a Merced–Bakersfield travel-time comparison.
+- **Money**: the nested cost estimates, a federal-grant waterfall, and a cash-runway chart against the Inspector General's December 2027 warning.
 
 Good places to check:
 

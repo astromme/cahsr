@@ -1,0 +1,860 @@
+{
+ "note": "Elevations are from USGS and city figures; tunnel positions and lengths from the Authority's environmental documents and fact sheets. The profile is vertically exaggerated about 60 times and the alignment is simplified. Not an engineering drawing.",
+ "profile": {
+  "terrain": [
+   [
+    0,
+    10
+   ],
+   [
+    14,
+    33
+   ],
+   [
+    30,
+    50
+   ],
+   [
+    48,
+    82
+   ],
+   [
+    62,
+    140
+   ],
+   [
+    78,
+    200
+   ],
+   [
+    84,
+    320
+   ],
+   [
+    87,
+    480
+   ],
+   [
+    90,
+    800
+   ],
+   [
+    93,
+    1150
+   ],
+   [
+    96,
+    1368
+   ],
+   [
+    99,
+    1150
+   ],
+   [
+    101,
+    700
+   ],
+   [
+    104,
+    420
+   ],
+   [
+    108,
+    250
+   ],
+   [
+    112,
+    115
+   ],
+   [
+    125,
+    130
+   ],
+   [
+    138,
+    171
+   ],
+   [
+    155,
+    220
+   ],
+   [
+    170,
+    270
+   ],
+   [
+    195,
+    308
+   ],
+   [
+    215,
+    270
+   ],
+   [
+    230,
+    249
+   ],
+   [
+    260,
+    230
+   ],
+   [
+    289,
+    340
+   ],
+   [
+    307,
+    404
+   ],
+   [
+    316,
+    500
+   ],
+   [
+    324,
+    900
+   ],
+   [
+    330,
+    1500
+   ],
+   [
+    335,
+    2100
+   ],
+   [
+    340,
+    2700
+   ],
+   [
+    346,
+    3300
+   ],
+   [
+    350,
+    3970
+   ],
+   [
+    354,
+    4150
+   ],
+   [
+    358,
+    3800
+   ],
+   [
+    364,
+    3300
+   ],
+   [
+    372,
+    2900
+   ],
+   [
+    380,
+    2400
+   ],
+   [
+    390,
+    2660
+   ],
+   [
+    394,
+    3100
+   ],
+   [
+    398,
+    3600
+   ],
+   [
+    402,
+    3300
+   ],
+   [
+    405,
+    2710
+   ],
+   [
+    408,
+    3400
+   ],
+   [
+    412,
+    4800
+   ],
+   [
+    416,
+    6100
+   ],
+   [
+    420,
+    5000
+   ],
+   [
+    424,
+    2000
+   ],
+   [
+    426,
+    1100
+   ],
+   [
+    431,
+    750
+   ],
+   [
+    435,
+    607
+   ],
+   [
+    442,
+    420
+   ],
+   [
+    449,
+    290
+   ],
+   [
+    460,
+    180
+   ],
+   [
+    479,
+    157
+   ]
+  ],
+  "landforms": [
+   {
+    "label": "Diablo Range",
+    "mi": 95,
+    "ft": 2300
+   },
+   {
+    "label": "Central Valley",
+    "mi": 215,
+    "ft": 1500,
+    "detail": "Flat farmland from Merced to Bakersfield: the easiest 171 miles to build, which is why construction started here."
+   },
+   {
+    "label": "Tehachapi Mountains",
+    "mi": 338,
+    "ft": 5000
+   },
+   {
+    "label": "San Gabriel Mountains",
+    "mi": 421,
+    "ft": 6900
+   }
+  ],
+  "tunnels": [
+   {
+    "name": "Pacheco Pass tunnels",
+    "landform": "Diablo Range",
+    "miles": 15,
+    "label": "2 tunnels · 15 mi",
+    "detail": "Two tunnels under the Diablo Range: 1.6 miles near Casa de Fruta, then 13.5 miles along the north side of San Luis Reservoir, the longest single tunnel in Phase 1. Twin bores, designed for 220 mph.",
+    "spans": [
+     [
+      85,
+      87
+     ],
+     [
+      88,
+      101
+     ]
+    ]
+   },
+   {
+    "name": "Tehachapi crossing",
+    "landform": "Tehachapi Mountains",
+    "miles": 10.75,
+    "label": "9 tunnels · 10.75 mi · 15 mi of viaduct",
+    "detail": "Nine short tunnels, the longest 2.5 miles, and about 15 miles of viaducts up to 210 feet high, climbing from Bakersfield to the Antelope Valley at a 2.8% grade. The highest point on the route, around 4,000 ft, is near Tehachapi.",
+    "spans": [
+     [
+      328,
+      331
+     ],
+     [
+      334,
+      336
+     ],
+     [
+      348,
+      350
+     ],
+     [
+      352,
+      355
+     ],
+     [
+      361,
+      363
+     ]
+    ]
+   },
+   {
+    "name": "San Gabriel tunnels",
+    "landform": "San Gabriel Mountains",
+    "miles": 28,
+    "label": "4 tunnels · 28 mi",
+    "detail": "The deepest and longest tunnelling on the system: 13 miles from south Palmdale under Acton, 12 miles under the Angeles National Forest to Lake View Terrace, then a mile into an underground Burbank Airport station. The 2026 plan would instead share Metrolink's tracks and build a single shorter tunnel.",
+    "spans": [
+     [
+      391,
+      404
+     ],
+     [
+      406,
+      407
+     ],
+     [
+      408,
+      422
+     ],
+     [
+      433,
+      434
+     ]
+    ]
+   }
+  ]
+ },
+ "map": {
+  "outline": [
+   [
+    -123.23,
+    42.01
+   ],
+   [
+    -122.38,
+    42.01
+   ],
+   [
+    -121.04,
+    42.0
+   ],
+   [
+    -120.0,
+    42.0
+   ],
+   [
+    -120.0,
+    40.26
+   ],
+   [
+    -120.0,
+    39.0
+   ],
+   [
+    -118.71,
+    38.1
+   ],
+   [
+    -117.5,
+    37.22
+   ],
+   [
+    -116.54,
+    36.5
+   ],
+   [
+    -115.85,
+    35.97
+   ],
+   [
+    -114.63,
+    35.0
+   ],
+   [
+    -114.63,
+    34.88
+   ],
+   [
+    -114.47,
+    34.71
+   ],
+   [
+    -114.33,
+    34.45
+   ],
+   [
+    -114.14,
+    34.31
+   ],
+   [
+    -114.26,
+    34.17
+   ],
+   [
+    -114.42,
+    34.11
+   ],
+   [
+    -114.54,
+    33.93
+   ],
+   [
+    -114.5,
+    33.7
+   ],
+   [
+    -114.52,
+    33.55
+   ],
+   [
+    -114.73,
+    33.41
+   ],
+   [
+    -114.66,
+    33.03
+   ],
+   [
+    -114.52,
+    33.03
+   ],
+   [
+    -114.47,
+    32.84
+   ],
+   [
+    -114.52,
+    32.76
+   ],
+   [
+    -114.72,
+    32.72
+   ],
+   [
+    -116.05,
+    32.62
+   ],
+   [
+    -117.13,
+    32.54
+   ],
+   [
+    -117.25,
+    32.67
+   ],
+   [
+    -117.25,
+    32.88
+   ],
+   [
+    -117.33,
+    33.12
+   ],
+   [
+    -117.47,
+    33.3
+   ],
+   [
+    -117.78,
+    33.54
+   ],
+   [
+    -118.18,
+    33.76
+   ],
+   [
+    -118.26,
+    33.7
+   ],
+   [
+    -118.41,
+    33.74
+   ],
+   [
+    -118.39,
+    33.84
+   ],
+   [
+    -118.57,
+    34.04
+   ],
+   [
+    -118.8,
+    34.0
+   ],
+   [
+    -119.22,
+    34.15
+   ],
+   [
+    -119.28,
+    34.27
+   ],
+   [
+    -119.56,
+    34.42
+   ],
+   [
+    -119.88,
+    34.41
+   ],
+   [
+    -120.14,
+    34.48
+   ],
+   [
+    -120.47,
+    34.45
+   ],
+   [
+    -120.65,
+    34.58
+   ],
+   [
+    -120.61,
+    34.86
+   ],
+   [
+    -120.67,
+    34.9
+   ],
+   [
+    -120.63,
+    35.1
+   ],
+   [
+    -120.89,
+    35.25
+   ],
+   [
+    -120.91,
+    35.45
+   ],
+   [
+    -121.0,
+    35.46
+   ],
+   [
+    -121.17,
+    35.64
+   ],
+   [
+    -121.28,
+    35.67
+   ],
+   [
+    -121.33,
+    35.78
+   ],
+   [
+    -121.72,
+    36.2
+   ],
+   [
+    -121.9,
+    36.32
+   ],
+   [
+    -121.94,
+    36.64
+   ],
+   [
+    -121.86,
+    36.61
+   ],
+   [
+    -121.79,
+    36.8
+   ],
+   [
+    -121.93,
+    36.98
+   ],
+   [
+    -122.11,
+    36.96
+   ],
+   [
+    -122.34,
+    37.12
+   ],
+   [
+    -122.42,
+    37.24
+   ],
+   [
+    -122.4,
+    37.36
+   ],
+   [
+    -122.52,
+    37.52
+   ],
+   [
+    -122.52,
+    37.78
+   ],
+   [
+    -122.33,
+    37.78
+   ],
+   [
+    -122.41,
+    38.15
+   ],
+   [
+    -122.49,
+    38.11
+   ],
+   [
+    -122.5,
+    37.93
+   ],
+   [
+    -122.7,
+    37.89
+   ],
+   [
+    -122.94,
+    38.03
+   ],
+   [
+    -122.98,
+    38.27
+   ],
+   [
+    -123.13,
+    38.45
+   ],
+   [
+    -123.33,
+    38.57
+   ],
+   [
+    -123.44,
+    38.7
+   ],
+   [
+    -123.74,
+    38.96
+   ],
+   [
+    -123.69,
+    39.03
+   ],
+   [
+    -123.82,
+    39.37
+   ],
+   [
+    -123.76,
+    39.55
+   ],
+   [
+    -123.85,
+    39.83
+   ],
+   [
+    -124.11,
+    40.11
+   ],
+   [
+    -124.36,
+    40.26
+   ],
+   [
+    -124.41,
+    40.44
+   ],
+   [
+    -124.16,
+    40.88
+   ],
+   [
+    -124.11,
+    41.03
+   ],
+   [
+    -124.16,
+    41.14
+   ],
+   [
+    -124.07,
+    41.44
+   ],
+   [
+    -124.15,
+    41.72
+   ],
+   [
+    -124.26,
+    41.78
+   ],
+   [
+    -124.21,
+    42.0
+   ],
+   [
+    -123.23,
+    42.01
+   ]
+  ],
+  "points": {
+   "San Francisco": [
+    37.7897,
+    -122.3966
+   ],
+   "Millbrae": [
+    37.6003,
+    -122.3867
+   ],
+   "San Jose": [
+    37.33,
+    -121.903
+   ],
+   "Gilroy": [
+    37.0042,
+    -121.5667
+   ],
+   "Pacheco Pass": [
+    37.066,
+    -121.219
+   ],
+   "Los Banos": [
+    37.058,
+    -120.85
+   ],
+   "Merced": [
+    37.2688,
+    -120.4387
+   ],
+   "Chowchilla": [
+    37.117,
+    -120.267
+   ],
+   "Madera": [
+    36.9365,
+    -119.9864
+   ],
+   "Fresno": [
+    36.7331,
+    -119.7937
+   ],
+   "Kings/Tulare": [
+    36.3351,
+    -119.5923
+   ],
+   "Corcoran": [
+    36.098,
+    -119.56
+   ],
+   "Wasco": [
+    35.595,
+    -119.384
+   ],
+   "Poplar Ave": [
+    35.501,
+    -119.272
+   ],
+   "Bakersfield": [
+    35.42,
+    -119.05
+   ],
+   "Tehachapi": [
+    35.132,
+    -118.449
+   ],
+   "Lancaster": [
+    34.683,
+    -118.15
+   ],
+   "Palmdale": [
+    34.5908,
+    -118.1194
+   ],
+   "Acton": [
+    34.48,
+    -118.19
+   ],
+   "Burbank": [
+    34.2023,
+    -118.3529
+   ],
+   "Los Angeles": [
+    34.0552,
+    -118.2353
+   ],
+   "Anaheim": [
+    33.8033,
+    -117.8775
+   ],
+   "Sacramento": [
+    38.5842,
+    -121.5007
+   ],
+   "Stockton": [
+    37.95,
+    -121.29
+   ],
+   "Riverside": [
+    33.95,
+    -117.4
+   ],
+   "San Diego": [
+    32.7167,
+    -117.1694
+   ]
+  },
+  "phase1": [
+   "San Francisco",
+   "Millbrae",
+   "San Jose",
+   "Gilroy",
+   "Pacheco Pass",
+   "Los Banos",
+   "Merced",
+   "Chowchilla",
+   "Madera",
+   "Fresno",
+   "Kings/Tulare",
+   "Corcoran",
+   "Wasco",
+   "Poplar Ave",
+   "Bakersfield",
+   "Tehachapi",
+   "Lancaster",
+   "Palmdale",
+   "Acton",
+   "Burbank",
+   "Los Angeles",
+   "Anaheim"
+  ],
+  "phase2": [
+   [
+    "Merced",
+    "Stockton",
+    "Sacramento"
+   ],
+   [
+    "Los Angeles",
+    "Riverside",
+    "San Diego"
+   ]
+  ],
+  "labels": {
+   "San Francisco": "end",
+   "San Jose": "end",
+   "Merced": "start",
+   "Fresno": "start",
+   "Bakersfield": "start",
+   "Palmdale": "start",
+   "Los Angeles": "end",
+   "Anaheim": "start",
+   "Sacramento": "start",
+   "San Diego": "end"
+  }
+ },
+ "sources": [
+  "tunnelFact",
+  "pbTunnel",
+  "bpStreetsblog",
+  "wikiRoute",
+  "jmEir"
+ ]
+}
