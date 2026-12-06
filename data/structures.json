@@ -1,5 +1,5 @@
 {
- "note": "Every major structure the Authority counts on the 119 miles, from its Central Valley Status Report (October 2026, data through August 2026) updated with completions announced since. Mile positions are approximate, measured from the northern end of the construction zone near Madera. 'Complete' means all concrete work is done.",
+ "note": "Every major structure the Authority counts on the 119 miles, from its Central Valley Status Report (November 2026, data through September 2026) updated with completions announced since. Mile positions are approximate, measured from the northern end of the construction zone near Madera. 'Complete' means all concrete work is done.",
  "asOf": "2026-11-30",
  "total": 92,
  "officialCount": {
@@ -12,6 +12,7 @@
   ]
  },
  "sources": [
+  "cvsrNov2026",
   "cvsr2026",
   "nov12",
   "oct7",
@@ -206,7 +207,7 @@
    "mi": 18.5,
    "status": "underway",
    "expected": "2027-03 (expected)",
-   "note": "CVSR Aug 2026: 1%; 'Herndon HST Bridge'"
+   "note": "CVSR Sep 2026: 1%; 'Herndon HST Bridge'"
   },
   {
    "name": "Herndon Avenue UPRR Underpass",
@@ -216,7 +217,7 @@
    "mi": 18.5,
    "status": "underway",
    "expected": "2027-03 (expected)",
-   "note": "CVSR Aug 2026: 1%; 'Herndon UPRR Bridge'"
+   "note": "CVSR Sep 2026: 1%; 'Herndon UPRR Bridge'"
   },
   {
    "name": "Shaw Avenue Grade Separation",
@@ -226,7 +227,7 @@
    "mi": 19.5,
    "status": "underway",
    "expected": "2026-12-13 (expected)",
-   "note": "CVSR Aug 2026: 82%; deck poured, barriers/approaches underway Nov 2026"
+   "note": "CVSR Sep 2026: 84%; deck poured, barriers/approaches underway Nov 2026"
   },
   {
    "name": "McKinley Avenue Grade Separation",
@@ -237,7 +238,7 @@
    "status": "underway",
    "expected": "2027-03 (expected)",
    "ft": 402,
-   "note": "CVSR Aug 2026: 75%"
+   "note": "CVSR Sep 2026: 81%"
   },
   {
    "name": "Olive Avenue Grade Separation",
@@ -247,7 +248,7 @@
    "mi": 24.0,
    "status": "underway",
    "expected": "2027-07 (expected)",
-   "note": "CVSR Aug 2026: 11%"
+   "note": "CVSR Sep 2026: 11%"
   },
   {
    "name": "Belmont Avenue Grade Separation",
@@ -269,7 +270,7 @@
    "expected": "2027-09 (expected)",
    "ft": 5280,
    "landmark": true,
-   "note": "~1 mile long, 40 ft deep; CVSR Aug 2026: 82%"
+   "note": "~1 mile long, 40 ft deep; CVSR Sep 2026: 83%"
   },
   {
    "name": "Tuolumne Street Bridge",
@@ -290,7 +291,7 @@
    "mi": 26.3,
    "status": "underway",
    "expected": "2027-06 (expected)",
-   "note": "CVSR Aug 2026: 16%"
+   "note": "CVSR Sep 2026: 21%"
   },
   {
    "name": "Tulare Street Underpass",
@@ -322,7 +323,7 @@
    "status": "underway",
    "expected": "2027-05 (expected)",
    "ft": 685,
-   "note": "340 ft + 345 ft bridges; CVSR Aug 2026: 50%"
+   "note": "340 ft + 345 ft bridges; CVSR Sep 2026: 52%"
   },
   {
    "name": "Jensen Trench",
@@ -333,7 +334,7 @@
    "status": "underway",
    "expected": "2027-02 (expected)",
    "ft": 3800,
-   "note": "CVSR Aug 2026: 77%"
+   "note": "CVSR Sep 2026: 77%"
   },
   {
    "name": "Golden State Viaduct",
@@ -415,7 +416,7 @@
    "status": "underway",
    "expected": "was expected 2026-09; barriers/road work still underway Nov 2026",
    "ft": 342,
-   "note": "CVSR Aug 2026: 93% (explicit exception, not yet counted complete)"
+   "note": "CVSR Sep 2026: 93% (exception: not yet counted complete)"
   },
   {
    "name": "Floral Avenue Grade Separation",
@@ -436,7 +437,7 @@
    "status": "underway",
    "expected": "2026-11 (expected); deck done, barriers underway Nov 2026",
    "ft": 785,
-   "note": "CVSR Aug 2026: 85% (exception)"
+   "note": "CVSR Sep 2026: 87% (exception: not yet counted complete)"
   },
   {
    "name": "Mountain View Avenue Grade Separation",
@@ -458,7 +459,7 @@
    "done": "2026",
    "ft": 2200,
    "landmark": true,
-   "note": "Authority says 'spans over 2,200 ft'; Wikipedia 2,000 ft. CVSR Aug 2026: 99% (exception)"
+   "note": "Authority says 'spans over 2,200 ft'; Wikipedia 2,000 ft. CVSR Sep 2026: 99%; counted complete Sep 2026"
   },
   {
    "name": "Peach Avenue Viaduct",
@@ -509,7 +510,7 @@
    "status": "underway",
    "expected": "2027-03 (expected)",
    "ft": 249,
-   "note": "CVSR Aug 2026: 75%; one of 6 Kings River crossings"
+   "note": "CVSR Sep 2026: 75%; one of 6 Kings River crossings"
   },
   {
    "name": "Cole Slough Viaduct (Bridge)",
@@ -520,7 +521,7 @@
    "status": "complete",
    "done": "2026-08",
    "ft": 317,
-   "note": "Counted complete in CVSR Aug 2026; re-announced in 2026-11-12 release"
+   "note": "Counted complete in CVSR Aug 2026; re-announced in 2026-11-12 release; CVSR Sep 2026: 97%"
   },
   {
    "name": "Access Road agricultural underpass (Kings River area)",
@@ -530,7 +531,7 @@
    "mi": 49.5,
    "status": "complete",
    "done": "2026-08",
-   "note": "CVSR 'Access Road' (95%, counted complete Aug 2026)"
+   "note": "CVSR 'Access Road' (95%, counted complete Aug 2026); CVSR Sep 2026: 100%"
   },
   {
    "name": "Dutch John Cut Bridge",
@@ -541,7 +542,7 @@
    "status": "complete",
    "done": "2026-09",
    "ft": 669,
-   "note": "CVSR Aug 2026: 82% (exception)"
+   "note": "CVSR Sep 2026: 100%; counted complete Sep 2026"
   },
   {
    "name": "9th Avenue Viaduct",
@@ -572,7 +573,7 @@
    "expected": "Wikipedia marks complete Aug 2026; not confirmed by Authority",
    "ft": 445,
    "uncertain": true,
-   "note": "CVSR Aug 2026: 93% (explicit exception); NOT in Nov 12 2026 completion list. Status uncertain: likely substantially complete"
+   "note": "CVSR Sep 2026: 93% (exception: not yet counted complete); NOT in Nov 12 2026 completion list. Status uncertain: likely substantially complete"
   },
   {
    "name": "Dover Avenue Overcrossing",
@@ -621,7 +622,7 @@
    "mi": 57.4,
    "status": "underway",
    "expected": "2026-12 (expected)",
-   "note": "CVSR Aug 2026: 43%; deck poured Nov 2026"
+   "note": "CVSR Sep 2026: 65%; deck poured Nov 2026"
   },
   {
    "name": "Hanford Viaduct",
@@ -633,7 +634,7 @@
    "done": "2026-11",
    "ft": 6330,
    "landmark": true,
-   "note": "Largest structure on the 119 miles; 6,330 ft (Authority) / 6,333 ft (KMPH, buildhsr); 978 precast girders"
+   "note": "Largest structure on the 119 miles; 6,330 ft (Authority) / 6,333 ft (KMPH, buildhsr); 978 precast girders; CVSR Sep 2026: 95% (exception, not yet counted then); completed Nov 12, 2026"
   },
   {
    "name": "Hanford Armona Road Grade Separation",
@@ -654,7 +655,7 @@
    "status": "complete",
    "done": "2026-11",
    "ft": 450,
-   "note": "CVSR Aug 2026: 58%"
+   "note": "CVSR Sep 2026: 80%"
   },
   {
    "name": "Idaho Avenue Overcrossing",
@@ -736,7 +737,8 @@
    "mi": 70.3,
    "status": "complete",
    "done": "2026-09",
-   "ft": 660
+   "ft": 660,
+   "note": "CVSR Sep 2026: 95%"
   },
   {
    "name": "Corcoran Highway (Waukena Avenue) Overpass",
@@ -798,7 +800,7 @@
    "mi": 82.6,
    "status": "underway",
    "expected": "2026-11 (expected); deck work underway Nov 2026",
-   "note": "CVSR Aug 2026: 61%"
+   "note": "CVSR Sep 2026: 61%"
   },
   {
    "name": "Lakeland Bridge",
@@ -809,7 +811,7 @@
    "status": "complete",
    "done": "2026-08",
    "ft": 402,
-   "note": "Counted complete in CVSR Aug 2026"
+   "note": "Counted complete in CVSR Aug 2026; CVSR Sep 2026: 98%"
   },
   {
    "name": "Avenue 88 Grade Separation",
@@ -831,7 +833,7 @@
    "done": "2026-09",
    "ft": 3000,
    "landmark": true,
-   "note": "264 precast girders; CVSR Aug 2026: 93% (exception)"
+   "note": "264 precast girders; CVSR Sep 2026: 98%; counted complete Sep 2026"
   },
   {
    "name": "Stoil Spur Railroad Grade Separation",
@@ -841,7 +843,7 @@
    "mi": 90.0,
    "status": "underway",
    "expected": "2026-12 (expected); barriers underway Nov 2026",
-   "note": "CVSR Aug 2026: 60%"
+   "note": "CVSR Sep 2026: 70%"
   },
   {
    "name": "Alpaugh Bridge",
@@ -852,7 +854,7 @@
    "status": "underway",
    "expected": "Wikipedia: 'appears completed' Nov 2026 (video observation); no Authority confirmation",
    "uncertain": true,
-   "note": "CVSR Aug 2026: 60%"
+   "note": "CVSR Sep 2026: 70%"
   },
   {
    "name": "Avenue 56 Grade Separation",

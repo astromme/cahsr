@@ -86,6 +86,20 @@
       "label": "New governor takes office"
     },
     {
+      "date": "Mar 2027",
+      "label": "2027 Project Update Report; Inspector General review scheduled Jan – Mar 2027",
+      "sources": [
+        "inv08Response"
+      ]
+    },
+    {
+      "date": "May 2027",
+      "label": "New Program Delivery Partner contract award (planned; replaces five consultant contracts)",
+      "sources": [
+        "ceoReportOct2026"
+      ]
+    },
+    {
       "date": "Late 2027",
       "label": "Merced – Madera construction begins (planned)"
     },
@@ -153,9 +167,10 @@
     },
     {
       "date": "2026-09-15",
-      "label": "Inspector General: $595,600 of consultant travel not allowable; Authority to carry out only some of the fixes",
+      "label": "Inspector General: $595,600 of consultant travel not allowable. By Oct 28 the four firms committed to return $1.34M; $1.30M received",
       "sources": [
-        "oigTravel"
+        "oigTravel",
+        "ceoReportOct2026"
       ]
     },
     {
