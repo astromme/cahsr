@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T03:55:35.022Z",
+  "fetchedAt": "2026-12-06T04:44:12.057Z",
   "bluesky": [
     {
       "source": "bluesky",
@@ -733,6 +733,277 @@
       "date": "2026-06-12T17:00:31+00:00",
       "url": "https://www.youtube.com/watch?v=aRG9KLZgyy0",
       "thumb": "https://i.ytimg.com/vi/aRG9KLZgyy0/hqdefault.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "source": "youtube",
+      "id": "jOXnOLJzKZ8",
+      "title": "Stew's High Speed Rail News December 2026 | Northeast Corridor CAHSR Brightline West",
+      "date": "2026-12-03T20:40:57+00:00",
+      "url": "https://www.youtube.com/watch?v=jOXnOLJzKZ8",
+      "thumb": "https://i.ytimg.com/vi/jOXnOLJzKZ8/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "QkMqVfjoDeY",
+      "title": "New California High Speed Rail CEO Speaks!",
+      "date": "2026-11-20T20:33:50+00:00",
+      "url": "https://www.youtube.com/watch?v=QkMqVfjoDeY",
+      "thumb": "https://i.ytimg.com/vi/QkMqVfjoDeY/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "oTnfF4Mj3tk",
+      "title": "California High Speed Rail Ribbon Cutting",
+      "date": "2026-11-13T21:20:33+00:00",
+      "url": "https://www.youtube.com/watch?v=oTnfF4Mj3tk",
+      "thumb": "https://i.ytimg.com/vi/oTnfF4Mj3tk/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "DZVfzaxOTNs",
+      "title": "Lucid Stew's High Speed Rail News November 2026 | CAHSR Brightline West Northeast Corridor ILHSR",
+      "date": "2026-11-03T23:15:40+00:00",
+      "url": "https://www.youtube.com/watch?v=DZVfzaxOTNs",
+      "thumb": "https://i.ytimg.com/vi/DZVfzaxOTNs/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "ZocXg2dB3NM",
+      "title": "California High Speed Rail CEO Resigns Abruptly",
+      "date": "2026-10-30T01:02:11+00:00",
+      "url": "https://www.youtube.com/watch?v=ZocXg2dB3NM",
+      "thumb": "https://i.ytimg.com/vi/ZocXg2dB3NM/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "YRgCNV4Rotg",
+      "title": "California High Speed Rail Will Cost $11 Billion More Than You Think",
+      "date": "2026-10-28T16:56:45+00:00",
+      "url": "https://www.youtube.com/watch?v=YRgCNV4Rotg",
+      "thumb": "https://i.ytimg.com/vi/YRgCNV4Rotg/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "OEJiic4w7SQ",
+      "title": "Are California High Speed Rail Contract Bids Manipulated?",
+      "date": "2026-10-26T18:09:50+00:00",
+      "url": "https://www.youtube.com/watch?v=OEJiic4w7SQ",
+      "thumb": "https://i.ytimg.com/vi/OEJiic4w7SQ/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "9KYM53t3eAg",
+      "title": "California High Speed Rail Will Take 5 Hours",
+      "date": "2026-10-24T18:58:53+00:00",
+      "url": "https://www.youtube.com/watch?v=9KYM53t3eAg",
+      "thumb": "https://i.ytimg.com/vi/9KYM53t3eAg/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "pJcSITwDdGQ",
+      "title": "California High Speed Rail Picks New 220mph Siemens Trainset",
+      "date": "2026-10-22T21:47:04+00:00",
+      "url": "https://www.youtube.com/watch?v=pJcSITwDdGQ",
+      "thumb": "https://i.ytimg.com/vi/pJcSITwDdGQ/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "GDpZZHMvAHY",
+      "title": "California High Speed Rail Over 9,000! million dollars, L.A. to Anaheim",
+      "date": "2026-10-20T19:58:49+00:00",
+      "url": "https://www.youtube.com/watch?v=GDpZZHMvAHY",
+      "thumb": "https://i.ytimg.com/vi/GDpZZHMvAHY/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    },
+    {
+      "source": "youtube",
+      "id": "jWFZ1H3iNYs",
+      "title": "California High Speed Rail SUED!",
+      "date": "2026-10-18T21:35:16+00:00",
+      "url": "https://www.youtube.com/watch?v=jWFZ1H3iNYs",
+      "thumb": "https://i.ytimg.com/vi/jWFZ1H3iNYs/hqdefault.jpg",
+      "channel": "Lucid Stew"
+    }
+  ],
+  "news": [
+    {
+      "source": "news",
+      "title": "New appointment to High Speed Rail Authority board",
+      "outlet": "megaproject.com",
+      "date": "2026-12-04T01:08:36.000Z",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQa3lwTS03MmVRWENmV2Q5RXpNOG5vckpES2Z1RnllZnhYLVgxY3dBUkl5TndNREd3R0MybWlrWmRSRE5zcVZaZUpUVjRkNkxlcUI4TEtoaDBwQi1sZHdKbTIxU0NxRC1pUUhEWFFtLWNld3lOQWx1bVdJSVNxZElqYUt3aG9ydWUzalVlbHVyb0c?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "Siemens Mobility selected to build California's high-speed rail trainsets",
+      "outlet": "The Business Journals",
+      "date": "2026-12-01T22:59:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONGdFeEpwMXQxX3BqNktzbmU2OExYN1l1R2ZGUzNqVHY2UXpJenZmcXlJeXlZSjBaRm1ZTUQ4eTlEQmVwVko3QmhOYTlONWtwbWdfa3N3U0l3R0dza0ZKVXJGMDVMZGJEUjE0a3ZtNExKb3FVMWlqY2tvd3lqMHBjWTgyZmNCWnF5QmRoUWVFbTRRODl2SEt1Y0FjYmRfekxpVC0wZ2x3?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "Appointment To High Speed Rail Authority Board",
+      "outlet": "Mirage News",
+      "date": "2026-12-01T05:58:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQOHJwQ0F1SmVmNFN2Z3F2eFNjVFg5Tll6ZldORFlpeVR1aGd6TVdyQi1wclloLVVZRGVNcUlBMFdsOFNsbUM0bUVxYnJ1dlNHLTRnSXlmUXc4WWszdFF4SWNuLWdVWVhOb1FqdU9ZajdGTzd5cnFET0k2TmplVWYzU0J5Q2VldTRFRGc?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "Newsom, lawmakers mourn Lenny Mendonca, former economic adviser and high-speed rail chair",
+      "outlet": "Sacramento Bee",
+      "date": "2026-11-30T20:32:38.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRkFLUDZLbUlWNjZrdHM1ZHBTZE9HdmJpemkwelc1UEIxQlRVSERtaXlJdWlqY1prdHRFMktucUNNV043WURPaTNlNThEcmtTUENRd2FYU1F3LUtBaXoyS2NyNGw0cTROM0ctZlh2OGZkdVZQOXNFZTdmN25PbF9rQ0JhOVFvN1dIMW5R0gGLAUFVX3lxTE5ha1h2X0p6Ny11Q3hlaS01T0FpREp4LTl1UURWd2RiTmRrY0FONmFLaDl0cnVuaUFRUUFLaEFUQ1hFcE1LcmVPMl9Eb0xkVXYtYUVoSGFVenc2VXVxalU0VGVpSktobDZMYkZadlJWV0h6eVFtd3VEaFAxSU1ITmhwczlQbGVHSzh2Mjg?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "Lenny Mendonca, former Newsom adviser and high-speed rail chair, dies at 65",
+      "outlet": "San Francisco Chronicle",
+      "date": "2026-11-30T20:04:29.000Z",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSHpLZVc5ZVhNXzBTQldfbGFkbWRxbzVMa0ZrY2h4Y3QxV2E0X0Zka1BFTmZ6a0FpUnRMbzV6NjBqa1Y3dTNSU19hb2Ytc1VDQ1lIZ1RmMTlUQzZWbWNtSk9CaDg0cjQxM3E4UkR6UExTTE9qYmpKN0N3Y2t4Qkl0dkctREdPU0o1QUg5MGZQWG52Zjg?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California High-Speed Rail Reports Central Valley Construction Progress, Ballast Deliveries",
+      "outlet": "Railway Track and Structures",
+      "date": "2026-11-24T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZlJrV2htekRqNVNuODhYdzJCZ0dldGpVcFdnWUhMUWFqM0d6Qm5ydFl1dFJydnB1M1RjdWU4MURzN2hFUURRTEJZRWFXZHd3SV9QTVpJMDA1UXl0SGFELS1UVDRJTVZ3cXdNMHBTdjlsbkQtQ2NfRk5LbWRFVXRTSFBGdnl3bURsNUVvQnBsUTkwZjFadWpnblpRVXhWSENUQ1FGR2RaODlWaHViRmR5SVA4ZlJCbzJNOFQ0OTVOMzJsVHo1cWFMYWVhWWl5VnI5TW1tTGdYUQ?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California High-Speed Rail Authority Completes Environmental Clearance",
+      "outlet": "Railway Track and Structures",
+      "date": "2026-11-23T12:20:26.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZnRqNlI2OUVJdC1jWFBROThKd2tzeFpZOG5UNDl3ZThjNjE3NWVLbmZ3QTgteWFTMm5jQ3FIOUY3N2pLbHBWU2FXNUVWWmNFa3lOM1FxUVRBdnJiSkw5X1I0X05uUFo0OXVFX2F6YndSX0piYXEydmx1VUtsdHh2Tjc3TDdjNDhuWlprbS1vdEQxYVhkbHh1S0lqelN0eXJlYklOT3RWdXV3dnphTDlXYUJ1OA?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California awards $US 750m to San Francisco Caltrain extension",
+      "outlet": "International Railway Journal",
+      "date": "2026-11-23T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa1Nib2t3ZnY3d0ZGaFRDRmh3b2ZKUUowUmZHdkNuazVzUVYzYURpTmpCd1FfcV9VcTk5eHNjMVRiQzFyRGV2UktzWEY0SGROOVNIUElUbGtPb0FhYUQ3ZldOWnpUc2hseWlFTGNIQ0o5Nm5ULWRtVGZqZUtKa1pyTEdjLXJzMkZNMUxlWWg2WGVQTW5tMUotR2JVUUhYQzBaRkE?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California high-speed rail's new interim CEO outlines funding, construction plans",
+      "outlet": "ABC10",
+      "date": "2026-11-19T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNTlZ4SVUyWUt4QmlzYmV5NWlNWmRGWDZNcE1tOURHM09keVlEdVB5RUtVMEpRUXRJZThKVHUydTljTWYwbFZ5QnZQeFp5OVY1UDVtYUpTT2hDS0k5eDJ1bWdicFlueE9LV2FsSzNEOTBNdGpOMm5UX2t0eHNlTUI4c2Q0bDY2YnphbmNsSVoyQW1BczBTdkFKNjVVbVlwNUxSb0J3QzY3bnpLNUVqbXVsQUY1X1NxYXNSanA3eWJsTzVNamNJYWhBZW5UZ1JrV19CQkFvS3VqTVB2NGpxamhlNThOSnAzMzlZU1lPaHd3UlgtZUFWazI0UDd5ZVpCVU02bmd5TVRwbkZHNzV0X29CMGlOWWlSemoyelJ0RkQybkJaUlE?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California high-speed rail's new leader outlines plans for construction and funding",
+      "outlet": "ABC10",
+      "date": "2026-11-19T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPcU9ibUJHUS1qOENoY0tDS1ZOX0RtYURkLWVkQ05GTFBFNEFMZ2p0Qnp5QTVzTkVYV2pRUHlKR3hUUTdrQWcxcV80V3lia0E0SFMtcklxekNkTE5LanpUMEZvSjVqRnZwby1vc0NQVkh4TWM4QjVoZzBhY3ZpVF9EQmxZN3JPZVFTLWhTUGJXdWl1MFllc2cxSnFkOWZ6ajlDWWpiY0U4QjBWek1GOXdnVFNYaFJTTk11Nlg0WERCcXJPekc3LS0xUzlid1dmd0RPbC1VQzBMT29UdFg2OGhQeTNaa0J3MmZJQVBsdEg3YkFzV1dReVk3Z2c4b3kxZ0E3Y2dNckJ4QzRWUEdZcEE?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California High-Speed Rail Authority recovers $1.34M from consultants",
+      "outlet": "Railway Supply",
+      "date": "2026-11-19T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYXpRTnpVM0c3U3RwNk5kLXNfcVp3ajBMT2ZGZ0xrV0oxb2FlU0FVWWY3R1Utb21RMzNuT0xyN1F2ZjlqYlQteEFxZTZhYklfMnZGbVk4UGNSbXFHOEt3djNPYlpCdnNqaHFWNDk4VnRWT09XLVNiOGlzYmhFX1Vac2NtTkNQM0E1RG5hbEtJTVV3OVpqOWZuN1VfbHM?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California High-Speed Rail Completes Environmental Clearance for Full Statewide System",
+      "outlet": "Tunnel Business Magazine",
+      "date": "2026-11-18T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnl4Vno0cE1Qc3lYU1hOeHg4YVN3RWhiUzltWkJBZEUzdDZocWduQXRXMnFzYWtuWXo1WjBHbm43YUdidVFyUW1SbTUwWUxKUnQzemRucnR0WVdwRHVzMU1TaEhLNUJUWjdvOGxzY1lTRDU5RENOOG5lc3hiS1lkcTV2aU9YQUFWSjRydkdpZk5VS29xb211eUtGUmFGZzZmeFR6SjRoMmE3dU9GeVh1RnZwM0pjUQ?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "More Money, Less Train: California’s High-Speed Rail Disaster Gets Worse",
+      "outlet": "Todayville",
+      "date": "2026-11-17T15:47:18.000Z",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNE1mVHA1S2RfRzFsSUdQTWZtcExib0VvMV9ZV2VHaDlIaFlldWZ0ZWMxbzljOGc4UmpTem56RFFaR21jeW9qTjh6aDJlbUd6MUdISDJXRTZJZ1ZrWGNZNVUtVDZBelNLZVM4empBU2kzR0M3MjkyM3I3Z3h3WFVUM3JoZ3dvSWxmLTluRGZTN01HT0d0VVZ5OHFGa2xuQQ?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California’s Newly Headless Zombie Bullet Train Lurches On: News Article",
+      "outlet": "Independent Institute",
+      "date": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUm5xd0dDRVd1aXZscUg2SUhYUy1wcUxPa0Rsd0hZYThHWlZUY1ZkWWJSQ2F5U1VnbWd0ckgtQWUwaEI0NWZkMllCa3JneVg1ZGdSTnUyTllvY0RVRnNWTjFmbENsMHNUajZlZmhwOURpWjBaOUNBeE5zVWdhYUh5dnVQbzB3Q3ladmRj?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California High-Speed Rail completes largest Central Valley structure, surpasses 21,000 jobs",
+      "outlet": "Transportation Today",
+      "date": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNWkE4MjI1UE9JZHFjclRJY0pNY2h4TzdKYmExc0J2Mm9JREROOTJ0UHp4UWxLTjBfTzFNdWg2bXY4QWVibU9xN1JDeXR6SERSamtiLTBFQ0F0akRDdW5XN3hWeW9MMVNLTnNIelJ0eFRKeXRSejc0dzdhRlZhcUo5NTB5Q1hibmN2RzFfQnJzdVd1NTl1di1WMlJxTHJVYlIxd1lQMzRzNERzc0ItQ0dCSmlJSDcycEsxNDVnLTNQbGduc2tKY0ppX2RpYld3N05wME5LTQ?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "Becerra’s impossible dream: ‘reforming’ the doomed bullet train project",
+      "outlet": "Orange County Register",
+      "date": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSnhoVG9kckpnbE5Zc1BaYmNHZW1UNHN6dmE2NFM0a1ctYW9ZaG1VcGxsVzktcTZSd2lpdTFPTWRwYk5yUlZFTGh0RjFKVDd2MXFBWGFHaEg3eFFqTlIwQVZ5OHVVN0cza2hZaWtVekpDQ1R0V1hwSWdTbnFkdU1xZDd1ZUlBeUp5YWNMM1lXTk9zaFhDbHNKZVd3T1ZQRVk5aGZ1cmVwZ0xKNElw?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California's Unfinished Business | Helping lawmakers hold themselves accountable",
+      "outlet": "CBS News",
+      "date": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRGpOS1c1RHlZWUc0S3l5Skp4OU9NYTJiSnpZMXBvT3RfSEY0Nmw0akh5LTU3NkhMMUF0TFZ4Tld6X19BWUhpM21BbmVraDcxNVNjSUdoUWNIdEZlSjJ2dDFXdXlvZ2FEWW5MNXRxVTZFcUQ0UWFIdVZoX21PLUk3NEk4bWJ4aW1qVGhPTGc5N21rZw?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "The Little Engine That Couldn’t: California’s High-Speed Rail Nightmare",
+      "outlet": "The Patriot Post",
+      "date": "2026-11-17T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc1cwWTZkcXJBQ3lzUGIybEIxakQwWTNDT3Rud1NqNGpYOTh1blA2U19CV3VZeVNTcnRVazFRSFlYamplclFOcVRQUmhHWlZUZ1htZmF0N1h6MWI2enhnWkRvU29FVnJLSE8ybjdjUktQY3pQNGRvZ09teXJWaExRNmREdzNobk5ZYXBOaWtsYkFmYVhCcWljRUZJQkFhUmQ2dTVrT3k3anJ5dw?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "High Speed Rail Authority discuss new alternate routes in Los Banos",
+      "outlet": "Westside Connect",
+      "date": "2026-11-16T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSm1SUXo2OUZmbHgwX25EYjRLbmtnbldEa1JPdnJnRF9INzlQbTBYTlk0QzNrN0htaHYxZFhFeDhEUzZIWUdhWjY3YXRDUUstMzlGMmxiOE5FeTYwMXM2VEoydm5oY1RWUk84SjZaVUlDdi1fQUJ2eWJoTjZ5OFIxLUI0SXBfOUp5T2tNand6Uk1TUGNBNUx1ejRpMFJGSFFFSzJKd2dVTmdxZUJlODdJOExfWE1KeXc?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "CEO Stephenshaw Provides Latest Outlook on the Controversial $231B+ California High-Speed Rail",
+      "outlet": "Construction Review",
+      "date": "2026-11-16T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQT2ZENjNkYW9hWlYyaUpkbktqcEpmRHB4cmlIVXlyZmRnZmM4T0cyQURMalRNV3Z6TklnQ1A3d01PNUt5clpHMkdWUzNoMEQ0eVRPMF9XTHhpNnZSMkVOaVdBSHhYNHp4Z0k5NXJGZUxXdDdYc1I5QjNiOUNBdl9qWFpxT3lCYkh5Z29NRmJ5bGlQaENzYjBRZlJOWHFFa21xUWh6cHZJSzd2cUQwbTNoX1EzVFlNb1dPNUtaT3UzWFFBckJsME9SckVR?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California Allocates $1.3 Billion to Passenger Rail and Transit Improvements",
+      "outlet": "Railway-News",
+      "date": "2026-11-16T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeEFsWHRFbkc0QTJHZWxIU1VfNlo0R3lHMmhsUmlpUlZrOERmTk9kbXpPMlVMb0g3a1l2TXZGS2s2UEJiVTY0OWxzTXRJbjhHMl96SGRmQUNXSjhtcEFKYXgxTmlWSjRQUFRJUjMxRmM5eE9wNWYwZGpCOVhoTUEzNmF5R09zelhjSGY5ZTViWlVwWk9kMjJ1bVhxd3UxSTZ6ZGhj?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "New California bullet train czar reveals his vision for $231B High-Speed Rail",
+      "outlet": "New York Post",
+      "date": "2026-11-15T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYXpROEU3blE4LUtNeEFJa3BNVjZWUTd2RGxraS1YRU1yaFVuSDRObTl3V3pFNXNTaWZlRnFlN3dIMmtfcTJuMGVIQThCM1czUm9kZklsczZfNExRSHZtRE5DXzZzNUh1VmF3TFlacHhfLU9FanliMF84Mzh0ODFoNmR4aUpUaW0ta0tHQ3lubjZpb2pPOElyZ2FCeldCa3dOZlY2Smxwa0lHcXI2SmFjNFJpOFh4UQ?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "New CEO discusses future of California's high-speed rail project | CA Politics 360",
+      "outlet": "KCRA",
+      "date": "2026-11-15T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQclJ5MDVTMVd1bFdHTUVJcTREaWg4U0F3YmNSeHRhNkt6RGpWV2RucTJDZi13T2EwNzBYVnNuZEMtRlJkRndEb2VaMjRCYjI2MTZiUmc0NnhRaEZRVGU4Z1ZFVVBoREVHMkplYzlNNTlvUnlENnFURFJkTGlTNkNLVkJJa3ZYZ2tsR3ByRUNxWWdLM2Y2?oc=5"
+    },
+    {
+      "source": "news",
+      "title": "California finishes Hanford Viaduct and five more structures",
+      "outlet": "Railway Supply",
+      "date": "2026-11-15T08:00:00.000Z",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMFhpazJIY0hfYlhDMXFfNG5sd2JELWdzQnlZRzVGOWxXeUVFR2Z1NU82Yi1SRDNPanRobkgyMy1OUk9PTFF4WTQ1czhLOVlrNG1UamY2MnpJd2Q3aHpKanY3dVZGcGhHbmlzQUpEYV9GakZjaFNjbGJISXJXM3ZLb2NiS1dIcUJweFN5WERXYlpqdw?oc=5"
     }
   ]
 }

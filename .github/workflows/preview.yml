@@ -39,6 +39,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate data
+        if: env.CLOSED != 'true'
+        run: npm run validate
+
       - name: Build site
         if: env.CLOSED != 'true'
         run: npm run build

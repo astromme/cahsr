@@ -10,8 +10,9 @@ const load = async (name, fallback) => {
 
 const [site, sources, metrics, corridor, packages, money, schedule, oig, timeline, feeds] = await Promise.all([
   load('site'), load('sources'), load('metrics'), load('corridor'), load('packages'),
-  load('money'), load('schedule'), load('oig'), load('timeline'), load('feeds', { bluesky: [], youtube: [] }),
+  load('money'), load('schedule'), load('oig'), load('timeline'), load('feeds', {}),
 ]);
+for (const k of ['bluesky', 'youtube', 'videos', 'news']) feeds[k] ||= [];
 
 const BUILT = new Date();
 
@@ -357,12 +358,16 @@ function media() {
     })
     .filter(Boolean)
     .slice(0, 14);
-  if (!vids.length && !photos.length) return '';
-  const v = vids.map((x) => `
+  const indie = feeds.videos.slice(0, 3);
+  if (!vids.length && !photos.length && !indie.length) return '';
+  const videoCard = (x, by) => `
       <a class="video" href="${esc(x.url)}" target="_blank" rel="noopener">
         <div class="thumb"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>
-        <div class="t">${esc(x.title)}</div><div class="d">${fmtDate(x.date)} · YouTube</div>
-      </a>`).join('');
+        <div class="t">${esc(x.title)}</div><div class="d">${fmtDate(x.date)} · ${esc(by)}</div>
+      </a>`;
+  const v = vids.map((x) => videoCard(x, 'CHSRA on YouTube')).join('');
+  const iv = indie.map((x) => videoCard(x, `${x.channel} on YouTube`)).join('');
+  const channels = [...new Set(indie.map((x) => x.channel))].join(', ');
   const ph = photos.map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.alt || 'Construction photo')} (${fmtShort(p.date)})"><img src="${esc(p.thumb)}" alt="${esc(p.alt || 'Construction photo from CHSRA')}" loading="lazy"></a>`).join('');
   return `
   <section class="card" aria-labelledby="media-h">
@@ -370,7 +375,8 @@ function media() {
       <a class="small" href="https://www.youtube.com/@cahsra" target="_blank" rel="noopener">All videos →</a></div>
     ${v ? `<div class="videos">${v}</div>` : ''}
     ${ph ? `<h3 class="subhead">Latest construction photos</h3><div class="photos">${ph}</div>` : ''}
-    <p class="note">Photos and videos courtesy of the California High-Speed Rail Authority, via its public Bluesky and YouTube accounts.</p>
+    ${iv ? `<h3 class="subhead">Independent coverage</h3><div class="videos">${iv}</div>` : ''}
+    <p class="note">Photos and the first row of videos are the California High-Speed Rail Authority's, via its public Bluesky and YouTube accounts.${channels ? ` Independent videos are by ${esc(channels)}, not affiliated with the Authority or with this site.` : ''}</p>
   </section>`;
 }
 
@@ -385,6 +391,17 @@ function sidebar() {
         <div class="post${img ? '' : ' noimg'}"><div><div class="text">${esc(text)}</div><a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">View post →</a></div>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}</div>
       </li>`;
   });
+  const newsItems = feeds.news.map((n) => `<li>
+        <div class="meta"><span class="via">${esc(n.outlet || 'News')}</span><span>${fmtDate(n.date)}</span></div>
+        <a class="headline" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+      </li>`);
+  const newsHtml = newsItems.length ? `
+    <section class="card" aria-labelledby="news-h">
+      <div class="card-head"><h2 class="eyebrow" id="news-h">In the news</h2></div>
+      <ul class="feed news">${newsItems.slice(0, 6).join('')}</ul>
+      ${newsItems.length > 6 ? `<details class="more-feed"><summary>Show more coverage</summary><ul class="feed news">${newsItems.slice(6).join('')}</ul></details>` : ''}
+      <p class="note">Headlines from Google News and outlets' own feeds, refreshed daily. Opinion pieces and aggregators appear alongside reporting; the headline links to the outlet.</p>
+    </section>` : '';
   const feedHtml = posts.length ? `
     <section class="card" aria-labelledby="feed-h">
       <div class="card-head"><h2 class="eyebrow" id="feed-h">Updates from CHSRA</h2></div>
@@ -400,6 +417,7 @@ function sidebar() {
       <div class="card-head"><h2 class="eyebrow" id="recent-h">Recently</h2></div>
       <ul class="miles">${recent}</ul>
     </section>
+    ${newsHtml}
     ${feedHtml}`;
 }
 
@@ -496,7 +514,8 @@ function aboutPage() {
     </ul>
 
     <h2>How it's updated</h2>
-    <p>The news feed, photos and videos refresh automatically every day from the Authority's public Bluesky and YouTube accounts. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The route diagram is drawn by hand and is schematic, not a map.</p>
+    <p>The Authority's posts, photos and videos refresh automatically every day from its public Bluesky and YouTube accounts. The "In the news" list comes from Google News and from the high-speed rail feeds of Streetsblog California, KVPR and Fresnoland; the independent videos come from YouTube channels that follow the project. None of that is edited by hand, so expect the occasional opinion piece or aggregator. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The route diagram is drawn by hand and is schematic, not a map.</p>
+    <p>The full list of places we check, official and otherwise, is in <a href="${esc(site.repo)}/blob/main/docs/sources.md">docs/sources.md</a> in the repository.</p>
     <p>Spotted something out of date or wrong? <a href="${esc(site.repo)}/issues">Open an issue</a> with a link to the source.</p>
 
     <h2>Not official</h2>

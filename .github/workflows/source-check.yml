@@ -1,0 +1,41 @@
+name: Source check
+
+# Once a month, lists everything the feeds have seen since data/site.json's dataReviewed
+# date and opens an issue with the report, so a person or an agent can do the review
+# described in docs/updating.md. Run it by hand from the Actions tab any time.
+#
+# Note: this repository uses SHA-256 git objects, which actions/checkout can't fetch,
+# so the workflow clones with plain git.
+
+on:
+  schedule:
+    - cron: "23 15 1 * *" # 1st of the month, ~7-8am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out
+        run: git clone --quiet --depth 1 --branch "${{ github.event.repository.default_branch }}" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the check
+        run: node scripts/check-sources.mjs --markdown > report.md
+      - name: Open an issue with the report
+        run: |
+          title="Source check $(date -u +%Y-%m-%d): review the data"
+          {
+            cat report.md
+            echo
+            echo "_Opened automatically by the source-check workflow. Follow [docs/updating.md](../blob/${{ github.event.repository.default_branch }}/docs/updating.md), or hand this issue to an agent with the \`update-hsr-data\` skill._"
+          } > body.md
+          gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="$title" -F body=@body.md >/dev/null
