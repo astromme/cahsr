@@ -58,6 +58,20 @@ Imperva), reddit `.rss` URLs, SkyscraperPage, Railway Age, `transportation.gov` 
 `railroads.dot.gov` RSS. The Bluesky public API also refuses `searchPosts` without a login,
 so only per-account feeds are usable.
 
+What works for a hand review from a desktop session (tested Dec 2026):
+
+- **HTML pages** on hsr.ca.gov and buildhsr.com (newsroom, board schedule, Inspector General,
+  federal grants, construction updates) load and read normally in a real browser, including
+  the Claude desktop app's built-in browser.
+- **PDFs** on hsr.ca.gov download instead of opening in that browser, so read them with an
+  agent web fetch tool (WebFetch got the real PDF, not the Imperva page) and extract the text
+  locally: `pdftotext` (poppler), or on a plain Mac a two-line Swift script run with
+  `swift pdftext.swift file.pdf`:
+  `import PDFKit` then
+  `print(PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]))!.string ?? "")`.
+- `curl` or `fetch()` with a browser user agent is still out: it is the same scripted access
+  this file rules out, and agent sandboxes may refuse it.
+
 ## Primary: the Authority
 
 All pages at hsr.ca.gov are browser only.
