@@ -500,15 +500,93 @@ const ridge = (m, len) => {
 };
 const panJS = `(function(){document.querySelectorAll('.pan').forEach(function(p){function u(){p.classList.toggle('more-left',p.scrollLeft>4);p.classList.toggle('more-right',p.scrollLeft+p.clientWidth<p.scrollWidth-4);var h=p.closest('.hero-card');if(h&&p.scrollLeft>40)h.classList.add('panned');}p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();});})();`;
 
-export function heroHorizontal() {
+// Town skylines: a small vocabulary of shapes (houses, trees, blocks, towers, water towers,
+// silos) composed per town. Stylized, not portraits of real buildings.
+const SHAPES = {
+  house: (x, b) => [10, `M${x} ${b}v-6l5-5l5 5v6z`],
+  house2: (x, b) => [13, `M${x} ${b}v-8l6.5-5l6.5 5v8z`],
+  tree: (x, b) => [9, `M${x + 4} ${b}v-5h1v5z M${x + 4.5} ${b - 4}a4.5 4.5 0 1 1 0.01 0z`],
+  block: (x, b, w = 12, h = 10) => [w + 1, `M${x} ${b}v-${h}h${w}v${h}z`],
+  tower: (x, b, w = 9, h = 26) => [w + 1, `M${x} ${b}v-${h}h${w}v${h}z M${x + 2} ${b - h}v-3h${w - 4}v3z`],
+  spire: (x, b, w = 11, h = 34) => [w + 1, `M${x} ${b}v-${h}h${w}v${h}z M${x + 2} ${b - h}v-4h${w - 4}v4z M${x + w / 2 - 0.6} ${b - h - 4}v-7h1.2v7z`],
+  water: (x, b) => [12, `M${x + 2} ${b}l2.4-12h1.2l-2 12z M${x + 10} ${b}l-2.4-12h-1.2l2 12z M${x + 1} ${b - 12}h10v-6l-5-3l-5 3z`],
+  silo: (x, b, h = 16) => [8, `M${x} ${b}v-${h}a3.5 3 0 0 1 7 0v${h}z`],
+  elevator: (x, b) => [12, `M${x} ${b}v-16h6v-6h5v22z`],
+  dome: (x, b) => [18, `M${x} ${b}v-10h17v10z M${x + 4} ${b - 10}a4.5 5 0 0 1 9 0z M${x + 8} ${b - 15}v-4h1v4z`],
+  gap: (x) => [3, ''],
+};
+const TOWN_SKY = {
+  Madera: ['tree', 'house', 'house2', 'water', 'block', 'tree', 'house'],
+  Fresno: ['tree', 'house', ['block', 14, 8], ['tower', 9, 20], ['block', 10, 14], ['spire', 11, 36], ['tower', 9, 27], ['block', 14, 12], ['tower', 8, 17], 'tree', 'house2', 'tree'],
+  Hanford: ['tree', 'house', 'dome', 'house2', 'tree'],
+  Corcoran: ['house', 'tree', ['silo', 18], ['silo', 18], 'elevator', 'gap', 'house'],
+  Wasco: ['tree', 'house', 'water', 'house2', 'tree'],
+};
+function skyline(name, cx, base) {
+  const spec = TOWN_SKY[name] || ['house', 'tree', 'house'];
+  const parts = spec.map((s) => (Array.isArray(s) ? s : [s]));
+  const width = parts.reduce((a, [k, ...r]) => a + SHAPES[k](0, 0, ...r)[0], 0);
+  let x = cx - width / 2, d = '', top = 0;
+  for (const [k, ...r] of parts) {
+    const [w, p] = SHAPES[k](x, base, ...r);
+    d += p + ' ';
+    x += w;
+  }
+  const H = { Fresno: 47, Madera: 21, Hanford: 19, Corcoran: 24, Wasco: 21 };
+  top = base - (H[name] || 14);
+  return { d, top };
+}
+
+// Ways to draw the structures, all as lines (pick one with opts.structures):
+//  ticks: one short tick per structure below the track
+//  ties: ticks crossing the track, like crossties
+//  tally: grouped into 4-mile bins, each structure a dash stacked into a little tally
+//  clusters: ticks, with a bracket and count under each cluster
+function structureMarks(g, X, TRACK, mode) {
+  const tick = (st, y1, y2, extra = '') => `<g class="s ${st.status === 'complete' ? 'done' : 'wip'}" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(X(st.mi) - 2.5)}" y="${Math.min(y1, y2) - 2}" width="5" height="${Math.abs(y2 - y1) + 4}"/><line x1="${n1(X(st.mi))}" x2="${n1(X(st.mi))}" y1="${y1}" y2="${y2}"${extra}/></g>`;
+  const byMi = [...g.S].sort((a, b) => a.mi - b.mi);
+  if (mode === 'ties') return byMi.map((st) => tick(st, TRACK - 7, TRACK + 7)).join('');
+  if (mode === 'tally') {
+    const BIN = 4, bins = new Map();
+    for (const st of byMi) { const k = Math.floor(st.mi / BIN); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(st); }
+    let out = '';
+    for (const [k, list] of bins) {
+      const cx = X(k * BIN + BIN / 2);
+      list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'complete' ? -1 : 1));
+      list.forEach((st, i) => {
+        const y = TRACK + 9 + i * 3.4;
+        out += `<g class="s ${st.status === 'complete' ? 'done' : 'wip'}" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(cx - 7)}" y="${n1(y - 1.7)}" width="14" height="3.4"/><line x1="${n1(cx - 6)}" x2="${n1(cx + 6)}" y1="${n1(y)}" y2="${n1(y)}"/></g>`;
+      });
+    }
+    return out;
+  }
+  let out = byMi.map((st) => tick(st, TRACK + 7, TRACK + 17)).join('');
+  if (mode === 'clusters') {
+    const groups = [];
+    for (const st of byMi) {
+      const last = groups[groups.length - 1];
+      if (last && st.mi - last[last.length - 1].mi <= 2.6) last.push(st); else groups.push([st]);
+    }
+    for (const grp of groups) {
+      if (grp.length < 4) continue;
+      const a = X(grp[0].mi) - 2, b = X(grp[grp.length - 1].mi) + 2;
+      const done = grp.filter((s) => s.status === 'complete').length;
+      out += `<path class="bracket" d="M${n1(a)} ${TRACK + 21}v3H${n1(b)}v-3"/><text class="count" x="${n1((a + b) / 2)}" y="${TRACK + 35}" text-anchor="middle">${done}/${grp.length}</text>`;
+    }
+  }
+  return out;
+}
+
+export function heroHorizontal(opts = {}) {
+  const mode = opts.structures || 'clusters';
   const g = heroGeo();
-  const W = 960, H = 320, x0 = 34, x1 = 926;
+  const W = 960, H = 320, x0 = 70, x1 = 890;
   const X = (mi) => x0 + (mi / g.len) * (x1 - x0);
   const HOR = 150, TRACK = 222, LBL = 30;
 
-  // Sierra skyline on the horizon
+  // Sierra skyline on the horizon (continues past both ends of the 119 miles)
   const pts = [];
-  for (let m = -6; m <= g.len + 6; m += 1) pts.push([X(m), HOR - 8 - ridge(m, g.len) * 70]);
+  for (let m = -14; m <= g.len + 14; m += 1) pts.push([X(m), HOR - 8 - ridge(m, g.len) * 70]);
   const sierra = `<path class="mtn" d="M0 ${HOR} L${smooth(pts, 0.6).slice(1)} L${W} ${HOR} Z"/>`;
   // rivers run out of the mountains toward the viewer, widening as they come
   const rivers = g.rivers.map((r, i) => {
@@ -516,34 +594,24 @@ export function heroHorizontal() {
     const d = `M${n1(x - 4 - w0)} ${HOR} C${n1(x - 10 - w0 + wig)} ${HOR + 30} ${n1(x + 6 - w1 - wig)} ${H - 50} ${n1(x - w1)} ${H} L${n1(x + w1)} ${H} C${n1(x + 6 + w1 - wig)} ${H - 50} ${n1(x - 10 + w0 + wig)} ${HOR + 30} ${n1(x - 4 + w0)} ${HOR} Z`;
     return `<path class="river" d="${d}"/><text class="river-lbl" x="${n1(x + w1 + 4)}" y="${H - 10}">${esc(r.label)}</text>`;
   }).join('');
-  // towns: a few blocks behind the line, labelled hudson.tube-style along the top
+  // towns: skylines behind the line, labelled along the top
   const rows = [];
-  const towns = g.towns.map((tw, i) => {
+  const towns = g.towns.map((tw) => {
     const x = X(tw.mi);
-    const n = tw.big ? 9 : 4, blocks = [];
-    for (let k = 0; k < n; k++) {
-      const bw = 5 + ((k * 7 + i) % 4), bh = (tw.big ? 8 : 4) + ((k * 13 + i * 5) % (tw.big ? 14 : 6));
-      const bx = x - (n * 6) / 2 + k * 6;
-      blocks.push(`<rect x="${n1(bx)}" y="${n1(TRACK - 10 - bh)}" width="${bw}" height="${bh}"/>`);
-    }
+    const sky = skyline(tw.name, x, TRACK - 6);
     const name = tw.name === 'Wasco' ? 'Wasco railhead' : tw.name;
     const w = name.length * 9.5;
-    const anchor = tw.mi === 0 ? 'start' : 'middle';
-    const l = anchor === 'start' ? x - 4 : x - w / 2;
+    const l = x - w / 2;
     const row = placeRow(rows, l, l + w, 14);
     const ly = LBL + row * 22;
-    return `<g class="town">${blocks.join('')}</g><line class="leader" x1="${n1(x)}" x2="${n1(x)}" y1="${ly + 6}" y2="${TRACK - 12}"/><text class="callout" x="${n1(anchor === 'start' ? x - 4 : x)}" y="${ly}" text-anchor="${anchor}">${esc(name)}</text>`;
+    return `<path class="town" d="${sky.d}"/><line class="leader" x1="${n1(x)}" x2="${n1(x)}" y1="${ly + 6}" y2="${n1(sky.top - 3)}"/><text class="callout" x="${n1(x)}" y="${ly}" text-anchor="middle">${esc(name)}</text>`;
   }).join('');
 
-  // track: ghost rails, laid stretch solid
+  // the line continues beyond the 119 miles toward San Francisco and Los Angeles
+  const ends = `<line class="beyond" x1="8" x2="${x0 - 6}" y1="${TRACK}" y2="${TRACK}"/><line class="beyond" x1="${x1 + 6}" x2="${W - 8}" y1="${TRACK}" y2="${TRACK}"/>
+    <line class="endcap" x1="${x0}" x2="${x0}" y1="${TRACK - 6}" y2="${TRACK + 6}"/><line class="endcap" x1="${x1}" x2="${x1}" y1="${TRACK - 6}" y2="${TRACK + 6}"/>
+    <text class="end-lbl" x="8" y="${TRACK + 18}">← to SF</text><text class="end-lbl" x="${W - 8}" y="${TRACK + 18}" text-anchor="end">to LA →</text>`;
   const laid = g.t.laid > 0 ? `<line class="rail laid" x1="${n1(X(g.laidFrom))}" x2="${n1(X(g.laidTo))}" y1="${TRACK}" y2="${TRACK}"/>` : '';
-  // structures as a quiet rug beneath the line; underway ones as orange dots above it
-  const rug = g.S.map((st) => {
-    const x = X(st.mi);
-    return st.status === 'complete'
-      ? `<g class="s done" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(x - 3)}" y="${TRACK + 6}" width="6" height="14"/><line x1="${n1(x)}" x2="${n1(x)}" y1="${TRACK + 8}" y2="${TRACK + 16}"/></g>`
-      : `<g class="s wip" tabindex="0" data-tip="${esc(g.tip(st))}"><circle class="hit" cx="${n1(x)}" cy="${TRACK + 13}" r="6"/><circle cx="${n1(x)}" cy="${TRACK + 13}" r="3.2"/></g>`;
-  }).join('');
   // track-laying pill at the railhead, like a TBM marker
   const rx = X(g.railheadMi);
   const pillTxt = `TRACK · ${g.t.laid} MI`;
@@ -555,83 +623,29 @@ export function heroHorizontal() {
 
   return `
     <div class="pan" tabindex="0" role="group" aria-label="The 119 miles under construction">
-      <svg class="hero-h" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.t.headline)}. Panorama of the ${g.len} miles from Madera to Poplar Avenue, looking east to the Sierra Nevada, crossing the San Joaquin, Kings and Tule rivers. ${g.nC} of ${g.S.length} major structures complete, ${g.nU} underway.">
+      <svg class="hero-h" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.t.headline)}. Panorama of the ${g.len} miles from Madera to Poplar Avenue, on the way from San Francisco to Los Angeles, looking east to the Sierra Nevada, crossing the San Joaquin, Kings and Tule rivers. ${g.nC} of ${g.S.length} major structures complete, ${g.nU} underway.">
         <rect class="sky" x="0" y="0" width="${W}" height="${HOR}"/>
         ${sierra}
         <text class="region" x="${n1(X(g.len * 0.8))}" y="${HOR - 18}" text-anchor="middle">SIERRA NEVADA</text>
         <rect class="floor" x="0" y="${HOR}" width="${W}" height="${H - HOR}"/>
         <text class="region" x="${n1(X(33))}" y="${H - 30}" text-anchor="middle">SAN JOAQUIN VALLEY</text>
         ${rivers}${towns}
+        ${ends}
         <line class="rail" x1="${x0}" x2="${x1}" y1="${TRACK}" y2="${TRACK}"/>
-        ${laid}${rug}${marker}
-        <text class="end-lbl" x="${x0}" y="${TRACK + 38}">← North</text>
-        <text class="end-lbl" x="${x1}" y="${TRACK + 38}" text-anchor="end">Poplar Ave</text>
+        ${laid}${structureMarks(g, X, TRACK, mode)}${marker}
       </svg>
     </div>
     <script>${panJS}</script>`;
 }
 
-export function heroVertical() {
-  const g = heroGeo();
-  const W = 360, H = 700, LX = 150, y0 = 34, y1 = 672;
-  const Y = (mi) => y0 + (mi / g.len) * (y1 - y0);
-  // Sierra foothills along the east edge
-  const pts = [];
-  for (let m = -4; m <= g.len + 4; m += 1) pts.push([W - 20 - ridge(m, g.len) * 70, Y(m)]);
-  const sierra = `<path class="mtn" d="M${W} 0 L${smooth(pts, 0.6).slice(1)} L${W} ${H} Z"/>`;
-  // Tulare Lake bed, west of the line between the Kings and Tule rivers
-  const kings = g.rivers.find((r) => r.label === 'Kings R.'), tule = g.rivers.find((r) => r.label === 'Tule R.');
-  const lakeCy = kings && tule ? (Y(kings.mi) + Y(tule.mi)) / 2 + 6 : Y(70);
-  const lake = `<ellipse class="lake" cx="52" cy="${n1(lakeCy)}" rx="44" ry="${n1(kings && tule ? (Y(tule.mi) - Y(kings.mi)) / 2 + 4 : 60)}"/>
-    <text class="lake-lbl" x="52" y="${n1(lakeCy - 4)}" text-anchor="middle">Tulare</text><text class="lake-lbl" x="52" y="${n1(lakeCy + 9)}" text-anchor="middle">Lake bed</text>`;
-  // rivers run west out of the Sierra; Kings and Tule end in the lake bed
-  const rivers = g.rivers.map((r, i) => {
-    const y = Y(r.mi);
-    const toLake = r === kings || r === tule;
-    const ex = toLake ? 92 : 0, ey = toLake ? lakeCy + (r === kings ? -18 : 18) : y + (i % 2 ? 14 : -10);
-    const d = `M${W - 20 - ridge(r.mi, g.len) * 70 + 4} ${n1(y - 8)} C${W - 120} ${n1(y + 10)} ${LX + 40} ${n1(y - 8)} ${LX} ${n1(y)} S${n1(ex + 30)} ${n1(ey)} ${n1(ex)} ${n1(ey)}`;
-    return `<path class="river-v${r.big ? '' : ' small'}" d="${d}"/><text class="river-lbl" x="8" y="${n1(!toLake ? y - 14 : r === kings ? y - 14 : y + 22)}">${esc(r.label)}</text>`;
-  }).join('');
-  // towns to the east of the line
-  const towns = g.towns.map((tw) => {
-    const y = Y(tw.mi);
-    const name = tw.name === 'Wasco' ? 'Wasco' : tw.name;
-    const blob = tw.big ? `<circle class="city" cx="${LX + 6}" cy="${n1(y)}" r="16"/>` : `<circle class="city" cx="${LX + 4}" cy="${n1(y)}" r="7"/>`;
-    return `${blob}<text class="callout" x="${LX + 26}" y="${n1(y + 6)}">${esc(name)}</text>`;
-  }).join('');
-  // track: rails down the page
-  const laid = g.t.laid > 0 ? `<line class="rail laid" y1="${n1(Y(g.laidFrom))}" y2="${n1(Y(g.laidTo))}" x1="${LX}" x2="${LX}"/>` : '';
-  const rug = g.S.map((st) => {
-    const y = Y(st.mi);
-    return st.status === 'complete'
-      ? `<g class="s done" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${LX - 22}" y="${n1(y - 2.5)}" width="14" height="5"/><line x1="${LX - 16}" x2="${LX - 10}" y1="${n1(y)}" y2="${n1(y)}"/></g>`
-      : `<g class="s wip" tabindex="0" data-tip="${esc(g.tip(st))}"><circle class="hit" cx="${LX - 14}" cy="${n1(y)}" r="5"/><circle cx="${LX - 14}" cy="${n1(y)}" r="3.2"/></g>`;
-  }).join('');
-  const ry = Y(g.railheadMi);
-  const pillTxt = `TRACK · ${g.t.laid} MI`;
-  const pw = pillTxt.length * 7 + 16;
-  const marker = `<g class="marker" tabindex="0" data-tip="${g.railheadTip}">
-      ${g.t.laid === 0 ? `<circle class="pulse" cx="${LX}" cy="${n1(ry)}" r="6"/>` : ''}<circle class="dot" cx="${LX}" cy="${n1(ry)}" r="4.5"/>
-      <line class="leader" x1="${LX + 6}" x2="${LX + 26}" y1="${n1(ry)}" y2="${n1(ry - 22)}"/>
-      <rect class="pill-bg" x="${LX + 26}" y="${n1(ry - 34)}" width="${pw}" height="20" rx="4"/>
-      <text class="pill-txt" x="${LX + 26 + pw / 2}" y="${n1(ry - 20)}" text-anchor="middle">${pillTxt}</text></g>`;
-  return `
-      <svg class="hero-v" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.t.headline)}. Map of the ${g.len} miles from Madera south to Poplar Avenue, between the Sierra Nevada and the Tulare Lake bed. ${g.nC} of ${g.S.length} major structures complete, ${g.nU} underway.">
-        <rect class="floor" x="0" y="0" width="${W}" height="${H}"/>
-        ${sierra}
-        <text class="region" transform="translate(${W - 26} ${n1(Y(g.len * 0.62))}) rotate(90)" text-anchor="middle">SIERRA NEVADA</text>
-        ${lake}${rivers}
-        <line class="rail" x1="${LX}" x2="${LX}" y1="${y0}" y2="${y1}"/>
-        ${laid}${rug}${towns}${marker}
-        <text class="end-lbl" x="${LX}" y="${y1 + 18}" text-anchor="middle">Poplar Ave</text>
-        <text class="end-lbl" x="14" y="22">N ↑</text>
-      </svg>`;
-}
-
-export function heroKey() {
+export function heroKey(opts = {}) {
+  const mode = opts.structures || 'clusters';
+  const sample = mode === 'tally'
+    ? (cls) => `<svg viewBox="0 0 16 16"><line x1="2" x2="14" y1="8" y2="8" class="${cls}"/></svg>`
+    : (cls) => `<svg viewBox="0 0 16 16"><line x1="8" x2="8" y1="2" y2="14" class="${cls}"/></svg>`;
   return `<div class="hero-key">
-      <span><svg viewBox="0 0 16 16"><line x1="8" x2="8" y1="3" y2="13" class="k-done"/></svg>Structure complete</span>
-      <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" class="k-wip"/></svg>Structure underway</span>
+      <span>${sample('k-done')}Structure complete</span>
+      <span>${sample('k-wip')}Structure underway</span>
       <span><i class="k-ghost"></i>Track not yet laid</span>
       <span><i class="k-laid"></i>Track laid</span>
     </div>`;

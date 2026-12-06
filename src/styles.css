@@ -564,45 +564,35 @@ details.more-feed[open] summary { display: none; }
 .st-key { width: 18px; height: 18px; }
 .st-key path { fill: none; stroke: var(--text-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Hero graphic (panorama and map variants) ---------- */
+/* ---------- Hero graphic: the 119 miles as a panorama ---------- */
 .hero-card .hero-number { margin-bottom: 8px; }
 .hero-card .lede { max-width: 58ch; margin: 0; }
 .hero-card .service-tile .risk { margin-top: 10px; }
-.hero-h text, .hero-v text { font-family: var(--sans); }
 .hero-h .sky { fill: var(--surface); }
-.hero-h .floor, .hero-v .floor { fill: var(--land); }
-.hero-h .mtn, .hero-v .mtn { fill: var(--land-edge); opacity: .6; }
-.hero-h .region, .hero-v .region { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; fill: var(--text-3); font-weight: 600; }
+.hero-h .floor { fill: var(--land); }
+.hero-h .mtn { fill: var(--land-edge); opacity: .6; }
+.hero-h .region { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; fill: var(--text-3); font-weight: 600; }
 .hero-h .river { fill: var(--sea); }
-.hero-v .river-v { fill: none; stroke: var(--sea); stroke-width: 5; stroke-linecap: round; }
-.hero-v .river-v.small { stroke-width: 3; }
-.hero-h .river-lbl, .hero-v .river-lbl { font-size: 11px; font-style: italic; fill: var(--text-2); }
-.hero-v .lake { fill: var(--sea); opacity: .45; stroke: var(--sea); stroke-dasharray: 3 3; }
-.hero-v .lake-lbl { font-size: 11px; font-style: italic; fill: var(--text-2); }
-.hero-h .town rect { fill: var(--land-edge); }
-.hero-v .city { fill: var(--land-edge); }
-.hero-h .callout, .hero-v .callout { font-family: var(--serif); font-size: 17px; font-weight: 600; fill: var(--text); }
-.hero-h .leader, .hero-v .leader { stroke: var(--text-3); stroke-width: 1; }
-.hero-h .tie, .hero-v .tie { stroke: var(--text-3); stroke-width: 1.4; fill: none; opacity: .45; }
-.hero-h .rail, .hero-v .rail { stroke: var(--text-3); stroke-width: 3.5; stroke-dasharray: 7 5; opacity: .75; }
-.hero-h .rail.laid, .hero-v .rail.laid { stroke: var(--st-track); stroke-width: 5; stroke-dasharray: none; opacity: 1; }
-.hero-h .s line, .hero-v .s line { stroke: var(--st-track); stroke-width: 1.4; opacity: .6; }
-.hero-h .s.wip circle:not(.hit), .hero-v .s.wip circle:not(.hit) { fill: var(--accent); stroke: var(--surface); stroke-width: 1; }
-.hero-h .s .hit, .hero-v .s .hit { fill: transparent; }
-.hero-h .s:hover line, .hero-v .s:hover line { stroke-width: 3; opacity: 1; }
-.hero-h .s:focus, .hero-v .s:focus, .hero-h .marker:focus, .hero-v .marker:focus { outline: none; }
-.hero-h .marker .dot, .hero-v .marker .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
-.hero-h .marker .pulse, .hero-v .marker .pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: hero-pulse 1.8s ease-out infinite; }
-.hero-h .pill-bg, .hero-v .pill-bg { fill: var(--st-track); }
-.hero-h .pill-txt, .hero-v .pill-txt { font-family: var(--mono); font-size: 11px; font-weight: 700; fill: #fff; letter-spacing: .04em; }
-.hero-h .end-lbl, .hero-v .end-lbl { font-family: var(--mono); font-size: 11px; fill: var(--text-3); }
+.hero-h .river-lbl { font-size: 11px; font-style: italic; fill: var(--text-2); }
+.hero-h .callout { font-family: var(--serif); font-size: 17px; font-weight: 600; fill: var(--text); }
+.hero-h .leader { stroke: var(--text-3); stroke-width: 1; }
+.hero-h .rail { stroke: var(--text-3); stroke-width: 3.5; stroke-dasharray: 7 5; opacity: .75; }
+.hero-h .rail.laid { stroke: var(--st-track); stroke-width: 5; stroke-dasharray: none; opacity: 1; }
+.hero-h .s line { stroke: var(--text-2); stroke-width: 1.5; opacity: .7; }
+.hero-h .s .hit { fill: transparent; }
+.hero-h .s:hover line { stroke-width: 3; opacity: 1; }
+.hero-h .s:focus, .hero-h .marker:focus { outline: none; }
+.hero-h .marker .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.hero-h .marker .pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: hero-pulse 1.8s ease-out infinite; }
+.hero-h .pill-bg { fill: var(--st-track); }
+.hero-h .pill-txt { font-family: var(--mono); font-size: 11px; font-weight: 700; fill: #fff; letter-spacing: .04em; }
+.hero-h .end-lbl { font-family: var(--mono); font-size: 11px; fill: var(--text-3); }
 @keyframes hero-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
-@media (prefers-reduced-motion: reduce) { .hero-h .marker .pulse, .hero-v .marker .pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-h .marker .pulse { animation: none; } }
 .hero-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-2); margin: 10px 0 0; }
 .hero-key span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-key svg { width: 14px; height: 14px; }
-.hero-key .k-done { stroke: var(--st-track); stroke-width: 2; }
-.hero-key .k-wip { fill: var(--accent); }
+.hero-key .k-done { stroke: var(--text-2); stroke-width: 2; }
 .hero-key i { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--text-3); }
 .hero-key i.k-laid { border-top: 3px solid var(--st-track); }
 .hstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -632,15 +622,10 @@ details.more-feed[open] summary { display: none; }
   .hh-head { align-items: flex-start; }
   .hero-h { width: 960px; max-width: none; }
 }
-
-/* vertical: north-up map beside the numbers; stacks on phones */
-.hero-vert { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
-.hv-map .hero-v { display: block; width: 100%; height: auto; border-radius: 8px; }
-.hv-text .service-tile { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
-.hv-text .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 720px) {
-  .hero-vert { grid-template-columns: minmax(0, 1fr); }
-  .hv-map { order: 2; } .hv-text { display: contents; }
-  .hv-text > .hero-top, .hv-text > .hero-number, .hv-text > .lede { order: 1; }
-  .hv-text > .service-tile, .hv-text > .hstats, .hv-text > .hero-sources { order: 3; }
-}
+.hero-h .town { fill: color-mix(in srgb, var(--land-edge), var(--text-3) 30%); }
+.hero-h .beyond { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .7; }
+.hero-h .endcap { stroke: var(--text-3); stroke-width: 1.5; }
+.hero-h .s.wip line { stroke: var(--accent); opacity: 1; stroke-width: 2.4; }
+.hero-h .bracket { fill: none; stroke: var(--text-3); stroke-width: 1; }
+.hero-h .count { font-family: var(--mono); font-size: 10.5px; fill: var(--text-2); }
+.hero-key .k-wip { stroke: var(--accent); stroke-width: 2.6; }
