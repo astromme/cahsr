@@ -1,0 +1,53 @@
+{
+  "note": "Schematic. Section lengths are approximate and drawn roughly to scale; Phase 1 is about 494 miles from San Francisco to Anaheim.",
+  "stages": [
+    { "id": "shared", "label": "Shared corridor, electrified (Caltrain)" },
+    { "id": "cleared", "label": "Environmentally cleared, not funded" },
+    { "id": "procuring", "label": "Design & procurement" },
+    { "id": "construction", "label": "Under construction" },
+    { "id": "track", "label": "Track laid" }
+  ],
+  "stations": [
+    { "name": "San Francisco", "mi": 0 },
+    { "name": "Millbrae", "mi": 14, "minor": true },
+    { "name": "San Jose", "mi": 48 },
+    { "name": "Gilroy", "mi": 78, "minor": true },
+    { "name": "Merced", "mi": 138 },
+    { "name": "Madera", "mi": 170, "minor": true },
+    { "name": "Fresno", "mi": 195 },
+    { "name": "Kings/Tulare", "mi": 230, "minor": true },
+    { "name": "Bakersfield", "mi": 307 },
+    { "name": "Palmdale", "mi": 390 },
+    { "name": "Burbank", "mi": 435, "minor": true },
+    { "name": "Los Angeles", "mi": 449 },
+    { "name": "Anaheim", "mi": 479 }
+  ],
+  "sections": [
+    { "name": "San Francisco – San Jose", "from": 0, "to": 48, "stage": "shared", "detail": "Trains will share Caltrain's tracks, electrified in 2024. Environmentally cleared Aug 2022.", "sources": ["caltrain"] },
+    { "name": "San Jose – Merced", "from": 48, "to": 138, "stage": "cleared", "detail": "Including the Pacheco Pass tunnels. Environmentally cleared Apr 2022.", "sources": ["wikipedia"] },
+    { "name": "Merced – Madera", "from": 138, "to": 170, "stage": "procuring", "detail": "Northern extension of the first operating segment. Civil works contractor being selected.", "sources": ["mercedMadera"] },
+    { "name": "Madera – Poplar Ave", "from": 170, "to": 289, "stage": "construction", "detail": "The 119 miles under construction since 2015: >90 miles of guideway and 70+ structures done.", "sources": ["nov12"] },
+    { "name": "Poplar Ave – Bakersfield", "from": 289, "to": 307, "stage": "procuring", "detail": "Southern extension to a temporary terminal north of downtown Bakersfield.", "sources": ["bp2026"] },
+    { "name": "Bakersfield – Palmdale", "from": 307, "to": 390, "stage": "cleared", "detail": "Over the Tehachapi Mountains. Environmentally cleared Aug 2021.", "sources": ["wikipedia"] },
+    { "name": "Palmdale – Burbank", "from": 390, "to": 435, "stage": "cleared", "detail": "Under the San Gabriel Mountains. Environmentally cleared Jun 2024.", "sources": ["wikipedia"] },
+    { "name": "Burbank – Los Angeles", "from": 435, "to": 449, "stage": "cleared", "detail": "Environmentally cleared Jan 2022.", "sources": ["wikipedia"] },
+    { "name": "Los Angeles – Anaheim", "from": 449, "to": 479, "stage": "cleared", "detail": "Last section cleared, Oct 2026: all of Phase 1 now has environmental approval.", "sources": ["oct29"] }
+  ],
+  "focus": {
+    "label": "The 119 miles under construction",
+    "from": 170,
+    "to": 289,
+    "packages": [
+      { "name": "CP 1", "from": 170, "to": 202 },
+      { "name": "CP 2-3", "from": 202, "to": 267 },
+      { "name": "CP 4", "from": 267, "to": 289 }
+    ],
+    "places": [
+      { "name": "Madera", "mi": 170 },
+      { "name": "Fresno", "mi": 195 },
+      { "name": "Hanford", "mi": 230 },
+      { "name": "Corcoran", "mi": 245 },
+      { "name": "Poplar Ave", "mi": 289 }
+    ]
+  }
+}

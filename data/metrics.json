@@ -1,0 +1,64 @@
+{
+  "track": {
+    "laid": 0,
+    "total": 119,
+    "unit": "miles",
+    "status": "Starting soon",
+    "statusTone": "pending",
+    "headline": "No mainline track laid yet",
+    "detail": "Rail and equipment are staged at the southern railhead in Kern County. The Authority's board chair says the first track goes down by the end of 2026.",
+    "contractor": "Kiewit · Stacy and Witbeck · Herzog JV",
+    "asOf": "2026-12-04",
+    "sources": ["fresnoBee", "railhead", "trackSystems"]
+  },
+  "counters": [
+    {
+      "id": "structures",
+      "label": "Major structures complete",
+      "value": 70,
+      "display": "70+",
+      "of": 92,
+      "ofDisplay": "~92",
+      "note": "22 more underway",
+      "asOf": "2026-11-12",
+      "sources": ["nov12"]
+    },
+    {
+      "id": "guideway",
+      "label": "Guideway miles complete",
+      "value": 90,
+      "display": "90+",
+      "of": 119,
+      "ofDisplay": "119",
+      "note": "Roadbed, viaducts and trenches the track will sit on",
+      "asOf": "2026-11-12",
+      "sources": ["nov12"]
+    },
+    {
+      "id": "trainsets",
+      "label": "Trainsets ordered",
+      "value": 3,
+      "display": "3",
+      "note": "Siemens Velaro Novo, options for more. Testing from early 2030",
+      "asOf": "2026-10-29",
+      "sources": ["oct29", "trainsetsDeck"]
+    },
+    {
+      "id": "jobs",
+      "label": "Construction jobs created",
+      "value": 21063,
+      "display": "21,063",
+      "note": "Cumulative since 2015; up to 1,700 workers on site daily",
+      "asOf": "2026-11-12",
+      "sources": ["nov12"]
+    }
+  ],
+  "service": {
+    "target": 2033,
+    "segment": "Merced – Bakersfield",
+    "officialLabel": "Authority target",
+    "risk": "Sep 2034",
+    "riskLabel": "Inspector General: schedule could slip to",
+    "sources": ["bp2026", "oig2026"]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Inspector General warnings",
+  "intro": "The Authority's independent Office of the Inspector General reviewed the 2026 Business Plan in July 2026. It called the plan a \"meaningful improvement\" over the draft, but flagged these risks.",
+  "asOf": "2026-07-31",
+  "findings": [
+    {
+      "headline": "Cash could run out around December 2027",
+      "detail": "Without borrowing against future cap-and-invest revenue, the Authority could exhaust its cash. It needs about $2.2B for the rest of FY 2027-28.",
+      "tone": "critical"
+    },
+    {
+      "headline": "$9.5B needed over five years",
+      "detail": "The plan's funding needs for FY 2027-28 through FY 2031-32 depend on borrowing that requires new legal protections for the revenue stream.",
+      "tone": "serious"
+    },
+    {
+      "headline": "Borrowing could cost up to $6.6B",
+      "detail": "The plan assumes $3.6B in borrowing costs. Including financing and settlement costs the plan leaves out, Merced – Bakersfield would cost $47.7B rather than $35.7B.",
+      "tone": "serious"
+    },
+    {
+      "headline": "Service could slip to September 2034",
+      "detail": "The construction finish moved from Dec 2031 to Sep 2032, and the Authority's own risk analysis puts the latest completion at Sep 2034. The plan doesn't disclose this range.",
+      "tone": "warning"
+    }
+  ],
+  "sources": ["oig2026"]
+}

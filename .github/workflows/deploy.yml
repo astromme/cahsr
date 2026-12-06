@@ -1,0 +1,40 @@
+name: Build and deploy
+
+# Publishes dist/ to the root of the gh-pages branch. PR previews live under
+# gh-pages:/pr-preview/ (see preview.yml) and are left untouched here.
+# Pages setting: Settings → Pages → Source: "Deploy from a branch", gh-pages, / (root).
+#
+# Note: this repository uses SHA-256 git objects, which actions/checkout can't fetch,
+# so the workflows clone with plain git.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 14 * * *" # daily, ~6-7am Pacific: refresh Bluesky/YouTube feeds
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out
+        run: git clone --quiet --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh feeds (keeps the committed copy if a source is down)
+        run: npm run fetch
+      - name: Build site
+        run: npm run build
+      - name: Publish to gh-pages
+        run: bash scripts/publish-pages.sh root dist "Deploy ${GITHUB_SHA::12} (${{ github.event_name }})"

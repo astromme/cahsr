@@ -1,0 +1,75 @@
+{
+  "spent": {
+    "value": 15.9,
+    "display": "~$15.9B",
+    "label": "Spent to date, all sources",
+    "asOf": "2026-08-31",
+    "sources": ["spending"]
+  },
+  "segmentCost": {
+    "value": 35.7,
+    "display": "$35.7B",
+    "label": "Merced – Bakersfield cost estimate",
+    "detail": "Scaled-back scope: shorter route, temporary Bakersfield terminal, relocated Merced station.",
+    "withFinancing": "$47.7B",
+    "withFinancingLabel": "Inspector General, including financing and settlement costs the plan leaves out",
+    "sources": ["bp2026", "oig2026"]
+  },
+  "phase1": {
+    "rightSized": "$126B",
+    "full": "$231B",
+    "label": "San Francisco – Los Angeles/Anaheim (Phase 1)",
+    "detail": "The 2026 plan re-estimated the original scope at $231B and proposes a \"right-sized\" $126B version that shares more track with other railroads.",
+    "sources": ["bp2026", "ktvuCost"]
+  },
+  "gap": {
+    "title": "Merced – Bakersfield: available vs needed, through 2045",
+    "note": "Legislative Analyst's Office reading of the Draft 2026 Business Plan. \"Available\" counts future cap-and-invest revenue through 2045, not cash on hand. For the full 171-mile segment the LAO says costs are likely a few billion more.",
+    "bars": [
+      { "label": "Available", "value": 39, "display": "~$39B" },
+      { "label": "Needed", "value": 40, "display": "~$40B", "parts": [
+        { "label": "Construction", "value": 36 },
+        { "label": "Borrowing costs", "value": 4 }
+      ] }
+    ],
+    "sources": ["lao2026"]
+  },
+  "sourcesOfFunds": {
+    "title": "Where the money comes from",
+    "items": [
+      {
+        "name": "Prop 1A bonds",
+        "amount": "~$9B for HSR",
+        "status": "Mostly spent",
+        "detail": "Voter-approved in 2008 ($9.95B total, of which ~$950M for connecting rail). The last of it was appropriated in 2022-23.",
+        "sources": ["laoOversight2026"]
+      },
+      {
+        "name": "State cap-and-invest",
+        "amount": "$1B / year to 2045",
+        "status": "The main funding source",
+        "detail": "About $8.2B received through Nov 2025. A 2025 law (SB 840 / AB 1207) guarantees $1B a year from 2026 through 2045, about $20B more. The LAO warns the revenue can be volatile.",
+        "sources": ["sb840", "draftBp2026", "laoOversight2026"]
+      },
+      {
+        "name": "Federal grants",
+        "amount": "$2.55B kept",
+        "status": "~$4B cancelled",
+        "detail": "The 2009 stimulus grant ($2.55B) was spent long ago. In July 2025 the federal government terminated two grants worth about $4B ($929M and $3.07B). California sued, then dropped the case in Dec 2025, and Congress rescinded the $929M in Feb 2026.",
+        "sources": ["fraTermination", "usaspendingFsp", "lawsuitDropped"]
+      }
+    ]
+  },
+  "federal": {
+    "title": "Federal money: awarded, then withdrawn",
+    "events": [
+      { "date": "2010", "label": "Stimulus (ARRA) grant", "amount": 2.55, "kind": "award", "detail": "Spent on Central Valley construction by 2017; not affected by later cuts." },
+      { "date": "2010", "label": "FY10 grant", "amount": 0.93, "kind": "award", "detail": "Cancelled in 2019, restored in 2021." },
+      { "date": "Dec 2023", "label": "Federal-State Partnership grant", "amount": 3.07, "kind": "award", "detail": "The largest federal award, for track, stations and trainsets." },
+      { "date": "Jul 2025", "label": "Both grants terminated", "amount": -4.0, "kind": "cut", "detail": "After a compliance review found the Authority in default. Only ~$1.4M of the $3.07B grant had been spent." },
+      { "date": "Aug 2025", "label": "$175M more withdrawn", "amount": -0.18, "kind": "cut", "detail": "Four smaller awards, including the Madera station and Le Grand overcrossing." },
+      { "date": "Feb 2026", "label": "$929M rescinded by Congress", "amount": 0, "display": "", "kind": "info", "detail": "Made the FY10 grant cancellation permanent." }
+    ],
+    "sources": ["fraTermination", "usaspendingFsp", "lawsuitDropped"]
+  }
+}

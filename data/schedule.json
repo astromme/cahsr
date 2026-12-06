@@ -1,0 +1,15 @@
+{
+  "title": "When will trains carry passengers?",
+  "subtitle": "The first passenger service date in each plan, by the year the plan was published",
+  "note": "Each plan promised service on a different first segment, so this tracks the date the first riders were expected anywhere on the system, not the same stretch of track.",
+  "points": [
+    { "planYear": 2008, "plan": "2008 Business Plan", "service": 2020, "segment": "San Francisco – Los Angeles (anticipated)", "sources": ["wikipedia"] },
+    { "planYear": 2012, "plan": "2012 Business Plan", "service": 2022, "segment": "Initial operating section, Merced – San Fernando Valley", "sources": ["wikipedia"] },
+    { "planYear": 2016, "plan": "2016 Business Plan", "service": 2025, "segment": "Silicon Valley – Central Valley", "sources": ["wikipedia"] },
+    { "planYear": 2018, "plan": "2018 Business Plan", "service": 2029, "segment": "Silicon Valley – Central Valley", "sources": ["wikipedia"] },
+    { "planYear": 2023, "plan": "2023 Project Update Report", "service": 2030, "serviceHigh": 2033, "segment": "Merced – Bakersfield", "sources": ["wikipedia"] },
+    { "planYear": 2025, "plan": "2025 Supplemental Project Update Report", "service": 2031, "serviceHigh": 2033, "segment": "Merced – Bakersfield", "sources": ["spur2025"] },
+    { "planYear": 2026, "plan": "2026 Business Plan", "service": 2033, "segment": "Merced – Bakersfield", "sources": ["bp2026"] },
+    { "planYear": 2026, "plan": "Inspector General risk analysis", "service": 2034.7, "segment": "Merced – Bakersfield (latest date in the Authority's own risk analysis: Sep 2034)", "risk": true, "sources": ["oig2026"] }
+  ]
+}
