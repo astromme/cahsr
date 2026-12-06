@@ -1,0 +1,86 @@
+{
+  "note": "Values are contract or estimated values as published; they are not directly comparable (some include maintenance, options or escalation). Status reflects civil/structures work unless noted.",
+  "packages": [
+    {
+      "name": "Construction Package 1",
+      "scope": "Madera to Fresno · ~32 mi of civil works",
+      "contractor": "Tutor Perini / Zachry / Parsons",
+      "value": null,
+      "status": "active",
+      "statusLabel": "Wrapping up",
+      "sources": ["wikipedia"]
+    },
+    {
+      "name": "Construction Package 2-3",
+      "scope": "Fresno to Tulare/Kern county line · ~65 mi of civil works, incl. Hanford Viaduct",
+      "contractor": "Dragados-Flatiron JV",
+      "value": null,
+      "status": "active",
+      "statusLabel": "Wrapping up",
+      "sources": ["nov12", "wikipedia"]
+    },
+    {
+      "name": "Construction Package 4",
+      "scope": "Tulare/Kern county line to Poplar Ave (Shafter) · ~22 mi of civil works",
+      "contractor": "California Rail Builders (Ferrovial)",
+      "value": null,
+      "status": "complete",
+      "statusLabel": "Complete",
+      "sources": ["cp4"]
+    },
+    {
+      "name": "Southern railhead",
+      "scope": "150-acre materials yard near Wasco for track installation",
+      "contractor": "—",
+      "value": null,
+      "status": "complete",
+      "statusLabel": "Complete",
+      "sources": ["railhead"]
+    },
+    {
+      "name": "Track & systems",
+      "scope": "Rail, overhead electrification, signals and communications for the 119 miles; options for the extensions",
+      "contractor": "Kiewit / Stacy and Witbeck / Herzog JV",
+      "value": "up to $3.5B",
+      "status": "starting",
+      "statusLabel": "Starting",
+      "sources": ["trackSystems"]
+    },
+    {
+      "name": "Trainsets",
+      "scope": "3 Velaro Novo trainsets (220 mph), options for up to 19 more, 10 years of maintenance",
+      "contractor": "Siemens Mobility",
+      "value": "$772M cap",
+      "status": "starting",
+      "statusLabel": "Design",
+      "sources": ["oct29", "trainsetsDeck"]
+    },
+    {
+      "name": "Central Valley stations",
+      "scope": "Merced, Fresno, Kings/Tulare and Bakersfield station design",
+      "contractor": "Foster + Partners / Arup",
+      "value": "$35M (design)",
+      "status": "design",
+      "statusLabel": "Design",
+      "sources": ["bp2026"]
+    },
+    {
+      "name": "Merced – Madera civil works",
+      "scope": "~30 mi northern extension; construction planned late 2027 – 2030",
+      "contractor": "Being selected",
+      "value": "~$2.4B est.",
+      "status": "procuring",
+      "statusLabel": "Procurement",
+      "sources": ["mercedMadera"]
+    },
+    {
+      "name": "Bakersfield extension",
+      "scope": "Poplar Ave to a temporary north Bakersfield terminal; downtown station deferred",
+      "contractor": "Design: HNTB",
+      "value": null,
+      "status": "procuring",
+      "statusLabel": "Procurement delayed",
+      "sources": ["oig2026", "bp2026"]
+    }
+  ]
+}
