@@ -444,7 +444,7 @@ function shell({ title, description, body, current, path = '' }) {
 ${body}
 <footer class="site-footer"><div class="inner">
   <h2>Built by rail fans</h2>
-  <p>This is an <strong>unofficial fan site</strong>, not affiliated with the California High-Speed Rail Authority. Figures come from the Authority's releases and reports, the Inspector General, the Legislative Analyst's Office and news coverage; every number links to its source. <a href="${path}about.html">How this works</a> · <a href="${esc(site.repo)}">Source on GitHub</a></p>
+  <p>This is an <strong>unofficial fan site</strong>, not affiliated with the California High-Speed Rail Authority. Figures come from the Authority's releases and reports, the Inspector General, the Legislative Analyst's Office and news coverage; every number links to its source. <a href="${path}about.html">How this works</a> · <a href="${esc(site.repo)}">Source on GitHub</a> · Inspired by <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a></p>
   <p class="muted">Data last reviewed ${fmtDate(site.dataReviewed)} · Feeds refreshed ${fmtDate(feeds.fetchedAt || BUILT.toISOString())} · Built ${fmtDate(BUILT.toISOString())}</p>
 </div></footer>
 <script>${TIP_JS}</script>
@@ -484,6 +484,7 @@ function aboutPage() {
   <article class="card prose">
     <h2>What is this?</h2>
     <p>${esc(site.name)} is an unofficial, fan-made tracker for <strong>California High-Speed Rail</strong>, the 494-mile line planned to link San Francisco and Los Angeles/Anaheim in under three hours. It tries to answer one question at a glance: <em>how far along is it, really?</em></p>
+    <p>The idea comes from <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a>, which tracks the Gateway Program's new Hudson River tunnel the same way: one headline number, a clear picture of what's left, and sources for everything.</p>
     <p>Construction began in 2015 on 119 miles in the Central Valley. The first passenger service is planned between Merced and Bakersfield (171 miles), with the rest of the route environmentally cleared but not yet funded.</p>
 
     <h2>What we track</h2>
