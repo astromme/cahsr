@@ -1,0 +1,11 @@
+{
+  "note": "Each layer is built on top of the one below it across the same 119 miles. Miles are the Authority's published figures where they exist; layers with no published figure show zero until work starts.",
+  "total": 119,
+  "layers": [
+    { "id": "guideway", "label": "Guideway", "detail": "Embankments, viaducts, trenches and the roadbed: the civil works the track sits on.", "done": 90, "display": "90+", "status": "active", "statusLabel": "Nearly done", "asOf": "2026-11-12", "sources": ["nov12"] },
+    { "id": "track", "label": "Track", "detail": "Rail, concrete ties and ballast. Materials are staged at the Wasco railhead; first rail expected by the end of 2026.", "done": 0, "display": "0", "status": "pending", "statusLabel": "Starting", "asOf": "2026-12-04", "sources": ["fresnoBee", "railhead"] },
+    { "id": "power", "label": "Overhead power", "detail": "25 kV catenary wire, poles and traction substations. Part of the $3.5B track and systems contract.", "done": 0, "display": "0", "status": "later", "statusLabel": "Not started", "asOf": "2026-12-04", "sources": ["trackSystems"] },
+    { "id": "signals", "label": "Signals & comms", "detail": "Train control, fiber and radio along the line, also in the track and systems contract.", "done": 0, "display": "0", "status": "later", "statusLabel": "Not started", "asOf": "2026-12-04", "sources": ["trackSystems"] },
+    { "id": "testing", "label": "Testing", "detail": "Trainsets run the line at speed before it can be certified for passengers. Planned from early 2030.", "done": 0, "display": "0", "status": "later", "statusLabel": "From 2030", "asOf": "2026-10-29", "sources": ["oct29"] }
+  ]
+}

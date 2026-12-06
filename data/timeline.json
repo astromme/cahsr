@@ -1,35 +1,191 @@
 {
   "checklist": [
-    { "step": "Environmental clearance", "status": "done", "detail": "All 494 miles of Phase 1 cleared as of Oct 2026.", "when": "Done", "sources": ["oct29"] },
-    { "step": "Civil works: 119 miles", "status": "active", "detail": "70+ structures and 90+ miles of guideway done; 22 structures still underway.", "when": "Wrapping up 2026–27", "sources": ["nov12"] },
-    { "step": "Track, power & signals", "status": "active", "detail": "$3.5B contract awarded Jun 2026. Materials staged at the Wasco railhead; first rail expected by end of 2026.", "when": "Starting now", "sources": ["trackSystems", "fresnoBee"] },
-    { "step": "Merced & Bakersfield extensions", "status": "next", "detail": "Merced – Madera civil works in procurement (~$2.4B). Bakersfield extension procurement delayed and scaled back.", "when": "Build ~2027–2030", "sources": ["mercedMadera", "oig2026"] },
-    { "step": "Trainsets", "status": "next", "detail": "Siemens contract approved Oct 2026: 3 trainsets, delivery around end of 2029.", "when": "Testing from 2030", "sources": ["oct29"] },
-    { "step": "Stations", "status": "next", "detail": "Designs for Merced, Fresno, Kings/Tulare and Bakersfield. Merced moved from downtown; Bakersfield starts with a temporary terminal.", "when": "Construction bids 2027", "sources": ["bp2026", "oig2026"] },
-    { "step": "Testing & certification", "status": "later", "detail": "Dynamic testing in the Central Valley, operator training and safety certification.", "when": "2030–2032", "sources": ["oct29"] },
-    { "step": "Passenger service, Merced – Bakersfield", "status": "later", "detail": "About 8 round trips a day assumed in the 2026 plan.", "when": "2033 target", "sources": ["bp2026"] }
+    {
+      "step": "Environmental clearance",
+      "status": "done",
+      "detail": "All 494 miles of Phase 1 cleared as of Oct 2026.",
+      "when": "Done",
+      "sources": [
+        "oct29"
+      ]
+    },
+    {
+      "step": "Civil works: 119 miles",
+      "status": "active",
+      "detail": "70+ structures and 90+ miles of guideway done; 22 structures still underway.",
+      "when": "Wrapping up 2026–27",
+      "sources": [
+        "nov12"
+      ]
+    },
+    {
+      "step": "Track, power & signals",
+      "status": "active",
+      "detail": "$3.5B contract awarded Jun 2026. Materials staged at the Wasco railhead; first rail expected by end of 2026.",
+      "when": "Starting now",
+      "sources": [
+        "trackSystems",
+        "fresnoBee"
+      ]
+    },
+    {
+      "step": "Merced & Bakersfield extensions",
+      "status": "next",
+      "detail": "Merced – Madera civil works in procurement (~$2.4B). Bakersfield extension procurement delayed and scaled back.",
+      "when": "Build ~2027–2030",
+      "sources": [
+        "mercedMadera",
+        "oig2026"
+      ]
+    },
+    {
+      "step": "Trainsets",
+      "status": "next",
+      "detail": "Siemens contract approved Oct 2026: 3 trainsets, delivery around end of 2029.",
+      "when": "Testing from 2030",
+      "sources": [
+        "oct29"
+      ]
+    },
+    {
+      "step": "Stations",
+      "status": "next",
+      "detail": "Designs for Merced, Fresno, Kings/Tulare and Bakersfield. Merced moved from downtown; Bakersfield starts with a temporary terminal.",
+      "when": "Construction bids 2027",
+      "sources": [
+        "bp2026",
+        "oig2026"
+      ]
+    },
+    {
+      "step": "Testing & certification",
+      "status": "later",
+      "detail": "Dynamic testing in the Central Valley, operator training and safety certification.",
+      "when": "2030–2032",
+      "sources": [
+        "oct29"
+      ]
+    },
+    {
+      "step": "Passenger service, Merced – Bakersfield",
+      "status": "later",
+      "detail": "About 8 round trips a day assumed in the 2026 plan.",
+      "when": "2033 target",
+      "sources": [
+        "bp2026"
+      ]
+    }
   ],
   "upcoming": [
-    { "date": "Dec 2026", "label": "First mainline track laid (target)" },
-    { "date": "Jan 2027", "label": "New governor takes office" },
-    { "date": "Late 2027", "label": "Merced – Madera construction begins (planned)" },
-    { "date": "Dec 2027", "label": "Cash runs out without borrowing (Inspector General)", "risk": true },
-    { "date": "End 2029", "label": "First trainsets delivered" },
-    { "date": "Early 2030", "label": "Trainset testing begins in the Central Valley" },
-    { "date": "2032", "label": "Merced – Bakersfield construction complete" },
-    { "date": "2033", "label": "Passenger service begins (target)" },
-    { "date": "~2040", "label": "San Francisco – Los Angeles, right-sized scope (per 2026 plan coverage)" }
+    {
+      "date": "Dec 2026",
+      "label": "First mainline track laid (target)"
+    },
+    {
+      "date": "Jan 2027",
+      "label": "New governor takes office"
+    },
+    {
+      "date": "Late 2027",
+      "label": "Merced – Madera construction begins (planned)"
+    },
+    {
+      "date": "Dec 2027",
+      "label": "Cash runs out without borrowing (Inspector General)",
+      "risk": true
+    },
+    {
+      "date": "Early 2030",
+      "label": "First trainsets delivered (Feb 2030 at the latest)"
+    },
+    {
+      "date": "2030",
+      "label": "Trainset testing begins in the Central Valley"
+    },
+    {
+      "date": "2032",
+      "label": "Merced – Bakersfield construction complete"
+    },
+    {
+      "date": "2033",
+      "label": "Passenger service begins (target)"
+    },
+    {
+      "date": "~2040",
+      "label": "San Francisco – Los Angeles, right-sized scope (per 2026 plan coverage)"
+    }
   ],
   "recent": [
-    { "date": "2026-11-12", "label": "Hanford Viaduct, the largest structure, completed; jobs pass 21,000", "sources": ["nov12"] },
-    { "date": "2026-10-29", "label": "Joe Stephenshaw named interim CEO after Ian Choudri resigns", "sources": ["ceoResigns"] },
-    { "date": "2026-10-28", "label": "Siemens trainset contract approved; LA – Anaheim cleared, completing Phase 1 clearance", "sources": ["oct29"] },
-    { "date": "2026-07-31", "label": "Inspector General: cash could run out by Dec 2027", "sources": ["oig2026"] },
-    { "date": "2026-06-24", "label": "Private consortium signs co-development agreement for future segments", "sources": ["p3"] },
-    { "date": "2026-06-01", "label": "2026 Business Plan adopted; $3.5B track & systems contract approved", "sources": ["bp2026", "trackSystems"] },
-    { "date": "2026-02-03", "label": "Southern railhead near Wasco completed", "sources": ["railhead"] },
-    { "date": "2025-12-23", "label": "California drops lawsuit over cancelled federal grants", "sources": ["lawsuitDropped"] },
-    { "date": "2025-09-19", "label": "$1B a year of cap-and-invest funding through 2045 signed into law", "sources": ["sb840"] },
-    { "date": "2025-07-16", "label": "Federal government terminates ~$4B in grants", "sources": ["fraTermination"] }
+    {
+      "date": "2026-11-12",
+      "label": "Hanford Viaduct, the largest structure, completed; jobs pass 21,000",
+      "sources": [
+        "nov12"
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "label": "Joe Stephenshaw named interim CEO after Ian Choudri resigns",
+      "sources": [
+        "ceoResigns"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "label": "Siemens trainset contract approved; LA – Anaheim cleared, completing Phase 1 clearance",
+      "sources": [
+        "oct29"
+      ]
+    },
+    {
+      "date": "2026-07-31",
+      "label": "Inspector General: cash could run out by Dec 2027",
+      "sources": [
+        "oig2026"
+      ]
+    },
+    {
+      "date": "2026-06-24",
+      "label": "Private consortium signs co-development agreement for future segments",
+      "sources": [
+        "p3"
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "label": "2026 Business Plan adopted; $3.5B track & systems contract approved",
+      "sources": [
+        "bp2026",
+        "trackSystems"
+      ]
+    },
+    {
+      "date": "2026-02-03",
+      "label": "Southern railhead near Wasco completed",
+      "sources": [
+        "railhead"
+      ]
+    },
+    {
+      "date": "2025-12-23",
+      "label": "California drops lawsuit over cancelled federal grants",
+      "sources": [
+        "lawsuitDropped"
+      ]
+    },
+    {
+      "date": "2025-09-19",
+      "label": "$1B a year of cap-and-invest funding through 2045 signed into law",
+      "sources": [
+        "sb840"
+      ]
+    },
+    {
+      "date": "2025-07-16",
+      "label": "Federal government terminates ~$4B in grants",
+      "sources": [
+        "fraTermination"
+      ]
+    }
   ]
 }
