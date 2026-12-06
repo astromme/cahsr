@@ -138,6 +138,13 @@
       ]
     },
     {
+      "date": "2026-09-15",
+      "label": "Inspector General: $624,000 of consultant travel not allowable; Authority to carry out only some of the fixes",
+      "sources": [
+        "oigTravel"
+      ]
+    },
+    {
       "date": "2026-07-31",
       "label": "Inspector General: cash could run out by Dec 2027",
       "sources": [
@@ -178,13 +185,6 @@
       "label": "$1B a year of cap-and-invest funding through 2045 signed into law",
       "sources": [
         "sb840"
-      ]
-    },
-    {
-      "date": "2025-07-16",
-      "label": "Federal government terminates ~$4B in grants",
-      "sources": [
-        "fraTermination"
       ]
     }
   ]
