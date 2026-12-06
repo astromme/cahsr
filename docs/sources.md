@@ -15,19 +15,22 @@ How to use this file:
   data file that uses it. Prefer a primary document (news release, board PDF, OIG report) over
   a news story about it; use the story when it adds reporting the document lacks.
 
-## Feeds that work from CI (candidates for `scripts/fetch-feeds.mjs`)
+## Feeds that work from CI
+
+"In use" feeds are pulled by `scripts/fetch-feeds.mjs` (shown on the site) or read by
+`scripts/check-sources.mjs` (the `npm run check` report). The rest are verified spares.
 
 | Feed | What it carries | Status |
 |---|---|---|
 | `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=cahsra.bsky.social` | Authority's Bluesky posts (photos, milestones) | In use |
 | `https://www.youtube.com/feeds/videos.xml?channel_id=UCm37ESFs9ZKyPK4ge4LW6xg` | Authority's YouTube uploads (construction updates, board meetings) | In use |
-| `https://www.youtube.com/feeds/videos.xml?channel_id=UCqV3tN3k7n09j9hRpmlK0mQ` | Lucid Stew: monthly "Stew's High Speed Rail News" and CAHSR drone/explainer videos (latest Dec 3, 2026) | Works |
+| `https://www.youtube.com/feeds/videos.xml?channel_id=UCqV3tN3k7n09j9hRpmlK0mQ` | Lucid Stew: monthly "Stew's High Speed Rail News" and CAHSR drone/explainer videos (latest Dec 3, 2026) | In use (independent videos) |
 | `https://www.flickr.com/services/feeds/photos_public.gne?id=80264359@N08&format=rss2` | Authority's Flickr (`hsrcagov`) | Works, but last upload Sep 2019 |
-| `https://news.google.com/rss/search?q=%22california+high-speed+rail%22&hl=en-US&gl=US&ceid=US:en` | Google News: all coverage mentioning the project | Works; add `+when:7d` for a rolling week |
-| `https://news.google.com/rss/search?q=site:hsr.ca.gov&hl=en-US&gl=US&ceid=US:en` | Google News index of hsr.ca.gov pages (news releases appear within a day or so) | Works; the only scriptable route to Authority releases |
-| `https://www.kvpr.org/tags/high-speed-rail.rss` | KVPR (Valley Public Radio) HSR tag | Works |
-| `https://fresnoland.org/tag/high-speed-rail/feed/` | Fresnoland HSR tag | Works |
-| `https://cal.streetsblog.org/category/high-speed-rail/feed/` | Streetsblog California HSR category | Works |
+| `https://news.google.com/rss/search?q=%22california+high-speed+rail%22&hl=en-US&gl=US&ceid=US:en` | Google News: all coverage mentioning the project | In use ("In the news"), with `+when:30d` |
+| `https://news.google.com/rss/search?q=site:hsr.ca.gov&hl=en-US&gl=US&ceid=US:en` | Google News index of hsr.ca.gov pages (news releases appear within a day or so) | In use by `npm run check`; the only scriptable route to Authority releases |
+| `https://www.kvpr.org/tags/high-speed-rail.rss` | KVPR (Valley Public Radio) HSR tag | In use ("In the news") |
+| `https://fresnoland.org/tag/high-speed-rail/feed/` | Fresnoland HSR tag | In use ("In the news") |
+| `https://cal.streetsblog.org/category/high-speed-rail/feed/` | Streetsblog California HSR category | In use ("In the news") |
 | `https://cal.streetsblog.org/tag/high-speed-rail/feed/` | Streetsblog California HSR tag (fewer items) | Works |
 | `https://calmatters.org/feed/` | CalMatters, all stories (tag feed redirects to HTML) | Works |
 | `https://www.bakersfield.com/search/?f=rss&q=high-speed+rail` | Bakersfield Californian site search as RSS | Works |
