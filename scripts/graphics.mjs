@@ -330,7 +330,9 @@ export function grantFlow() {
       ${conn}</g>`;
   }).join('');
   const fx = L + slot * ev.length + (slot - bw) / 2, fy = T + (1 - run / maxV) * (H - T - B);
-  const final = `<g class="final" data-tip="${esc(`<strong>What's left: $${run.toFixed(2)}B</strong>Mostly the 2009 stimulus grant, which was spent on construction by 2017.`)}" tabindex="0">
+  const awarded = ev.filter((e) => e.amount > 0).reduce((a, e) => a + e.amount, 0);
+  const cut = -ev.filter((e) => e.amount < 0).reduce((a, e) => a + e.amount, 0);
+  const final = `<g class="final" data-tip="${esc(`<strong>What's left: $${run.toFixed(2)}B</strong>Mostly the 2009 stimulus grant, which was spent on construction by 2017, plus the RAISE and CRISI grants still being drawn down.`)}" tabindex="0">
       <rect class="wbar" x="${n1(fx)}" y="${n1(fy)}" width="${n1(bw)}" height="${n1(H - B - fy)}" rx="2"/>
       <text class="amt" x="${n1(fx + bw / 2)}" y="${n1(fy - 6)}" text-anchor="middle">$${run.toFixed(2)}B</text>
       <text class="wl" x="${n1(fx + bw / 2)}" y="${H - B + 16}" text-anchor="middle">Today</text>
@@ -338,7 +340,7 @@ export function grantFlow() {
   return `
     <h3 class="subhead">${esc(m.federal.title)}</h3>
     <div class="scroll-x">
-      <svg class="chart waterfall" viewBox="0 0 ${W} ${H}" role="img" aria-label="Federal grants: three awards totalling about $6.7 billion, then about $4.2 billion withdrawn in 2025, leaving about $2.4 billion, most of it spent years ago.">
+      <svg class="chart waterfall" viewBox="0 0 ${W} ${H}" role="img" aria-label="Federal grants: awards totalling about $${awarded.toFixed(1)} billion, then about $${cut.toFixed(1)} billion withdrawn in 2025, leaving about $${run.toFixed(1)} billion, most of it spent years ago.">
         <line class="baseline" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
         ${bars}${final}
       </svg>

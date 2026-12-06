@@ -202,5 +202,17 @@
   "inv08Response": {
     "title": "CHSRA Board: Authority response to Inspector General report 2026-INV-08, presentation (Oct 9, 2026)",
     "url": "https://hsr.ca.gov/wp-content/uploads/2026/10/2026-10-09-Agenda-Item-2-PPT-OIG_2026-INV-08_Authority_Response-A11Y.pdf"
+  },
+  "fraWithdraw2025": {
+    "title": "FRA news release: four California high-speed rail related projects withdrawn, ~$175M (Aug 26, 2025)",
+    "url": "https://railroads.fra.dot.gov/about-fra/communications/newsroom/press-releases/trumps-transportation-secretary-sean-p-duffy-4"
+  },
+  "chsraFederalGrants": {
+    "title": "CHSRA: Federal Grants page (awarded and applied-for grants table)",
+    "url": "https://hsr.ca.gov/about/transparency-accountability/funding/federal-grants/"
+  },
+  "totalExpNov2026": {
+    "title": "CHSRA Finance & Audit Committee: Total Project Expenditures with Forecasts and Grant Awards, November 2026 (data through Sep 30, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/11/Total-Project-Expenditures-with-Forecast-November-2026A11Y.pdf"
   }
 }

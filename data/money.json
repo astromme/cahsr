@@ -90,13 +90,14 @@
       },
       {
         "name": "Federal grants",
-        "amount": "$2.55B kept",
+        "amount": "$2.82B kept",
         "status": "~$4B cancelled",
-        "detail": "The 2009 stimulus grant ($2.55B) was spent long ago. In July 2025 the federal government terminated two grants worth about $4B ($929M and $3.07B). California sued, then dropped the case in Dec 2025, and Congress rescinded the $929M in Feb 2026.",
+        "detail": "The 2009 stimulus grant ($2.55B) was spent long ago. In July 2025 the federal government terminated two grants worth about $4B ($929M and $3.07B). California sued, then dropped the case in Dec 2025, and Congress rescinded the $929M in Feb 2026. Smaller RAISE and CRISI grants ($271M, including $202M for Shafter grade separations) were not cut and are still being drawn down.",
         "sources": [
           "fraTermination",
           "usaspendingFsp",
-          "lawsuitDropped"
+          "lawsuitDropped",
+          "totalExpNov2026"
         ]
       }
     ]
@@ -121,6 +122,14 @@
         "short": "FY10 grant"
       },
       {
+        "date": "2021–23",
+        "label": "RAISE and CRISI grants",
+        "amount": 0.27,
+        "kind": "award",
+        "detail": "Three RAISE grants ($69M: Wasco, Merced Extension design, Fresno depot) and a CRISI grant ($202M, six grade separations in Shafter). Not withdrawn; still being drawn down as of Sep 2026.",
+        "short": "RAISE + CRISI"
+      },
+      {
         "date": "Dec 2023",
         "label": "Federal-State Partnership grant",
         "amount": 3.07,
@@ -129,12 +138,12 @@
         "short": "Fed-State grant"
       },
       {
-        "date": "2022–24",
-        "label": "Four smaller grants",
+        "date": "By Jan 2025",
+        "label": "Four related selections",
         "amount": 0.18,
         "kind": "award",
-        "detail": "For the Madera station, the Le Grand overcrossing and other work.",
-        "short": "Smaller grants"
+        "detail": "Le Grand overcrossing on the Merced Extension (Authority, $89.6M), Madera station (Caltrans, $54.5M), Transbay DTX design ($24.7M) and a San Jose grade separation ($7.5M). Selected but never obligated.",
+        "short": "Selections"
       },
       {
         "date": "Jul 2025",
@@ -149,7 +158,7 @@
         "label": "$175M more withdrawn",
         "amount": -0.18,
         "kind": "cut",
-        "detail": "Four smaller awards, including the Madera station and Le Grand overcrossing.",
+        "detail": "FRA withdrew the four unobligated selections: Le Grand, Madera station, Transbay DTX and San Jose. Only Le Grand was the Authority’s own.",
         "short": "Withdrawn"
       },
       {
@@ -165,7 +174,10 @@
     "sources": [
       "fraTermination",
       "usaspendingFsp",
-      "lawsuitDropped"
+      "lawsuitDropped",
+      "fraWithdraw2025",
+      "chsraFederalGrants",
+      "totalExpNov2026"
     ]
   },
   "cashflow": {
