@@ -36,7 +36,9 @@ npm run dev        # build and serve at http://localhost:4321
 | `data/site.json` | Name, repo, `dataReviewed` | Bump `dataReviewed` after each full review |
 | `data/feeds.json` | Fetched automatically; do not edit by hand | `npm run fetch`, and daily in CI |
 
-`docs/updating.md` is the step-by-step playbook. `docs/sources.md` lists every source,
+`docs/updating.md` is the step-by-step playbook. `docs/track-installation.md` holds what is
+known about how and where track will be laid, and what is still unknown; extend it rather
+than searching from scratch. `docs/sources.md` lists every source,
 official and otherwise, with the feeds that work from scripts and the sites that do not.
 
 ## Things that bite
