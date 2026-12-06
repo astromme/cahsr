@@ -484,7 +484,7 @@ function aboutPage() {
   <article class="card prose">
     <h2>What is this?</h2>
     <p>${esc(site.name)} is an unofficial, fan-made tracker for <strong>California High-Speed Rail</strong>, the 494-mile line planned to link San Francisco and Los Angeles/Anaheim in under three hours. It tries to answer one question at a glance: <em>how far along is it, really?</em></p>
-    <p>The idea comes from <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a>, which tracks the Gateway Program's new Hudson River tunnel the same way: one headline number, a clear picture of what's left, and sources for everything.</p>
+    <p>The idea comes from <a href="https://hudson.tube/" target="_blank" rel="noopener">hudson.tube</a>, a progress tracker for the new Hudson River rail tunnel. We wanted the same kind of at-a-glance page for California.</p>
     <p>Construction began in 2015 on 119 miles in the Central Valley. The first passenger service is planned between Merced and Bakersfield (171 miles), with the rest of the route environmentally cleared but not yet funded.</p>
 
     <h2>What we track</h2>
