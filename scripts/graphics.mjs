@@ -455,3 +455,84 @@ export function structuresStrip() {
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Structure</th><th>Type</th><th class="num">Mile</th><th>Package</th><th>Status</th><th class="num">Date</th></tr></thead><tbody>${table}</tbody></table></div>
     </details>`;
 }
+
+// ---------- 7. Hero: the 119 miles as a cross-section ----------
+// One picture for the top of the page: every major structure at its mile, standing on (or
+// dug into) the roadbed, with the track drawn on top: ghosted where it is not yet laid.
+// Track grows north from the southern railhead, as in the corridor diagram.
+export function heroStrip() {
+  const { structures, corridor, metrics } = ctx.data;
+  if (!structures) return '';
+  const S = structures.structures;
+  const f = corridor.focus;
+  const len = f.to - f.from;
+  const t = metrics.track;
+  const W = 1000, x0 = 20, x1 = 980;
+  const RAIL = 132;               // top of rail
+  const GROUND = RAIL + 10;       // top of the ground band
+  const X = (mi) => x0 + (mi / len) * (x1 - x0);
+  const LANE = 17, GW = 17, SCALE = 1.25;
+
+  // structures: road-under and trenches sit below the rail, everything else above it
+  const above = [], below = [];
+  let maxUp = 0;
+  const glyphs = S.map((st) => {
+    const x = X(st.mi);
+    const up = st.type !== 'under' && st.type !== 'trench';
+    const lane = placeRow(up ? above : below, x - GW / 2, x + GW / 2, 1);
+    if (up) maxUp = Math.max(maxUp, lane);
+    const y = up ? RAIL - 13 - lane * LANE : GROUND + 13 + lane * LANE;
+    const type = structures.types.find((ty) => ty.id === st.type)?.label || st.type;
+    const when = st.status === 'complete' ? `Complete${st.done ? ', ' + st.done : ''}` : `Underway${st.expected ? ', expected ' + st.expected : ''}`;
+    const tip = `<strong>${esc(st.name)}</strong>${esc(type)}. ${esc(st.where)}.<br>${esc(when)}${st.ft ? ` · ${st.ft.toLocaleString()} ft` : ''}`;
+    const stem = up ? `<line class="stem" x1="0" x2="0" y1="7" y2="${n1(RAIL - 4 - y)}"/>` : '';
+    return `<g class="st ${esc(st.status)}" tabindex="0" data-tip="${esc(tip)}" transform="translate(${n1(x)} ${n1(y)})">${stem}<circle class="hit" r="8"/><path transform="scale(${SCALE})" d="${GLYPH[st.type] || GLYPH.other}"/></g>`;
+  }).join('');
+  const top = RAIL - 13 - (maxUp + 1) * LANE - 4;
+  const bottom = GROUND + 13 + below.length * LANE + 26;
+
+  // ties every few pixels; rails ghosted except the laid stretch at the south end
+  const laidX = X(len) - (t.laid / t.total) * (x1 - x0);
+  let ties = '';
+  for (let x = x0 + 2; x < x1; x += 5.5) ties += `M${n1(x)} ${RAIL - 1}v6`;
+  const laid = t.laid > 0
+    ? `<path class="tie laid" d="${ties}" clip-path="url(#hero-laid)"/><line class="rail laid" x1="${n1(laidX)}" x2="${x1}" y1="${RAIL}" y2="${RAIL}"/><line class="rail laid" x1="${n1(laidX)}" x2="${x1}" y1="${RAIL + 4}" y2="${RAIL + 4}"/>`
+    : '';
+
+  // southern railhead: a stack of rail waiting to go down, and where laying starts
+  const rh = X(280 - f.from);
+  const railhead = `<g class="railhead" tabindex="0" data-tip="${esc('<strong>Southern railhead (Wasco)</strong>Rail and equipment staging yard, completed Feb 2026. Track laying starts here and works north.')}">
+      <path class="stack" d="M${n1(rh - 14)} ${GROUND + 30}h28M${n1(rh - 12)} ${GROUND + 26}h24M${n1(rh - 10)} ${GROUND + 22}h20"/>
+      <line class="flagpole" x1="${n1(rh)}" x2="${n1(rh)}" y1="${RAIL - 2}" y2="${RAIL - 34}"/>
+      <path class="flag" d="M${n1(rh)} ${RAIL - 34}h-16l4 5l-4 5h16z"/>
+      ${t.laid === 0 ? `<circle class="pulse" cx="${n1(rh)}" cy="${RAIL + 2}" r="5"/>` : ''}
+      <text class="rh-lbl" x="${n1(rh - 20)}" y="${GROUND + 44}" text-anchor="end">${t.laid === 0 ? 'Track laying starts here →' : 'Railhead'}</text>
+    </g>`;
+
+  const places = f.places.map((p) => {
+    const x = X(p.mi - f.from);
+    const anchor = p.mi === f.from ? 'start' : p.mi === f.to ? 'end' : 'middle';
+    return `<text class="place" x="${n1(x)}" y="${bottom - 8}" text-anchor="${anchor}">${esc(p.name)}</text>`;
+  }).join('');
+
+  const nC = S.filter((s) => s.status === 'complete').length, nU = S.length - nC;
+  return `
+    <figure class="hero-fig">
+      <div class="hero-scroll"><svg class="hero-strip" viewBox="0 ${n1(top)} ${W} ${n1(bottom - top)}" role="img" aria-label="${esc(t.headline)}. Cross-section of the ${len} miles from Madera to Poplar Avenue, with one symbol per major structure: ${nC} complete, ${nU} underway.">
+        <defs><clipPath id="hero-laid"><rect x="${n1(laidX)}" y="0" width="${n1(x1 - laidX)}" height="400"/></clipPath></defs>
+        <rect class="ground" x="0" y="${GROUND}" width="${W}" height="${n1(bottom - GROUND)}"/>
+        <path class="berm" d="M${x0 - 8} ${GROUND} L${x0} ${RAIL + 6} H${x1} L${x1 + 8} ${GROUND} Z"/>
+        <path class="tie" d="${ties}"/>
+        <line class="rail" x1="${x0}" x2="${x1}" y1="${RAIL}" y2="${RAIL}"/>
+        <line class="rail" x1="${x0}" x2="${x1}" y1="${RAIL + 4}" y2="${RAIL + 4}"/>
+        ${laid}${glyphs}${railhead}${places}
+      </svg></div>
+      <figcaption class="hero-key">
+        <span><svg viewBox="-9 -9 18 18"><path class="k-complete" d="${GLYPH.viaduct}"/></svg>Structure complete</span>
+        <span><svg viewBox="-9 -9 18 18"><path class="k-underway" d="${GLYPH.over}"/></svg>Underway</span>
+        <span><i class="k-ghost"></i>Track not yet laid</span>
+        <span><i class="k-laid"></i>Track laid</span>
+        <span class="muted">Hover or tap a symbol</span>
+      </figcaption>
+    </figure>`;
+}
