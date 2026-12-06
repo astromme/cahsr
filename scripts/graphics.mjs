@@ -179,14 +179,14 @@ export function caMap() {
   }).join('');
   const p2 = ['Sacramento', 'San Diego'].map((n) => { const [x, y] = pt(n); const side = M.labels[n] || 'start'; return `<g data-tip="${esc(`<strong>${n}</strong>Phase 2, not yet planned in detail`)}"><circle class="stn-p2" cx="${n1(x)}" cy="${n1(y)}" r="3"/><text class="lbl-p2" x="${n1(x + (side === 'end' ? -7 : 7))}" y="${n1(y + 4)}" text-anchor="${side}">${esc(n)}</text></g>`; }).join('');
 
-  const [ox, oy] = PX(34.35, -121.55);
+  const [ox, oy] = PX(35.1, -122.45);
   return `
   <section class="card" aria-labelledby="map-h">
     <div class="card-head"><h2 class="eyebrow" id="map-h">Where it is</h2></div>
     <svg class="camap" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-desc">
       <desc id="map-desc">Stylized map of California with the Phase 1 route from San Francisco through the Central Valley to Los Angeles and Anaheim, colored by construction stage, and dotted Phase 2 extensions to Sacramento and San Diego.</desc>
       ${outline}
-      <text class="ocean" x="${n1(ox)}" y="${n1(oy)}" transform="rotate(-48 ${n1(ox)} ${n1(oy)})">PACIFIC OCEAN</text>
+      <text class="ocean" x="${n1(ox)}" y="${n1(oy)}" text-anchor="middle" transform="rotate(-58 ${n1(ox)} ${n1(oy)})">PACIFIC OCEAN</text>
       ${phase2}${secs}${stns}${p2}
     </svg>
     <p class="note">Phase 1, 494 miles. Dotted: Phase 2 extensions to Sacramento and San Diego, with no funding or timeline. Hover for each section's status.</p>
