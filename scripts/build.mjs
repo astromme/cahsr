@@ -44,6 +44,8 @@ const asOf = (iso) => `<span class="asof">as of ${fmtDate(iso)}</span>`;
 gfx.init({ esc, src, asOf, fmtDate, data: { site, sources, metrics, corridor, packages, money, schedule, oig, timeline, route, structures, systems, service } });
 
 // ---------- sections ----------
+// HERO=vertical builds the map variant of the hero graphic; the default is the panorama.
+const HERO_VARIANT = process.env.HERO === 'vertical' ? 'vertical' : 'horizontal';
 function hero() {
   const t = metrics.track;
   const s = metrics.service;
@@ -59,33 +61,52 @@ function hero() {
     return `<div class="hstat"><span class="v">${esc(value)}</span>${of ? `<span class="of"> of ${esc(of)}</span>` : ''}<span class="l">${esc(label)}</span></div>`;
   };
   const notes = [
+    `<li><strong>The graphic:</strong> the ${corridor.focus.to - corridor.focus.from} miles from Madera to Poplar Avenue. Each tick or dot is one major structure at its mile; rivers are placed at the viaducts that cross them. Mountains, towns and the Tulare Lake bed are schematic. ${asOf(structures.asOf)} · ${src(structures.sources)}</li>`,
     `<li><strong>Track:</strong> Contractor: ${esc(t.contractor)}. ${asOf(t.asOf)} · ${src(t.sources)}</li>`,
-    tally != null ? `<li><strong>Structures:</strong> ${tally} of ${structures.total} by our count of each structure. The Authority's headline was "${esc(structures.officialCount.display)} complete, ${structures.officialCount.underway} underway". ${asOf(structures.asOf)} · ${src(structures.sources)}</li>` : '',
+    tally != null ? `<li><strong>Structures:</strong> ${tally} of ${structures.total} by our count of each structure. The Authority's headline was "${esc(structures.officialCount.display)} complete, ${structures.officialCount.underway} underway". ${src(structures.officialCount.sources)}</li>` : '',
     ...metrics.counters.filter((c) => !(c.id === 'structures' && tally != null)).map((c) =>
       `<li><strong>${esc(c.label)}:</strong> ${esc(c.note)}. ${asOf(c.asOf)} · ${src(c.sources)}</li>`),
     `<li><strong>First passengers:</strong> ${esc(s.officialLabel)}, ${esc(s.segment)}. ${esc(s.riskLabel)} ${esc(s.risk)}. ${src(s.sources)}</li>`,
   ].join('');
-  return `
-  <section class="card hero-card" aria-labelledby="hero-h">
-    <div class="hero">
-      <div>
-        <div class="hero-top">
+  const head = `<div class="hero-top">
           <p class="eyebrow" id="hero-h">Track laid · Merced – Bakersfield</p>
           <span class="pill ${esc(t.statusTone)}">${esc(t.status)}</span>
-        </div>
-        <div class="hero-number"><span class="big">${t.laid}</span><span class="of">of <strong>${t.total}</strong> ${esc(t.unit)} of mainline track</span></div>
-        <p class="lede">${esc(t.detail)}</p>
-      </div>
-      <aside class="service-tile" aria-label="Passenger service target">
+        </div>`;
+  const number = `<div class="hero-number"><span class="big">${t.laid}</span><span class="of">of <strong>${t.total}</strong> ${esc(t.unit)} of mainline track</span></div>
+        <p class="lede">${esc(t.detail)}</p>`;
+  const service = `<aside class="service-tile" aria-label="Passenger service target">
         <p class="eyebrow">First passengers</p>
         <div class="year">${s.target}</div>
         <div class="small muted">${esc(s.officialLabel)} · about ${yearsAway} years away</div>
         <div class="risk">IG: could slip to <strong>${esc(s.risk)}</strong></div>
-      </aside>
+      </aside>`;
+  const stats = `<div class="hstats">${metrics.counters.map(stat).join('')}</div>`;
+  const about = `<details class="about-graphic hero-sources"><summary>About this graphic, dates and sources</summary><ul>${notes}</ul></details>`;
+
+  if (HERO_VARIANT === 'vertical') {
+    return `
+  <section class="card hero-card hero-vert" aria-labelledby="hero-h">
+    <div class="hv-map">${gfx.heroVertical()}${gfx.heroKey()}</div>
+    <div class="hv-text">
+      ${head}
+      ${number}
+      ${service}
+      ${stats}
+      ${about}
     </div>
-    ${gfx.heroStrip()}
-    <div class="hstats">${metrics.counters.map(stat).join('')}</div>
-    <details class="about-graphic hero-sources"><summary>Dates and sources for these figures</summary><ul>${notes}</ul></details>
+  </section>`;
+  }
+  return `
+  <section class="card hero-card hero-horiz" aria-labelledby="hero-h">
+    <div class="hh-head">${head}<span class="pan-hint">Scroll to follow the route →</span></div>
+    <div class="hh-fig">${gfx.heroHorizontal()}</div>
+    ${gfx.heroKey()}
+    <div class="hero">
+      <div>${number}</div>
+      ${service}
+    </div>
+    ${stats}
+    ${about}
   </section>`;
 }
 

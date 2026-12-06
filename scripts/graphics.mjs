@@ -456,83 +456,183 @@ export function structuresStrip() {
     </details>`;
 }
 
-// ---------- 7. Hero: the 119 miles as a cross-section ----------
-// One picture for the top of the page: every major structure at its mile, standing on (or
-// dug into) the roadbed, with the track drawn on top: ghosted where it is not yet laid.
-// Track grows north from the southern railhead, as in the corridor diagram.
-export function heroStrip() {
+// ---------- 7. Hero: the 119 miles in their landscape ----------
+// Two variants of the same picture. Horizontal: a panorama looking east across the valley to
+// the Sierra, pannable on phones. Vertical: a north-up schematic map.
+// Geography is placed from the structure records (each river at the viaduct that crosses it),
+// so nothing here is a new figure. Mountains and the lake bed are drawn schematically.
+const RIVERS = [
+  ['Fresno River Viaduct', 'Fresno R.'],
+  ['San Joaquin River Viaduct', 'San Joaquin R.'],
+  ['Kings River Bridge', 'Kings R.'],
+  ['Tule River Viaduct', 'Tule R.'],
+  ['Poso Creek Viaduct', 'Poso Cr.'],
+];
+function heroGeo() {
   const { structures, corridor, metrics } = ctx.data;
-  if (!structures) return '';
-  const S = structures.structures;
-  const f = corridor.focus;
-  const len = f.to - f.from;
+  const f = corridor.focus, len = f.to - f.from;
+  const S = structures ? structures.structures : [];
+  const at = (name) => S.find((x) => x.name === name)?.mi;
+  const rivers = RIVERS.map(([n, label]) => ({ mi: at(n), label, big: !/Cr\.$/.test(label) })).filter((r) => r.mi != null);
+  const towns = f.places.filter((p) => p.mi !== f.to).map((p) => ({ name: p.name, mi: p.mi - f.from, big: p.name === 'Fresno' }));
+  const wasco = at('State Route 46 Underpass');
+  const railheadMi = 280 - f.from; // Wasco railhead, as in the corridor diagram
+  if (wasco != null) towns.push({ name: 'Wasco', mi: wasco });
   const t = metrics.track;
-  const W = 1000, x0 = 20, x1 = 980;
-  const RAIL = 132;               // top of rail
-  const GROUND = RAIL + 10;       // top of the ground band
-  const X = (mi) => x0 + (mi / len) * (x1 - x0);
-  const LANE = 17, GW = 17, SCALE = 1.25;
-
-  // structures: road-under and trenches sit below the rail, everything else above it
-  const above = [], below = [];
-  let maxUp = 0;
-  const glyphs = S.map((st) => {
-    const x = X(st.mi);
-    const up = st.type !== 'under' && st.type !== 'trench';
-    const lane = placeRow(up ? above : below, x - GW / 2, x + GW / 2, 1);
-    if (up) maxUp = Math.max(maxUp, lane);
-    const y = up ? RAIL - 13 - lane * LANE : GROUND + 13 + lane * LANE;
+  // track grows north from the railhead
+  const laidFrom = Math.max(0, railheadMi - t.laid), laidTo = Math.min(len, railheadMi + Math.max(0, t.laid - railheadMi));
+  const tip = (st) => {
     const type = structures.types.find((ty) => ty.id === st.type)?.label || st.type;
     const when = st.status === 'complete' ? `Complete${st.done ? ', ' + st.done : ''}` : `Underway${st.expected ? ', expected ' + st.expected : ''}`;
-    const tip = `<strong>${esc(st.name)}</strong>${esc(type)}. ${esc(st.where)}.<br>${esc(when)}${st.ft ? ` · ${st.ft.toLocaleString()} ft` : ''}`;
-    const stem = up ? `<line class="stem" x1="0" x2="0" y1="7" y2="${n1(RAIL - 4 - y)}"/>` : '';
-    return `<g class="st ${esc(st.status)}" tabindex="0" data-tip="${esc(tip)}" transform="translate(${n1(x)} ${n1(y)})">${stem}<circle class="hit" r="8"/><path transform="scale(${SCALE})" d="${GLYPH[st.type] || GLYPH.other}"/></g>`;
+    return `<strong>${esc(st.name)}</strong>${esc(type)}. ${esc(st.where)}.<br>${esc(when)}${st.ft ? ` · ${st.ft.toLocaleString()} ft` : ''}`;
+  };
+  const nC = S.filter((x) => x.status === 'complete').length;
+  const railheadTip = esc(`<strong>Southern railhead (Wasco)</strong>Rail and equipment staging yard, completed Feb 2026. ${t.laid} of ${t.total} miles of track laid; laying starts here and works north.`);
+  return { f, len, S, rivers, towns, railheadMi, t, laidFrom, laidTo, tip, nC, nU: S.length - nC, railheadTip };
+}
+// a deterministic ragged ridge: height (0..1) of the Sierra skyline at mile m, highest
+// east of Tulare County (around Sequoia), lower near Madera and toward the Tehachapis
+const ridge = (m, len) => {
+  const u = m / len;
+  const massif = 0.35 + 0.65 * Math.exp(-((u - 0.62) ** 2) / 0.08);
+  const jag = 0.1 * Math.sin(m * 0.42) + 0.06 * Math.sin(m * 1.05 + 1) + 0.03 * Math.sin(m * 2.6 + 2);
+  return Math.max(0.12, massif + jag);
+};
+const panJS = `(function(){document.querySelectorAll('.pan').forEach(function(p){function u(){p.classList.toggle('more-left',p.scrollLeft>4);p.classList.toggle('more-right',p.scrollLeft+p.clientWidth<p.scrollWidth-4);var h=p.closest('.hero-card');if(h&&p.scrollLeft>40)h.classList.add('panned');}p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();});})();`;
+
+export function heroHorizontal() {
+  const g = heroGeo();
+  const W = 960, H = 320, x0 = 34, x1 = 926;
+  const X = (mi) => x0 + (mi / g.len) * (x1 - x0);
+  const HOR = 150, TRACK = 222, LBL = 30;
+
+  // Sierra skyline on the horizon
+  const pts = [];
+  for (let m = -6; m <= g.len + 6; m += 1) pts.push([X(m), HOR - 8 - ridge(m, g.len) * 70]);
+  const sierra = `<path class="mtn" d="M0 ${HOR} L${smooth(pts, 0.6).slice(1)} L${W} ${HOR} Z"/>`;
+  // rivers run out of the mountains toward the viewer, widening as they come
+  const rivers = g.rivers.map((r, i) => {
+    const x = X(r.mi), w0 = r.big ? 1.5 : 1, w1 = r.big ? 9 : 5, wig = (i % 2 ? 1 : -1) * 10;
+    const d = `M${n1(x - 4 - w0)} ${HOR} C${n1(x - 10 - w0 + wig)} ${HOR + 30} ${n1(x + 6 - w1 - wig)} ${H - 50} ${n1(x - w1)} ${H} L${n1(x + w1)} ${H} C${n1(x + 6 + w1 - wig)} ${H - 50} ${n1(x - 10 + w0 + wig)} ${HOR + 30} ${n1(x - 4 + w0)} ${HOR} Z`;
+    return `<path class="river" d="${d}"/><text class="river-lbl" x="${n1(x + w1 + 4)}" y="${H - 10}">${esc(r.label)}</text>`;
   }).join('');
-  const top = RAIL - 13 - (maxUp + 1) * LANE - 4;
-  const bottom = GROUND + 13 + below.length * LANE + 26;
-
-  // ties every few pixels; rails ghosted except the laid stretch at the south end
-  const laidX = X(len) - (t.laid / t.total) * (x1 - x0);
-  let ties = '';
-  for (let x = x0 + 2; x < x1; x += 5.5) ties += `M${n1(x)} ${RAIL - 1}v6`;
-  const laid = t.laid > 0
-    ? `<path class="tie laid" d="${ties}" clip-path="url(#hero-laid)"/><line class="rail laid" x1="${n1(laidX)}" x2="${x1}" y1="${RAIL}" y2="${RAIL}"/><line class="rail laid" x1="${n1(laidX)}" x2="${x1}" y1="${RAIL + 4}" y2="${RAIL + 4}"/>`
-    : '';
-
-  // southern railhead: a stack of rail waiting to go down, and where laying starts
-  const rh = X(280 - f.from);
-  const railhead = `<g class="railhead" tabindex="0" data-tip="${esc('<strong>Southern railhead (Wasco)</strong>Rail and equipment staging yard, completed Feb 2026. Track laying starts here and works north.')}">
-      <path class="stack" d="M${n1(rh - 14)} ${GROUND + 30}h28M${n1(rh - 12)} ${GROUND + 26}h24M${n1(rh - 10)} ${GROUND + 22}h20"/>
-      <line class="flagpole" x1="${n1(rh)}" x2="${n1(rh)}" y1="${RAIL - 2}" y2="${RAIL - 34}"/>
-      <path class="flag" d="M${n1(rh)} ${RAIL - 34}h-16l4 5l-4 5h16z"/>
-      ${t.laid === 0 ? `<circle class="pulse" cx="${n1(rh)}" cy="${RAIL + 2}" r="5"/>` : ''}
-      <text class="rh-lbl" x="${n1(rh - 20)}" y="${GROUND + 44}" text-anchor="end">${t.laid === 0 ? 'Track laying starts here →' : 'Railhead'}</text>
-    </g>`;
-
-  const places = f.places.map((p) => {
-    const x = X(p.mi - f.from);
-    const anchor = p.mi === f.from ? 'start' : p.mi === f.to ? 'end' : 'middle';
-    return `<text class="place" x="${n1(x)}" y="${bottom - 8}" text-anchor="${anchor}">${esc(p.name)}</text>`;
+  // towns: a few blocks behind the line, labelled hudson.tube-style along the top
+  const rows = [];
+  const towns = g.towns.map((tw, i) => {
+    const x = X(tw.mi);
+    const n = tw.big ? 9 : 4, blocks = [];
+    for (let k = 0; k < n; k++) {
+      const bw = 5 + ((k * 7 + i) % 4), bh = (tw.big ? 8 : 4) + ((k * 13 + i * 5) % (tw.big ? 14 : 6));
+      const bx = x - (n * 6) / 2 + k * 6;
+      blocks.push(`<rect x="${n1(bx)}" y="${n1(TRACK - 10 - bh)}" width="${bw}" height="${bh}"/>`);
+    }
+    const name = tw.name === 'Wasco' ? 'Wasco railhead' : tw.name;
+    const w = name.length * 9.5;
+    const anchor = tw.mi === 0 ? 'start' : 'middle';
+    const l = anchor === 'start' ? x - 4 : x - w / 2;
+    const row = placeRow(rows, l, l + w, 14);
+    const ly = LBL + row * 22;
+    return `<g class="town">${blocks.join('')}</g><line class="leader" x1="${n1(x)}" x2="${n1(x)}" y1="${ly + 6}" y2="${TRACK - 12}"/><text class="callout" x="${n1(anchor === 'start' ? x - 4 : x)}" y="${ly}" text-anchor="${anchor}">${esc(name)}</text>`;
   }).join('');
 
-  const nC = S.filter((s) => s.status === 'complete').length, nU = S.length - nC;
+  // track: ghost rails, laid stretch solid
+  const laid = g.t.laid > 0 ? `<line class="rail laid" x1="${n1(X(g.laidFrom))}" x2="${n1(X(g.laidTo))}" y1="${TRACK}" y2="${TRACK}"/>` : '';
+  // structures as a quiet rug beneath the line; underway ones as orange dots above it
+  const rug = g.S.map((st) => {
+    const x = X(st.mi);
+    return st.status === 'complete'
+      ? `<g class="s done" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${n1(x - 3)}" y="${TRACK + 6}" width="6" height="14"/><line x1="${n1(x)}" x2="${n1(x)}" y1="${TRACK + 8}" y2="${TRACK + 16}"/></g>`
+      : `<g class="s wip" tabindex="0" data-tip="${esc(g.tip(st))}"><circle class="hit" cx="${n1(x)}" cy="${TRACK + 13}" r="6"/><circle cx="${n1(x)}" cy="${TRACK + 13}" r="3.2"/></g>`;
+  }).join('');
+  // track-laying pill at the railhead, like a TBM marker
+  const rx = X(g.railheadMi);
+  const pillTxt = `TRACK · ${g.t.laid} MI`;
+  const pw = pillTxt.length * 7 + 16;
+  const marker = `<g class="marker" tabindex="0" data-tip="${g.railheadTip}">
+      ${g.t.laid === 0 ? `<circle class="pulse" cx="${n1(rx)}" cy="${TRACK}" r="6"/>` : ''}<circle class="dot" cx="${n1(rx)}" cy="${TRACK}" r="4.5"/>
+      <rect class="pill-bg" x="${n1(rx - pw - 8)}" y="${TRACK - 36}" width="${pw}" height="20" rx="4"/>
+      <text class="pill-txt" x="${n1(rx - pw / 2 - 8)}" y="${TRACK - 22}" text-anchor="middle">${pillTxt}</text></g>`;
+
   return `
-    <figure class="hero-fig">
-      <div class="hero-scroll"><svg class="hero-strip" viewBox="0 ${n1(top)} ${W} ${n1(bottom - top)}" role="img" aria-label="${esc(t.headline)}. Cross-section of the ${len} miles from Madera to Poplar Avenue, with one symbol per major structure: ${nC} complete, ${nU} underway.">
-        <defs><clipPath id="hero-laid"><rect x="${n1(laidX)}" y="0" width="${n1(x1 - laidX)}" height="400"/></clipPath></defs>
-        <rect class="ground" x="0" y="${GROUND}" width="${W}" height="${n1(bottom - GROUND)}"/>
-        <path class="berm" d="M${x0 - 8} ${GROUND} L${x0} ${RAIL + 6} H${x1} L${x1 + 8} ${GROUND} Z"/>
-        <path class="tie" d="${ties}"/>
-        <line class="rail" x1="${x0}" x2="${x1}" y1="${RAIL}" y2="${RAIL}"/>
-        <line class="rail" x1="${x0}" x2="${x1}" y1="${RAIL + 4}" y2="${RAIL + 4}"/>
-        ${laid}${glyphs}${railhead}${places}
-      </svg></div>
-      <figcaption class="hero-key">
-        <span><svg viewBox="-9 -9 18 18"><path class="k-complete" d="${GLYPH.viaduct}"/></svg>Structure complete</span>
-        <span><svg viewBox="-9 -9 18 18"><path class="k-underway" d="${GLYPH.over}"/></svg>Underway</span>
-        <span><i class="k-ghost"></i>Track not yet laid</span>
-        <span><i class="k-laid"></i>Track laid</span>
-        <span class="muted">Hover or tap a symbol</span>
-      </figcaption>
-    </figure>`;
+    <div class="pan" tabindex="0" role="group" aria-label="The 119 miles under construction">
+      <svg class="hero-h" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.t.headline)}. Panorama of the ${g.len} miles from Madera to Poplar Avenue, looking east to the Sierra Nevada, crossing the San Joaquin, Kings and Tule rivers. ${g.nC} of ${g.S.length} major structures complete, ${g.nU} underway.">
+        <rect class="sky" x="0" y="0" width="${W}" height="${HOR}"/>
+        ${sierra}
+        <text class="region" x="${n1(X(g.len * 0.8))}" y="${HOR - 18}" text-anchor="middle">SIERRA NEVADA</text>
+        <rect class="floor" x="0" y="${HOR}" width="${W}" height="${H - HOR}"/>
+        <text class="region" x="${n1(X(33))}" y="${H - 30}" text-anchor="middle">SAN JOAQUIN VALLEY</text>
+        ${rivers}${towns}
+        <line class="rail" x1="${x0}" x2="${x1}" y1="${TRACK}" y2="${TRACK}"/>
+        ${laid}${rug}${marker}
+        <text class="end-lbl" x="${x0}" y="${TRACK + 38}">← North</text>
+        <text class="end-lbl" x="${x1}" y="${TRACK + 38}" text-anchor="end">Poplar Ave</text>
+      </svg>
+    </div>
+    <script>${panJS}</script>`;
+}
+
+export function heroVertical() {
+  const g = heroGeo();
+  const W = 360, H = 700, LX = 150, y0 = 34, y1 = 672;
+  const Y = (mi) => y0 + (mi / g.len) * (y1 - y0);
+  // Sierra foothills along the east edge
+  const pts = [];
+  for (let m = -4; m <= g.len + 4; m += 1) pts.push([W - 20 - ridge(m, g.len) * 70, Y(m)]);
+  const sierra = `<path class="mtn" d="M${W} 0 L${smooth(pts, 0.6).slice(1)} L${W} ${H} Z"/>`;
+  // Tulare Lake bed, west of the line between the Kings and Tule rivers
+  const kings = g.rivers.find((r) => r.label === 'Kings R.'), tule = g.rivers.find((r) => r.label === 'Tule R.');
+  const lakeCy = kings && tule ? (Y(kings.mi) + Y(tule.mi)) / 2 + 6 : Y(70);
+  const lake = `<ellipse class="lake" cx="52" cy="${n1(lakeCy)}" rx="44" ry="${n1(kings && tule ? (Y(tule.mi) - Y(kings.mi)) / 2 + 4 : 60)}"/>
+    <text class="lake-lbl" x="52" y="${n1(lakeCy - 4)}" text-anchor="middle">Tulare</text><text class="lake-lbl" x="52" y="${n1(lakeCy + 9)}" text-anchor="middle">Lake bed</text>`;
+  // rivers run west out of the Sierra; Kings and Tule end in the lake bed
+  const rivers = g.rivers.map((r, i) => {
+    const y = Y(r.mi);
+    const toLake = r === kings || r === tule;
+    const ex = toLake ? 92 : 0, ey = toLake ? lakeCy + (r === kings ? -18 : 18) : y + (i % 2 ? 14 : -10);
+    const d = `M${W - 20 - ridge(r.mi, g.len) * 70 + 4} ${n1(y - 8)} C${W - 120} ${n1(y + 10)} ${LX + 40} ${n1(y - 8)} ${LX} ${n1(y)} S${n1(ex + 30)} ${n1(ey)} ${n1(ex)} ${n1(ey)}`;
+    return `<path class="river-v${r.big ? '' : ' small'}" d="${d}"/><text class="river-lbl" x="8" y="${n1(!toLake ? y - 14 : r === kings ? y - 14 : y + 22)}">${esc(r.label)}</text>`;
+  }).join('');
+  // towns to the east of the line
+  const towns = g.towns.map((tw) => {
+    const y = Y(tw.mi);
+    const name = tw.name === 'Wasco' ? 'Wasco' : tw.name;
+    const blob = tw.big ? `<circle class="city" cx="${LX + 6}" cy="${n1(y)}" r="16"/>` : `<circle class="city" cx="${LX + 4}" cy="${n1(y)}" r="7"/>`;
+    return `${blob}<text class="callout" x="${LX + 26}" y="${n1(y + 6)}">${esc(name)}</text>`;
+  }).join('');
+  // track: rails down the page
+  const laid = g.t.laid > 0 ? `<line class="rail laid" y1="${n1(Y(g.laidFrom))}" y2="${n1(Y(g.laidTo))}" x1="${LX}" x2="${LX}"/>` : '';
+  const rug = g.S.map((st) => {
+    const y = Y(st.mi);
+    return st.status === 'complete'
+      ? `<g class="s done" tabindex="0" data-tip="${esc(g.tip(st))}"><rect class="hit" x="${LX - 22}" y="${n1(y - 2.5)}" width="14" height="5"/><line x1="${LX - 16}" x2="${LX - 10}" y1="${n1(y)}" y2="${n1(y)}"/></g>`
+      : `<g class="s wip" tabindex="0" data-tip="${esc(g.tip(st))}"><circle class="hit" cx="${LX - 14}" cy="${n1(y)}" r="5"/><circle cx="${LX - 14}" cy="${n1(y)}" r="3.2"/></g>`;
+  }).join('');
+  const ry = Y(g.railheadMi);
+  const pillTxt = `TRACK · ${g.t.laid} MI`;
+  const pw = pillTxt.length * 7 + 16;
+  const marker = `<g class="marker" tabindex="0" data-tip="${g.railheadTip}">
+      ${g.t.laid === 0 ? `<circle class="pulse" cx="${LX}" cy="${n1(ry)}" r="6"/>` : ''}<circle class="dot" cx="${LX}" cy="${n1(ry)}" r="4.5"/>
+      <line class="leader" x1="${LX + 6}" x2="${LX + 26}" y1="${n1(ry)}" y2="${n1(ry - 22)}"/>
+      <rect class="pill-bg" x="${LX + 26}" y="${n1(ry - 34)}" width="${pw}" height="20" rx="4"/>
+      <text class="pill-txt" x="${LX + 26 + pw / 2}" y="${n1(ry - 20)}" text-anchor="middle">${pillTxt}</text></g>`;
+  return `
+      <svg class="hero-v" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.t.headline)}. Map of the ${g.len} miles from Madera south to Poplar Avenue, between the Sierra Nevada and the Tulare Lake bed. ${g.nC} of ${g.S.length} major structures complete, ${g.nU} underway.">
+        <rect class="floor" x="0" y="0" width="${W}" height="${H}"/>
+        ${sierra}
+        <text class="region" transform="translate(${W - 26} ${n1(Y(g.len * 0.62))}) rotate(90)" text-anchor="middle">SIERRA NEVADA</text>
+        ${lake}${rivers}
+        <line class="rail" x1="${LX}" x2="${LX}" y1="${y0}" y2="${y1}"/>
+        ${laid}${rug}${towns}${marker}
+        <text class="end-lbl" x="${LX}" y="${y1 + 18}" text-anchor="middle">Poplar Ave</text>
+        <text class="end-lbl" x="14" y="22">N ↑</text>
+      </svg>`;
+}
+
+export function heroKey() {
+  return `<div class="hero-key">
+      <span><svg viewBox="0 0 16 16"><line x1="8" x2="8" y1="3" y2="13" class="k-done"/></svg>Structure complete</span>
+      <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" class="k-wip"/></svg>Structure underway</span>
+      <span><i class="k-ghost"></i>Track not yet laid</span>
+      <span><i class="k-laid"></i>Track laid</span>
+    </div>`;
 }
