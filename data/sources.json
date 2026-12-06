@@ -95,10 +95,6 @@
     "title": "Fresno Bee (via Yahoo): board chair says first track by end of 2026 (Nov 2026)",
     "url": "https://www.yahoo.com/news/us/articles/ceo-gone-high-speed-rail-190319939.html"
   },
-  "spending": {
-    "title": "CHSRA Finance & Audit Committee: capital outlay budget and expenditures report (Aug 2026)",
-    "url": "https://hsr.ca.gov/wp-content/uploads/2026/08/FA-Capital-Outlay-Budget-and-Expenditures-Report-August-2026-A11Y.pdf"
-  },
   "draftBp2026": {
     "title": "CHSRA Draft 2026 Business Plan (Feb 28, 2026)",
     "url": "https://hsr.ca.gov/wp-content/uploads/2026/02/2026-HSR-Draft-Business-Plan-02282026.pdf"
@@ -178,5 +174,21 @@
   "svcPlan2026": {
     "title": "CHSRA Service Planning technical report to the 2026 Business Plan",
     "url": "https://hsr.ca.gov/wp-content/uploads/2026/06/26BP-Service-Planning-Tech-Report-A11Y.pdf"
+  },
+  "capOutlayNov2026": {
+    "title": "CHSRA Finance & Audit Committee: Capital Outlay Budget and Expenditure Report, November 2026 (data through Sep 30, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/11/Capital-Outlay-Budget-and-Expenditures-Report-November-2026-A11Y.pdf"
+  },
+  "fundCashNov2026": {
+    "title": "CHSRA Finance & Audit Committee: Funding and Cash Management Report, November 2026 (data through Sep 30, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/11/FA-Funding-Cash-Management-Report-November-2026-A11Y.pdf"
+  },
+  "doaOct9": {
+    "title": "CHSRA Board: Resolution #HSRA 26-13, revision of the CEO delegation of authority (Oct 9, 2026; ratified Oct 29, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/10/10.29.2026-RATIFIED-Final-Resolution-HSR26-13-DOA-A11Y.pdf"
+  },
+  "oigQuality": {
+    "title": "Office of the Inspector General: Construction Quality Oversight, Report 26-R-02 (Sep 30, 2026)",
+    "url": "https://hsr.ca.gov/wp-content/uploads/2026/08/Construction-Quality-Oversight-Review-A11Y.pdf"
   }
 }

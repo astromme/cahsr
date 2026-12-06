@@ -1,11 +1,11 @@
 {
   "spent": {
-    "value": 15.9,
-    "display": "~$15.9B",
+    "value": 16.1,
+    "display": "~$16.1B",
     "label": "Spent to date, all sources",
-    "asOf": "2026-08-31",
+    "asOf": "2026-09-30",
     "sources": [
-      "spending"
+      "capOutlayNov2026"
     ]
   },
   "segmentCost": {
@@ -139,7 +139,7 @@
       {
         "date": "Jul 2025",
         "label": "Both grants terminated",
-        "amount": -4.0,
+        "amount": -4,
         "kind": "cut",
         "detail": "After a compliance review found the Authority in default. Only ~$1.4M of the $3.07B grant had been spent.",
         "short": "Terminated"
@@ -170,8 +170,8 @@
   },
   "cashflow": {
     "title": "Cash runway: money in hand vs. the spending planned",
-    "aria": "Cumulative spending rises from under $1 billion in 2014 to $15.9 billion in August 2026. The 2026 plan's spending more than doubles after that and crosses the money available, about $22 billion, around the end of 2027.",
-    "note": "Spending is the Authority's capital outlay by fiscal year. 'Money in hand' is cash at the end of August 2026 plus the state's $1B a year of cap-and-invest and the last Prop 1A bonds; it assumes no borrowing and no new federal money. Approximate: assembled from the Authority's finance reports, the 2026-27 state budget and the Inspector General's funding table.",
+    "aria": "Cumulative spending rises from under $1 billion in 2014 to $16.1 billion in September 2026. The 2026 plan's spending more than doubles after that and crosses the money available, about $22 billion, around the end of 2027.",
+    "note": "Spending is the Authority's capital outlay by fiscal year. 'Money in hand' is cash at the end of September 2026 plus the state's $1B a year of cap-and-invest and the last Prop 1A bonds; it assumes no borrowing and no new federal money. Approximate: assembled from the Authority's finance reports, the 2026-27 state budget and the Inspector General's funding table.",
     "marker": {
       "year": 2027.96,
       "label": "Dec 2027: cash runs out",
@@ -248,9 +248,9 @@
             "label": "FY 2025-26"
           },
           {
-            "year": 2026.67,
-            "value": 15.88,
-            "label": "Aug 2026"
+            "year": 2026.75,
+            "value": 16.1,
+            "label": "Sep 2026"
           }
         ]
       },
@@ -260,9 +260,9 @@
         "dashed": true,
         "points": [
           {
-            "year": 2026.67,
-            "value": 15.88,
-            "label": "Aug 2026"
+            "year": 2026.75,
+            "value": 16.1,
+            "label": "Sep 2026"
           },
           {
             "year": 2027.5,
@@ -308,10 +308,10 @@
         "dashed": true,
         "points": [
           {
-            "year": 2026.67,
-            "value": 19.2,
-            "label": "Aug 2026",
-            "note": "$15.9B spent plus about $3.35B cash on hand"
+            "year": 2026.75,
+            "value": 19.3,
+            "label": "Sep 2026",
+            "note": "$16.1B spent plus about $3.2B cash on hand"
           },
           {
             "year": 2027.5,
@@ -321,35 +321,37 @@
           },
           {
             "year": 2028.5,
-            "value": 22.0,
+            "value": 22,
             "label": "FY 2027-28",
             "note": "$1.52B: cap-and-invest plus the last Prop 1A bonds"
           },
           {
             "year": 2029.5,
-            "value": 23.0,
+            "value": 23,
             "label": "FY 2028-29",
             "note": "$1B a year of cap-and-invest"
           },
           {
             "year": 2030.5,
-            "value": 24.0,
+            "value": 24,
             "label": "FY 2029-30"
           },
           {
             "year": 2031.5,
-            "value": 25.0,
+            "value": 25,
             "label": "FY 2030-31"
           },
           {
             "year": 2032.5,
-            "value": 26.0,
+            "value": 26,
             "label": "FY 2031-32"
           }
         ]
       }
     ],
     "sources": [
+      "fundCashNov2026",
+      "capOutlayNov2026",
       "capOutlay2026",
       "capOutlayMar2026",
       "fundCash2026",

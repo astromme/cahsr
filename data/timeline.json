@@ -138,8 +138,22 @@
       ]
     },
     {
+      "date": "2026-10-09",
+      "label": "Board revises the CEO’s authority over procurements and contracts (8–0 vote)",
+      "sources": [
+        "doaOct9"
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "label": "Inspector General: construction quality oversight is working; backlog in inspection report reviews",
+      "sources": [
+        "oigQuality"
+      ]
+    },
+    {
       "date": "2026-09-15",
-      "label": "Inspector General: $624,000 of consultant travel not allowable; Authority to carry out only some of the fixes",
+      "label": "Inspector General: $595,600 of consultant travel not allowable; Authority to carry out only some of the fixes",
       "sources": [
         "oigTravel"
       ]
@@ -171,20 +185,6 @@
       "label": "Southern railhead near Wasco completed",
       "sources": [
         "railhead"
-      ]
-    },
-    {
-      "date": "2025-12-23",
-      "label": "California drops lawsuit over cancelled federal grants",
-      "sources": [
-        "lawsuitDropped"
-      ]
-    },
-    {
-      "date": "2025-09-19",
-      "label": "$1B a year of cap-and-invest funding through 2045 signed into law",
-      "sources": [
-        "sb840"
       ]
     }
   ]
