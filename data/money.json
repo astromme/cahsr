@@ -264,7 +264,8 @@
             "value": 16.1,
             "label": "Sep 2026"
           }
-        ]
+        ],
+        "legend": "Spent so far"
       },
       {
         "label": "Planned spending",
@@ -312,10 +313,11 @@
             "label": "FY 2031-32",
             "note": "Plan: $1.78B. Merced – Bakersfield complete"
           }
-        ]
+        ],
+        "legend": "Planned spending (2026 Business Plan)"
       },
       {
-        "label": "Money in hand + $1B a year",
+        "label": "Money available",
         "color": "var(--c1)",
         "dashed": true,
         "points": [
@@ -358,7 +360,8 @@
             "value": 26,
             "label": "FY 2031-32"
           }
-        ]
+        ],
+        "legend": "Money available: spent + cash on hand + about $1B a year"
       }
     ],
     "sources": [
@@ -369,6 +372,7 @@
       "fundCash2026",
       "laoSpendPlan2026",
       "oig2026"
-    ]
+    ],
+    "lede": "When the dashed spending line rises above the blue line, the money runs out unless the Authority borrows or finds new funding."
   }
 }

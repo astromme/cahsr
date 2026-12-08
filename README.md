@@ -1,6 +1,6 @@
 # HSR Watch
 
-An unofficial fan site tracking the progress of **California High-Speed Rail**: track laid, structures built, money, Inspector General warnings, schedule history and the latest photos and videos. Every number links to its source.
+An unofficial fan site tracking the progress of **California High-Speed Rail**: track laid, structures built, money and the cash runway, schedule history and the latest photos and videos. Every number links to its source.
 
 Inspired by [hudson.tube](https://hudson.tube/).
 

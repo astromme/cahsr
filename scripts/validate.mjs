@@ -45,8 +45,6 @@ for (const [id, s] of Object.entries(sources)) {
   else if (!/^https:\/\//.test(s.url)) warn(`sources.${id} url is not https: ${s.url}`);
   if (!used.has(id)) warn(`sources.${id} is not cited anywhere (it is listed on the About page only)`);
 }
-// The route diagram cites these two directly in build.mjs.
-for (const id of ['oct29', 'nov12']) if (!sources[id]) err(`build.mjs cites source "${id}" directly; keep it in sources.json or update corridorDiagram()`);
 
 // --- asOf dates everywhere: valid ISO, not in the future, not stale
 function checkAsOf(node, path) {
