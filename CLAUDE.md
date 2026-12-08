@@ -70,8 +70,8 @@ official and otherwise, with the feeds that work from scripts and the sites that
   `npm run validate` catches a laid count with a stale tone.
 - Structure counts appear in prose too (`timeline.checklist`, `corridor.sections`). Keep
   them in step with `metrics.counters`; the validator warns when they drift.
-- `scripts/build.mjs` cites `oct29` and `nov12` directly for the route diagram note. If you
-  retire those ids, update that call.
+- The home page has no Inspector General card; `data/oig.json` is still validated, and
+  `oig2026` is cited by the cost ladder, the cash runway and the schedule chart.
 - Source ids are short and stable (`nov12`, `bp2026`, `oig2026`). Do not rename them.
 - The repository uses SHA-256 git objects; the workflows clone with plain git for that
   reason. Keep that when editing `.github/workflows/`.

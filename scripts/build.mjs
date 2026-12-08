@@ -58,28 +58,22 @@ function hero() {
     const label = isS ? 'structures complete' : c.label.replace(/^\w/, (m) => m.toLowerCase());
     return `<div class="hstat"><span class="v">${esc(value)}</span>${of ? `<span class="of"> of ${esc(of)}</span>` : ''}<span class="l">${esc(label)}</span></div>`;
   };
-  const notes = [
-    `<li><strong>The graphic:</strong> the ${corridor.focus.to - corridor.focus.from} miles from Madera to Poplar Avenue. Each tick or dot is one major structure at its mile; rivers are placed at the viaducts that cross them. The mountains and town skylines are stylized. ${asOf(structures.asOf)} · ${src(structures.sources)}</li>`,
-    `<li><strong>Track:</strong> Contractor: ${esc(t.contractor)}. ${asOf(t.asOf)} · ${src(t.sources)}</li>`,
-    tally != null ? `<li><strong>Structures:</strong> ${tally} of ${structures.total} by our count of each structure. The Authority's headline was "${esc(structures.officialCount.display)} complete, ${structures.officialCount.underway} underway". ${src(structures.officialCount.sources)}</li>` : '',
-    ...metrics.counters.filter((c) => !(c.id === 'structures' && tally != null)).map((c) =>
-      `<li><strong>${esc(c.label)}:</strong> ${esc(c.note)}. ${asOf(c.asOf)} · ${src(c.sources)}</li>`),
-    `<li><strong>First passengers:</strong> ${esc(s.officialLabel)}, ${esc(s.segment)}. ${esc(s.riskLabel)} ${esc(s.risk)}. ${src(s.sources)}</li>`,
-  ].join('');
-  const head = `<div class="hero-top">
-          <p class="eyebrow" id="hero-h">Track laid · Merced – Bakersfield</p>
-          <span class="pill ${esc(t.statusTone)}">${esc(t.status)}</span>
-        </div>`;
+  // Sources for every figure in the card, as one compact line.
+  const heroSources = [...new Set([
+    ...(structures ? [...structures.sources, ...structures.officialCount.sources] : []),
+    ...t.sources, ...metrics.counters.flatMap((c) => c.sources), ...s.sources,
+  ])];
+  const heroAsOf = [structures?.asOf, t.asOf, ...metrics.counters.map((c) => c.asOf)].filter(Boolean).sort().pop();
+  const head = `<div class="hero-top"><h2 class="eyebrow" id="hero-h">Project Overview</h2></div>`;
   const number = `<div class="hero-number"><span class="big">${t.laid}</span><span class="of">of <strong>${t.total}</strong> ${esc(t.unit)} of mainline track</span></div>
         <p class="lede">${esc(t.detail)}</p>`;
   const service = `<aside class="service-tile" aria-label="Passenger service target">
         <p class="eyebrow">First passengers</p>
         <div class="year">${s.target}</div>
         <div class="small muted">${esc(s.officialLabel)} · about ${yearsAway} years away</div>
-        <div class="risk">IG: could slip to <strong>${esc(s.risk)}</strong></div>
       </aside>`;
   const stats = `<div class="hstats">${metrics.counters.map(stat).join('')}</div>`;
-  const about = `<details class="about-graphic hero-sources"><summary>About this graphic, dates and sources</summary><ul>${notes}</ul></details>`;
+  const about = `<p class="note hero-sources">Figures ${asOf(heroAsOf)} · ${src(heroSources)}</p>`;
 
   return `
   <section class="card hero-card hero-horiz" aria-labelledby="hero-h">
@@ -95,80 +89,7 @@ function hero() {
   </section>`;
 }
 
-function corridorDiagram() {
-  const W = 1000, x0 = 28, x1 = 972;
-  const maxMi = Math.max(...corridor.stations.map((s) => s.mi));
-  const X = (mi) => x0 + (mi / maxMi) * (x1 - x0);
-  const lineY = 86;
-  const stageVar = (id) => `var(--st-${id})`;
-
-  const secs = corridor.sections.map((s) => {
-    const a = X(s.from) + (s.from === 0 ? 0 : 1.5), b = X(s.to) - 1.5;
-    const tip = `<strong>${esc(s.name)}</strong>${esc(corridor.stages.find((g) => g.id === s.stage).label)}. ${esc(s.detail)}`;
-    return `<g class="sec" tabindex="0" data-tip="${esc(tip)}">
-      <rect class="hit" x="${a}" y="${lineY - 16}" width="${b - a}" height="32"/>
-      <line x1="${a}" y1="${lineY}" x2="${b}" y2="${lineY}" stroke="${stageVar(s.stage)}" stroke-width="12" stroke-linecap="butt"/>
-    </g>`;
-  }).join('');
-
-  // station labels: major above the line, bumped up a level when they'd overlap; minor below
-  const placed = [[], []];
-  const stns = corridor.stations.map((s) => {
-    const x = X(s.mi);
-    const tip = esc(`<strong>${s.name}</strong>Planned station`);
-    if (s.minor) {
-      return `<g data-tip="${tip}"><circle class="station-minor" cx="${x}" cy="${lineY}" r="4"/>
-        <text class="lbl-minor" x="${x}" y="${lineY + 26}" text-anchor="middle">${esc(s.name)}</text></g>`;
-    }
-    const w = s.name.length * 7.8;
-    const anchor = s.mi === 0 ? 'start' : s.mi === maxMi ? 'end' : 'middle';
-    const tx = anchor === 'start' ? x - 6 : anchor === 'end' ? x + 6 : x;
-    const l = anchor === 'start' ? tx : anchor === 'end' ? tx - w : tx - w / 2;
-    const r = l + w;
-    let level = placed.findIndex((row) => row.every(([a, b]) => r + 8 < a || l - 8 > b));
-    if (level < 0) level = placed.length - 1;
-    placed[level].push([l, r]);
-    const ly = lineY - 20 - level * 17;
-    const leader = level ? `<line class="guide" x1="${x}" y1="${lineY - 8}" x2="${x}" y2="${ly + 4}"/>` : '';
-    return `<g data-tip="${tip}">${leader}<circle class="station" cx="${x}" cy="${lineY}" r="6"/>
-      <text class="lbl" x="${tx}" y="${ly}" text-anchor="${anchor}">${esc(s.name)}</text></g>`;
-  }).join('');
-
-  // focus (zoomed) band
-  const f = corridor.focus;
-  const fy = 210, fx0 = x0, fx1 = x1;
-  const FX = (mi) => fx0 + ((mi - f.from) / (f.to - f.from)) * (fx1 - fx0);
-  const laidMi = metrics.track.laid;
-  const pkgs = f.packages.map((p) => {
-    const a = FX(p.from) + (p.from === f.from ? 0 : 1.5), b = FX(p.to) - (p.to === f.to ? 0 : 1.5);
-    const pk = packages.packages.find((q) => q.name.endsWith(p.name.replace('CP ', 'Package ')));
-    const tip = `<strong>${esc(p.name)}</strong>${pk ? `${esc(pk.scope)}. ${esc(pk.contractor)}. ${esc(pk.statusLabel)}.` : ''}`;
-    return `<g class="sec" tabindex="0" data-tip="${esc(tip)}">
-      <rect class="hit" x="${a}" y="${fy - 20}" width="${b - a}" height="40"/>
-      <line x1="${a}" y1="${fy}" x2="${b}" y2="${fy}" stroke="var(--st-construction)" stroke-width="20"/>
-      <text class="lbl-muted" x="${(a + b) / 2}" y="${fy + 34}" text-anchor="middle">${esc(p.name)} · ${p.to - p.from} mi</text>
-    </g>`;
-  }).join('');
-  // track laid grows north from the southern railhead (Poplar Ave end)
-  const trackW = (laidMi / (f.to - f.from)) * (fx1 - fx0);
-  const track = laidMi > 0
-    ? `<line x1="${fx1 - trackW}" y1="${fy}" x2="${fx1}" y2="${fy}" stroke="var(--st-track)" stroke-width="20"/>`
-    : '';
-  const places = f.places.map((p) => {
-    const x = FX(p.mi);
-    const anchor = p.mi === f.from ? 'start' : p.mi === f.to ? 'end' : 'middle';
-    return `<line class="guide" x1="${x}" y1="${fy - 14}" x2="${x}" y2="${fy - 22}"/>
-      <text class="lbl-minor" x="${x}" y="${fy - 28}" text-anchor="${anchor}">${esc(p.name)}</text>`;
-  }).join('');
-  const railheadX = FX(280);
-  const railhead = `<g data-tip="${esc('<strong>Southern railhead (Wasco)</strong>Rail and equipment staging yard, completed Feb 2026. Track laying starts here.')}">
-      <path d="M${railheadX} ${fy + 12} l-6 10 h12 z" fill="var(--accent)"/>
-      <text class="mono" x="${railheadX}" y="${fy + 52}" text-anchor="middle">railhead</text></g>`;
-
-  const zoom = `<path class="zoom" d="M${X(f.from)} ${lineY + 8} L${X(f.to)} ${lineY + 8} L${fx1} ${fy - 44} L${fx0} ${fy - 44} Z"/>`;
-  const H = 280;
-  const legend = corridor.stages.map((s) => `<span><i style="background:${stageVar(s.id)}"></i>${esc(s.label)}</span>`).join('');
-
+function routeCard() {
   return `
   <section class="card" aria-labelledby="corr-h">
     <div class="card-head">
@@ -176,24 +97,8 @@ function corridorDiagram() {
       <span class="scroll-hint">Scroll sideways →</span>
     </div>
     ${gfx.profile()}
-    <h3 class="subhead">Schematic, with the 119 miles zoomed</h3>
-    <div class="scroll-x">
-      <svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="corr-desc">
-        <desc id="corr-desc">Schematic of the 494-mile Phase 1 route. San Francisco to San Jose shares Caltrain's electrified tracks. The 119 miles from Madera to Poplar Avenue are under construction, the Merced and Bakersfield extensions are in design and procurement, and all other sections are environmentally cleared but not funded. ${laidMi} miles of track have been laid.</desc>
-        ${zoom}
-        ${secs}
-        ${stns}
-        <text class="mono" x="${(X(f.from) + X(f.to)) / 2}" y="${lineY + 44}" text-anchor="middle">▼ zoomed below</text>
-        <text class="lbl" x="${fx0}" y="${fy - 52}" style="font-size:12px">${esc(f.label)}</text>
-        ${places}
-        ${pkgs}
-        ${track}
-        ${railhead}
-        <text class="lbl" x="${fx1}" y="${fy - 52}" text-anchor="end" style="font-size:12px;fill:var(--accent-text)">Track laid: ${laidMi} of ${f.to - f.from} mi</text>
-      </svg>
-    </div>
-    <p class="note">${esc(corridor.note)} Hover or tap a section for details. ${src(['oct29', 'nov12'])}</p>
-    ${gfx.structuresStrip()}
+    <h3 class="subhead">Where it is</h3>
+    ${gfx.caMap()}
   </section>`;
 }
 
@@ -272,25 +177,9 @@ function moneySection() {
   </section>`;
 }
 
-function igSection() {
-  const tag = { critical: 'Critical', serious: 'Serious', warning: 'Warning' };
-  const items = oig.findings.map((f) => `
-      <div class="finding ${f.tone}">
-        <h3><span class="tag">${tag[f.tone]}</span>${esc(f.headline)}</h3>
-        <p>${esc(f.detail)}</p>
-      </div>`).join('');
-  return `
-  <section class="card ig" aria-labelledby="ig-h">
-    <div class="card-head"><div><p class="eyebrow">Risks</p><h2 id="ig-h">${esc(oig.title)}</h2></div>${asOf(oig.asOf)}</div>
-    <p class="lede">${esc(oig.intro)}</p>
-    <div class="findings">${items}</div>
-    <p class="note">Summarized from the report; see the source for the full findings and the Authority's response. ${src(oig.sources)}</p>
-  </section>`;
-}
-
 function scheduleChart() {
-  const W = 760, H = 300, L = 44, R = 20, T = 18, B = 36;
-  const xmin = 2006, xmax = 2028, ymin = 2018, ymax = 2036;
+  const W = 760, H = 300, L = 44, R = 20, T = 26, B = 36;
+  const xmin = 2006, xmax = 2030, ymin = 2018, ymax = 2036;
   const X = (v) => L + ((v - xmin) / (xmax - xmin)) * (W - L - R);
   const Y = (v) => T + (1 - (v - ymin) / (ymax - ymin)) * (H - T - B);
   const pts = schedule.points;
@@ -299,21 +188,23 @@ function scheduleChart() {
   const xTicks = [2008, 2012, 2016, 2020, 2024, 2028];
   const grid = yTicks.map((y) => `<line class="gridline" x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}"/><text class="tick" x="${L - 8}" y="${Y(y) + 4}" text-anchor="end">${y}</text>`).join('');
   const xt = xTicks.map((x) => `<text class="tick" x="${X(x)}" y="${H - B + 18}" text-anchor="middle">${x}</text>`).join('');
-  const ref = '';
   const path = main.map((p, i) => `${i ? 'L' : 'M'}${X(p.planYear)} ${Y(p.service)}`).join(' ');
-  const ranges = main.filter((p) => p.serviceHigh).map((p) => `<line class="range" x1="${X(p.planYear)}" x2="${X(p.planYear)}" y1="${Y(p.service)}" y2="${Y(p.serviceHigh)}"/>`).join('');
   const label = (p) => p.serviceHigh ? `${p.service}–${p.serviceHigh}` : p.risk ? 'Sep 2034' : `${p.service}`;
+  // A plan that gave a range ("2030 to 2033") gets a bar from its earliest to its latest year.
+  const ranges = main.filter((p) => p.serviceHigh).map((p) => `<line class="range" x1="${X(p.planYear)}" x2="${X(p.planYear)}" y1="${Y(p.service)}" y2="${Y(p.serviceHigh)}"/>`).join('');
+  const latest = main[main.length - 1];
   const dots = pts.map((p) => {
     const tip = `<strong>${esc(p.plan)}</strong>First service: ${label(p)}<br>${esc(p.segment)}`;
-    // label selectively: ranges live in the tooltip/table; the latest plan and the risk case label to the left/right
-    const latest = p === main[main.length - 1];
-    const text = p.serviceHigh ? '' : p.risk
-      ? `<text class="vlabel" x="${X(p.planYear) - 10}" y="${Y(p.service) + 4}" text-anchor="end">${label(p)}, worst case</text>`
-      : `<text class="vlabel" x="${X(p.planYear) + (latest ? 10 : 0)}" y="${Y(p.service) + (latest ? 4 : -12)}" text-anchor="${latest ? 'start' : 'middle'}">${label(p)}</text>`;
+    const x = X(p.planYear);
+    let text;
+    if (p.risk) text = `<text class="vlabel" x="${x + 10}" y="${Y(p.service) + 4}">${label(p)}, worst case</text>`;
+    else if (p === latest) text = `<text class="vlabel" x="${x + 10}" y="${Y(p.service) + 4}">${label(p)}</text>`;
+    else if (p.serviceHigh) text = `<text class="vlabel" x="${x + 4}" y="${Y(p.service) + 20}">${p.service}–${String(p.serviceHigh).slice(2)}</text>`;
+    else text = `<text class="vlabel" x="${x}" y="${Y(p.service) - 12}" text-anchor="middle">${label(p)}</text>`;
     return `<g data-tip="${esc(tip)}" tabindex="0">
-      <circle class="hit" cx="${X(p.planYear)}" cy="${Y(p.service)}" r="14"/>
-      <circle class="pt${p.risk ? ' risk' : ''}" cx="${X(p.planYear)}" cy="${Y(p.service)}" r="5"/>
-      ${p.serviceHigh ? `<circle class="pt" cx="${X(p.planYear)}" cy="${Y(p.serviceHigh)}" r="4"/>` : ''}
+      <circle class="hit" cx="${x}" cy="${Y(p.service)}" r="14"/>
+      ${p.serviceHigh ? `<circle class="pt" cx="${x}" cy="${Y(p.serviceHigh)}" r="5"/>` : ''}
+      <circle class="pt${p.risk ? ' risk' : ''}" cx="${x}" cy="${Y(p.service)}" r="5"/>
       ${text}
     </g>`;
   }).join('');
@@ -322,19 +213,23 @@ function scheduleChart() {
   <section class="card" aria-labelledby="sched-h">
     <div class="card-head"><div><p class="eyebrow">Schedule</p><h2 id="sched-h">${esc(schedule.title)}</h2></div></div>
     <p class="lede">${esc(schedule.subtitle)}. Across 18 years of plans, the first passenger date has moved 13 years later.</p>
-    <div class="scroll-x">
+    <div class="legend sched-legend">
+      <span><svg viewBox="0 0 14 14"><circle class="k-pt" cx="7" cy="7" r="4.5"/></svg>Date the plan promised</span>
+      <span><svg viewBox="0 0 14 14"><line class="k-range" x1="7" x2="7" y1="1" y2="13"/></svg>Plan gave a range of years</span>
+      <span><svg viewBox="0 0 14 14"><circle class="k-risk" cx="7" cy="7" r="4.5"/></svg>Worst case in the Authority's risk analysis</span>
+    </div>
+    <div class="scroll-x fit end">
       <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Promised first-service year by plan year, rising from 2020 in the 2008 plan to 2033 in the 2026 plan.">
         ${grid}
         <line class="baseline" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
         ${xt}
         <text class="tick" x="${(W + L) / 2}" y="${H - 2}" text-anchor="middle">year the plan was published</text>
-        ${ref}
         ${ranges}
         <path class="series" d="${path}"/>
         ${dots}
       </svg>
     </div>
-    <p class="note">${esc(schedule.note)} Bars show a range; the hollow marker is the Inspector General's worst case.</p>
+    <p class="note">${esc(schedule.note)} The worst case is from the Inspector General's review of the 2026 plan. Hover or tap a point for the plan and segment.</p>
     <details class="table-view"><summary>Show as table</summary>
       <table class="data-table"><thead><tr><th>Plan</th><th class="num">First service</th><th>Segment</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>
     </details>
@@ -398,44 +293,35 @@ function media() {
 
 function sidebar() {
   const up = timeline.upcoming.map((m) => `<li class="${m.risk ? 'risk' : ''}"><span class="d">${esc(m.date)}</span><span class="l">${esc(m.label)}</span></li>`).join('');
-  const recent = timeline.recent.slice(0, 7).map((m) => `<li class="past"><span class="d">${fmtShort(m.date)}<br>${m.date.slice(0, 4)}</span><span class="l">${esc(m.label)} ${src(m.sources)}</span></li>`).join('');
-  const posts = feeds.bluesky.slice(0, 14).map((p) => {
-    const img = p.images[0]?.thumb || p.video?.thumb;
-    const text = p.text.replace(/\s+/g, ' ').trim();
-    return `<li>
-        <div class="meta"><span class="via">Bluesky</span><span>${fmtDate(p.date)}</span></div>
-        <div class="post${img ? '' : ' noimg'}"><div><div class="text">${esc(text)}</div><a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">View post →</a></div>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}</div>
-      </li>`;
-  });
-  const newsItems = feeds.news.map((n) => `<li>
+  // One feed: hand-checked milestones, news headlines and the Authority's Bluesky posts, newest first.
+  const items = [
+    ...timeline.recent.map((m) => ({ date: m.date, kind: 'milestone', html: `
+        <div class="meta"><span class="via">Milestone</span><span>${fmtDate(m.date)}</span></div>
+        <div class="milestone">${esc(m.label)} ${src(m.sources)}</div>` })),
+    ...feeds.news.map((n) => ({ date: n.date, kind: 'news', html: `
         <div class="meta"><span class="via">${esc(n.outlet || 'News')}</span><span>${fmtDate(n.date)}</span></div>
-        <a class="headline" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
-      </li>`);
-  const newsHtml = newsItems.length ? `
-    <section class="card" aria-labelledby="news-h">
-      <div class="card-head"><h2 class="eyebrow" id="news-h">In the news</h2></div>
-      <ul class="feed news">${newsItems.slice(0, 6).join('')}</ul>
-      ${newsItems.length > 6 ? `<details class="more-feed"><summary>Show more coverage</summary><ul class="feed news">${newsItems.slice(6).join('')}</ul></details>` : ''}
-      <p class="note">Headlines from Google News and outlets' own feeds, refreshed daily. Opinion pieces and aggregators appear alongside reporting; the headline links to the outlet.</p>
-    </section>` : '';
-  const feedHtml = posts.length ? `
-    <section class="card" aria-labelledby="feed-h">
-      <div class="card-head"><h2 class="eyebrow" id="feed-h">Updates from CHSRA</h2></div>
-      <ul class="feed">${posts.slice(0, 5).join('')}</ul>
-      ${posts.length > 5 ? `<details class="more-feed"><summary>Show more updates</summary><ul class="feed">${posts.slice(5).join('')}</ul></details>` : ''}
-    </section>` : '';
+        <a class="headline" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>` })),
+    ...feeds.bluesky.slice(0, 14).map((p) => {
+      const img = p.images[0]?.thumb || p.video?.thumb;
+      const text = p.text.replace(/\s+/g, ' ').trim();
+      return { date: p.date, kind: 'post', html: `
+        <div class="meta"><span class="via">CHSRA · Bluesky</span><span>${fmtDate(p.date)}</span></div>
+        <div class="post${img ? '' : ' noimg'}"><div><div class="text">${esc(text)}</div><a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">View post →</a></div>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}</div>` };
+    }),
+  ].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0))
+    .map((i) => `<li class="u-${i.kind}">${i.html}</li>`);
+  const SHOW = 8;
   return `
-    ${gfx.caMap()}
     <section class="card" aria-labelledby="up-h">
       <div class="card-head"><h2 class="eyebrow" id="up-h">Upcoming milestones</h2></div>
       <ul class="miles">${up}</ul>
     </section>
-    <section class="card" aria-labelledby="recent-h">
-      <div class="card-head"><h2 class="eyebrow" id="recent-h">Recently</h2></div>
-      <ul class="miles">${recent}</ul>
-    </section>
-    ${newsHtml}
-    ${feedHtml}`;
+    <section class="card" aria-labelledby="feed-h">
+      <div class="card-head"><h2 class="eyebrow" id="feed-h">Updates</h2></div>
+      <ul class="feed updates">${items.slice(0, SHOW).join('')}</ul>
+      ${items.length > SHOW ? `<details class="more-feed"><summary>Show more updates</summary><ul class="feed updates">${items.slice(SHOW).join('')}</ul></details>` : ''}
+      <p class="note">Milestones are checked by hand and link to their source. News headlines come from Google News and outlets' own feeds, and the Authority's posts from its Bluesky account; both refresh daily and are not edited, so opinion pieces and aggregators can appear.</p>
+    </section>`;
 }
 
 // ---------- page shell ----------
@@ -446,7 +332,8 @@ var nx=Math.min(x+14,innerWidth-r.width-8),ny=y+16;if(ny+r.height>innerHeight-8)
 function hide(){t.classList.remove('show');}
 document.addEventListener('pointermove',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else hide();});
 document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el){var r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.bottom);}});
-document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,{passive:true});})();`;
+document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,{passive:true});
+document.querySelectorAll('.scroll-x.end').forEach(function(s){s.scrollLeft=s.scrollWidth;});})();`;
 
 const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c4500f"/><path d="M5 20h22M5 24h22" stroke="#f3efe6" stroke-width="2" stroke-linecap="round"/><path d="M8 18c1-6 5-9 12-9 3 0 5 1 6 3l-3 6z" fill="#f3efe6"/><circle cx="21" cy="13" r="1.6" fill="#c4500f"/></svg>`;
 
@@ -494,15 +381,14 @@ function homePage() {
   <div class="layout">
     <div class="main-col">
       ${hero()}
-      ${corridorDiagram()}
+      ${media()}
+      ${routeCard()}
       ${gfx.layersCard()}
       ${checklist()}
       ${gfx.serviceCard()}
       ${moneySection()}
-      ${igSection()}
       ${scheduleChart()}
       ${packagesTable()}
-      ${media()}
     </div>
     <aside class="side-col" aria-label="Milestones and updates">
       ${sidebar()}
@@ -527,14 +413,14 @@ function aboutPage() {
     <h2>What we track</h2>
     <ul>
       <li><strong>Track laid</strong> is the headline number. Civil works (the bridges, viaducts and roadbed) are mostly done; laying rail is the next big phase and the clearest sign of progress over the next few years.</li>
-      <li><strong>Structures, guideway and jobs</strong> come from the Authority's construction updates. The structures strip lists every one of the 92 major structures the Authority counts, from its monthly Central Valley Status Report.</li>
+      <li><strong>Structures, guideway and jobs</strong> come from the Authority's construction updates. The panorama at the top marks every one of the 92 major structures the Authority counts, from its monthly Central Valley Status Report.</li>
       <li><strong>The route graphics</strong> (the elevation profile, the map, the cross-section) are drawn by hand from the Authority's environmental documents and fact sheets. They are schematic: elevations are exaggerated, alignments simplified, and tunnels placed approximately.</li>
       <li><strong>Money and risks</strong> come from the Authority's business plans, its independent Inspector General and the Legislative Analyst's Office. We summarize warnings as written and link to the original reports, including the Authority's responses.</li>
       <li><strong>Schedule history</strong> compares the first passenger-service date promised in each plan.</li>
     </ul>
 
     <h2>How it's updated</h2>
-    <p>The Authority's posts, photos and videos refresh automatically every day from its public Bluesky and YouTube accounts. The "In the news" list comes from Google News and from the high-speed rail feeds of Streetsblog California, KVPR and Fresnoland; the independent videos come from YouTube channels that follow the project. None of that is edited by hand, so expect the occasional opinion piece or aggregator. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The diagrams are drawn by hand and are schematic, not maps or engineering drawings.</p>
+    <p>The Authority's posts, photos and videos refresh automatically every day from its public Bluesky and YouTube accounts. The news headlines in the "Updates" list come from Google News and from the high-speed rail feeds of Streetsblog California, KVPR and Fresnoland; the independent videos come from YouTube channels that follow the project. None of that is edited by hand, so expect the occasional opinion piece or aggregator. Construction counts, costs and milestones are updated by hand from official releases and reports, usually monthly. Every figure shows an "as of" date and links to its source. The diagrams are drawn by hand and are schematic, not maps or engineering drawings.</p>
     <p>The full list of places we check, official and otherwise, is in <a href="${esc(site.repo)}/blob/main/docs/sources.md">docs/sources.md</a> in the repository.</p>
     <p>Spotted something out of date or wrong? <a href="${esc(site.repo)}/issues">Open an issue</a> with a link to the source.</p>
 

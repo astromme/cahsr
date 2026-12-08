@@ -1,4 +1,4 @@
-// Hand-drawn style graphics: route profile, California map, structures strip, system layers,
+// Hand-drawn style graphics: route profile, California map, system layers,
 // service card, money charts. Each function returns an HTML fragment. No dependencies.
 let ctx;
 export function init(c) { ctx = c; }
@@ -180,15 +180,14 @@ export function caMap() {
   const p2 = ['Sacramento', 'San Diego'].map((n) => { const [x, y] = pt(n); const side = M.labels[n] || 'start'; return `<g data-tip="${esc(`<strong>${n}</strong>Phase 2, not yet planned in detail`)}"><circle class="stn-p2" cx="${n1(x)}" cy="${n1(y)}" r="3"/><text class="lbl-p2" x="${n1(x + (side === 'end' ? -7 : 7))}" y="${n1(y + 4)}" text-anchor="${side}">${esc(n)}</text></g>`; }).join('');
 
   return `
-  <section class="card" aria-labelledby="map-h">
-    <div class="card-head"><h2 class="eyebrow" id="map-h">Where it is</h2></div>
+    <div class="camap-wrap">
     <svg class="camap" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-desc">
       <desc id="map-desc">Stylized map of California with the Phase 1 route from San Francisco through the Central Valley to Los Angeles and Anaheim, colored by construction stage, and dotted Phase 2 extensions to Sacramento and San Diego.</desc>
       ${outline}
       ${phase2}${secs}${stns}${p2}
     </svg>
-    <p class="note">Phase 1, 494 miles. Dotted: Phase 2 extensions to Sacramento and San Diego, with no funding or timeline. Hover for each section's status.</p>
-  </section>`;
+    </div>
+    <p class="note">Phase 1, 494 miles. Dotted: Phase 2 extensions to Sacramento and San Diego, with no funding or timeline. Hover or tap a section for its status.</p>`;
 }
 
 // ---------- 3. Layer by layer: guideway cross-section + system bars ----------
@@ -207,39 +206,47 @@ export function layersCard() {
     </div>`;
   }).join('');
 
-  // cross-section: numbers match the rows. Status classes colour each part.
+  // Cross-section, looking down the line. Numbered badges match the rows. Status classes
+  // colour each part: active = filled, pending = tinted with an outline, later = dashed outline.
   const st = Object.fromEntries(systems.layers.map((l) => [l.id, l.status]));
+  const A = 120, B = 200, G = 18;            // track centres, half gauge
+  const badge = (n, x, y) => `<g class="badge"><circle cx="${x}" cy="${y}" r="8.5"/><text x="${x}" y="${y + 3.6}" text-anchor="middle">${n}</text></g>`;
+  const rails = (c) => [c - G, c + G].map((x) => `<rect class="rail ${st.track}" x="${x - 2.5}" y="140" width="5" height="6" rx="1"/>`).join('');
+  const mast = (x, c, dir) => `
+        <line x1="${x}" x2="${x}" y1="160" y2="40"/>
+        <line x1="${x}" x2="${c + dir * 10}" y1="48" y2="48"/>
+        <line x1="${x}" x2="${c - dir * 16}" y1="62" y2="48"/>
+        <line x1="${c}" x2="${c}" y1="48" y2="74"/>
+        <line class="wire" x1="${c - 7}" x2="${c + 7}" y1="74" y2="74"/>`;
   const xs = `
-    <svg class="xsec" viewBox="0 0 300 230" role="img" aria-label="Cross-section of the high-speed rail guideway: an embankment carrying ballast, ties and two tracks, with overhead power poles and wire, a signals cabinet beside the line, and a train on top.">
-      <line class="ground" x1="0" x2="300" y1="196" y2="196"/>
-      <path class="part ${st.guideway}" d="M20 196 L78 150 L222 150 L280 196 Z"/>
-      <text class="pn" x="150" y="186" text-anchor="middle">1</text>
-      <rect class="part ${st.track}" x="86" y="138" width="128" height="12" rx="1"/>
-      ${[100, 123, 146, 169, 192].map((x) => `<rect class="tie ${st.track}" x="${x - 2}" y="134" width="4" height="4"/>`).join('')}
-      ${[104, 128, 172, 196].map((x) => `<rect class="railbar ${st.track}" x="${x - 2}" y="128" width="4" height="6"/>`).join('')}
-      <text class="pn" x="150" y="148" text-anchor="middle">2</text>
-      <g class="part-line ${st.power}">
-        <line x1="70" x2="70" y1="150" y2="40"/><line x1="230" x2="230" y1="150" y2="40"/>
-        <path d="M70 48 L116 52 M230 48 L184 52" /><path d="M70 60 L116 56 M230 60 L184 56"/>
-        <line x1="116" x2="116" y1="56" y2="70"/><line x1="184" x2="184" y1="56" y2="70"/>
-        <line class="wire" x1="116" x2="116" y1="70" y2="70"/>
+    <svg class="xsec" viewBox="0 0 330 222" role="img" aria-label="Cross-section of the high-speed rail line: an earth embankment (built), ballast, ties and two tracks on top (starting), overhead power masts and wires (not started), a signals and communications cabinet beside the line (not started), and a train drawing power from the wire (testing from 2030).">
+      <rect class="earth" x="0" y="200" width="330" height="22"/>
+      <line class="ground" x1="0" x2="330" y1="200" y2="200"/>
+      <path class="part ${st.guideway}" d="M22 200 L64 160 L256 160 L298 200 Z"/>
+      <path class="part ${st.track}" d="M80 160 L90 150 L230 150 L240 160 Z"/>
+      <rect class="tie ${st.track}" x="${A - 30}" y="146" width="60" height="4" rx="1"/>
+      <rect class="tie ${st.track}" x="${B - 30}" y="146" width="60" height="4" rx="1"/>
+      ${rails(A)}${rails(B)}
+      <g class="part-line ${st.power}">${mast(70, A, 1)}${mast(250, B, -1)}</g>
+      <g class="part-line ${st.signals}">
+        <rect x="302" y="176" width="20" height="24" rx="2"/>
+        <line x1="312" x2="312" y1="176" y2="154"/><path d="M306 158 L312 154 L318 158"/>
+        <line class="cable" x1="302" x2="252" y1="196" y2="168"/>
       </g>
-      <text class="pn" x="60" y="36" text-anchor="middle">3</text>
-      <g class="part-line ${st.signals}"><rect x="256" y="176" width="22" height="20" rx="2"/><line x1="256" x2="214" y1="186" y2="186" stroke-dasharray="3 3"/></g>
-      <text class="pn" x="267" y="172" text-anchor="middle">4</text>
-      <g class="part ${st.testing}">
-        <path class="train" d="M98 128 L98 96 Q98 86 110 84 L180 76 Q196 74 202 84 L202 128 Z"/>
-        <rect class="win" x="112" y="94" width="78" height="12" rx="3"/>
-        <path class="pant" d="M150 84 L158 70 L166 70" />
+      <g class="part ${st.testing} train">
+        <path class="body" d="M${A - 27} 134 L${A - 27} 114 Q${A - 26} 92 ${A - 8} 90 L${A + 8} 90 Q${A + 26} 92 ${A + 27} 114 L${A + 27} 134 Z"/>
+        <path class="win" d="M${A - 19} 110 Q${A - 17} 99 ${A - 6} 98 L${A + 6} 98 Q${A + 17} 99 ${A + 19} 110 Z"/>
+        <path class="bogie" d="M${A - 22} 134 L${A + 22} 134 L${A + 18} 139 L${A - 18} 139 Z"/>
+        <path class="pant" d="M${A - 8} 90 L${A} 80 L${A + 8} 90 M${A} 80 L${A} 75 M${A - 6} 75 L${A + 6} 75"/>
       </g>
-      <text class="pn" x="150" y="118" text-anchor="middle">5</text>
+      ${badge(1, 160, 182)}${badge(2, 160, 136)}${badge(3, 70, 26)}${badge(4, 312, 140)}${badge(5, A, 124)}
     </svg>`;
 
   return `
   <section class="card" aria-labelledby="layers-h">
     <div class="card-head"><div><p class="eyebrow">Layer by layer</p><h2 id="layers-h">What's built on the 119 miles</h2></div></div>
     <div class="layers">
-      <div class="xsec-wrap">${xs}<p class="small muted">Cross-section, not to scale. Filled parts are built or underway; outlined parts are still to come.</p></div>
+      <div class="xsec-wrap">${xs}<div class="legend xsec-key"><span><i class="k-built"></i>Built</span><span><i class="k-started"></i>Starting</span><span><i class="k-later"></i>Not started</span></div><p class="small muted">Cross-section, not to scale. The numbers match the list.</p></div>
       <div class="layer-rows">${rows}</div>
     </div>
     <p class="note">${esc(systems.note)}</p>
@@ -351,109 +358,59 @@ export function cashRunway() {
   const m = ctx.data.money;
   const c = m.cashflow;
   if (!c) return '';
-  const W = 760, H = 280, L = 48, R = 16, T = 20, B = 40;
+  const W = 640, H = 300, L = 46, R = 14, T = 18, B = 34;
+  const [spent, plan, avail] = c.series;
   const years = c.series.flatMap((s) => s.points.map((p) => p.year));
-  const xmin = Math.min(...years), xmax = Math.max(...years, c.marker?.year || 0);
+  const xmin = Math.floor(Math.min(...years)), xmax = Math.ceil(Math.max(...years));
   const ymax = Math.ceil(Math.max(...c.series.flatMap((s) => s.points.map((p) => p.value))) / 5) * 5;
   const X = (v) => L + ((v - xmin) / (xmax - xmin)) * (W - L - R);
   const Y = (v) => T + (1 - v / ymax) * (H - T - B);
-  const grid = [...Array(Math.floor(ymax / 5) + 1)].map((_, i) => i * 5).map((v) => `<line class="gridline" x1="${L}" x2="${W - R}" y1="${n1(Y(v))}" y2="${n1(Y(v))}"/><text class="tick" x="${L - 8}" y="${n1(Y(v) + 4)}" text-anchor="end">$${v}B</text>`).join('');
-  const xt = [...Array(xmax - xmin + 1)].map((_, i) => xmin + i).filter((y) => y % 2 === 0).map((y) => `<text class="tick" x="${n1(X(y))}" y="${H - B + 18}" text-anchor="middle">${y}</text>`).join('');
-  const series = c.series.map((s) => {
-    const pts = s.points.map((p) => [X(p.year), Y(p.value)]);
-    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${n1(p[0])} ${n1(p[1])}`).join(' ');
-    const dots = s.points.map((p) => `<g data-tip="${esc(`<strong>${s.label}, ${p.label || p.year}</strong>$${p.value}B${p.note ? '. ' + p.note : ''}`)}" tabindex="0"><circle class="hit" cx="${n1(X(p.year))}" cy="${n1(Y(p.value))}" r="12"/><circle class="pt" style="fill:${s.color}" cx="${n1(X(p.year))}" cy="${n1(Y(p.value))}" r="3.5"/></g>`).join('');
-    const last = pts[pts.length - 1];
-    return `<path class="series${s.dashed ? ' proj' : ''}" style="stroke:${s.color}" d="${d}"/>${dots}<text class="slabel" style="fill:${s.color}" x="${n1(last[0] + 8)}" y="${n1(last[1] + 4)}">${esc(s.label)}</text>`;
-  }).join('');
-  const mk = c.marker ? `<g data-tip="${esc(`<strong>${c.marker.label}</strong>${c.marker.detail}`)}" tabindex="0"><line class="ref" x1="${n1(X(c.marker.year))}" x2="${n1(X(c.marker.year))}" y1="${T}" y2="${H - B}" stroke-dasharray="4 4"/><text class="vlabel" x="${n1(X(c.marker.year) - 8)}" y="${T + 12}" text-anchor="end">${esc(c.marker.label)}</text></g>` : '';
+  const line = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'}${n1(X(p.year))} ${n1(Y(p.value))}`).join(' ');
+  const grid = [...Array(Math.floor(ymax / 10) + 1)].map((_, i) => i * 10).map((v) => `<line class="gridline" x1="${L}" x2="${W - R}" y1="${n1(Y(v))}" y2="${n1(Y(v))}"/><text class="tick" x="${L - 8}" y="${n1(Y(v) + 4)}" text-anchor="end">$${v}B</text>`).join('');
+  const xt = [...Array(xmax - xmin + 1)].map((_, i) => xmin + i).filter((y) => y % 4 === 2).map((y) => `<text class="tick" x="${n1(X(y))}" y="${H - B + 18}" text-anchor="middle">${y}</text>`).join('');
+  // invisible hover targets on each data point
+  const hits = c.series.map((s) => s.points.map((p) => `<g data-tip="${esc(`<strong>${s.legend || s.label}, ${p.label || p.year}</strong>$${p.value}B${p.note ? '. ' + p.note : ''}`)}" tabindex="0"><circle class="hit" cx="${n1(X(p.year))}" cy="${n1(Y(p.value))}" r="10"/></g>`).join('')).join('');
+
+  // where planned spending passes the money available
+  const at = (pts, x) => lerp(pts.map((p) => [p.year, p.value]), x);
+  let cross = null;
+  for (let x = plan.points[0].year; x <= plan.points[plan.points.length - 1].year; x += 0.01) {
+    if (at(plan.points, x) >= at(avail.points, x)) { cross = { x, v: at(plan.points, x) }; break; }
+  }
+  // money available: a shaded area under its line, from today on
+  const ap = avail.points;
+  const area = `<path class="avail-area" d="${line(ap)} L${n1(X(ap[ap.length - 1].year))} ${n1(Y(0))} L${n1(X(ap[0].year))} ${n1(Y(0))} Z"/>`;
+  // bracket: the gap today between spent and money available is the cash on hand
+  const now = spent.points[spent.points.length - 1], a0 = ap[0];
+  const bx = X(now.year) - 7;
+  const bracket = `<g class="bracket"><path d="M${n1(bx + 4)} ${n1(Y(a0.value))} h-4 V${n1(Y(now.value))} h4"/><text x="${n1(bx - 5)}" y="${n1((Y(a0.value) + Y(now.value)) / 2 + 4)}" text-anchor="end">$${(a0.value - now.value).toFixed(1)}B cash today</text></g>`;
+  const end = (s) => s.points[s.points.length - 1];
+  const mk = cross && c.marker ? `<g data-tip="${esc(`<strong>${c.marker.label}</strong>${c.marker.detail}`)}" tabindex="0">
+      <line class="ref" x1="${n1(X(cross.x))}" x2="${n1(X(cross.x))}" y1="${n1(Y(cross.v) - 8)}" y2="${T + 18}"/>
+      <text class="vlabel" x="${n1(X(cross.x) - 6)}" y="${T + 12}" text-anchor="end">${esc(c.marker.label)}</text>
+      <circle class="cross" cx="${n1(X(cross.x))}" cy="${n1(Y(cross.v))}" r="5.5"/></g>` : '';
+  const legend = `<div class="legend runway-legend">
+      <span><i class="k-spent"></i>${esc(spent.legend || spent.label)}</span>
+      <span><i class="k-plan"></i>${esc(plan.legend || plan.label)}</span>
+      <span><i class="k-avail"></i>${esc(avail.legend || avail.label)}</span></div>`;
   return `
     <h3 class="subhead">${esc(c.title)}</h3>
-    <div class="scroll-x">
+    <p class="small muted runway-lede">${esc(c.lede || '')}</p>
+    ${legend}
+    <div class="scroll-x fit end">
       <svg class="chart runway" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.aria)}">
-        ${grid}<line class="baseline" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${xt}${mk}${series}
+        ${grid}${area}<line class="baseline" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${xt}
+        <path class="series avail" d="${line(ap)}"/>
+        <path class="series" d="${line(spent.points)}"/>
+        <path class="series proj" d="${line(plan.points)}"/>
+        <circle class="now" cx="${n1(X(now.year))}" cy="${n1(Y(now.value))}" r="4"/>
+        <text class="slabel" x="${n1(X(now.year) + 8)}" y="${n1(Y(now.value) + 20)}">${esc(spent.label)}: $${now.value}B</text>
+        <text class="slabel plan" x="${n1(X(end(plan).year) - 4)}" y="${n1(Y(end(plan).value) - 10)}" text-anchor="end">${esc(plan.label)}</text>
+        <text class="slabel avail" x="${n1(X(end(avail).year) - 4)}" y="${n1(Y(end(avail).value) + 28)}" text-anchor="end">${esc(avail.label)}</text>
+        ${bracket}${mk}${hits}
       </svg>
     </div>
     <p class="note">${esc(c.note)} ${src(c.sources)}</p>`;
-}
-
-// ---------- 6. Structures strip: every major structure on the 119 miles ----------
-const GLYPH = {
-  viaduct: 'M-7 -2 h14 M-5 -2 v7 M0 -2 v7 M5 -2 v7',   // deck on legs
-  over: 'M-6 4 v-4 a6 5 0 0 1 12 0 v4',               // road arching over the rail
-  under: 'M-6 -4 v4 a6 5 0 0 0 12 0 v-4',             // road dipping under the rail
-  trench: 'M-7 -5 v9 h14 v-9',                        // open cut
-  other: 'M0 -6 l6 6 l-6 6 l-6 -6 z',
-};
-export function structuresStrip() {
-  const { structures, corridor } = ctx.data;
-  if (!structures) return '';
-  const S = structures.structures;
-  const f = corridor.focus;
-  const len = f.to - f.from;
-  const W = 1000, x0 = 24, x1 = 976, LINE = 96;
-  const X = (mi) => x0 + (mi / len) * (x1 - x0);
-  const LANE = 15, GW = 16;
-  const above = [], below = [], labels = [];
-  let maxUp = 0, maxDown = 0;
-  const glyphs = S.map((st) => {
-    const x = X(st.mi);
-    const up = st.type !== 'under';
-    const lane = placeRow(up ? above : below, x - GW / 2, x + GW / 2, 1);
-    if (up) maxUp = Math.max(maxUp, lane); else maxDown = Math.max(maxDown, lane);
-    const y = up ? LINE - 9 - lane * LANE : LINE + 9 + lane * LANE;
-    const when = st.status === 'complete' ? `Complete${st.done ? ', ' + st.done : ''}` : `Underway${st.expected ? ', expected ' + st.expected : ''}`;
-    const type = structures.types.find((t) => t.id === st.type)?.label || st.type;
-    const tip = `<strong>${esc(st.name)}</strong>${esc(type)}. ${esc(st.where)}.<br>${esc(when)}${st.ft ? ` · ${st.ft.toLocaleString()} ft` : ''} · ${esc(st.package)}${st.uncertain ? '<br>Status not yet confirmed by the Authority.' : ''}`;
-    const lm = st.landmark ? `<text class="lm" data-x="${n1(x)}" data-y="${n1(y - 10)}">${esc(st.name)}</text>` : '';
-    if (st.landmark) labels.push({ x, y: y - 9, name: st.name });
-    return `<g class="st ${esc(st.status)}" tabindex="0" data-tip="${esc(tip)}" transform="translate(${n1(x)} ${n1(y)})"><circle class="hit" r="9"/><path d="${GLYPH[st.type] || GLYPH.other}"/></g>`;
-  }).join('');
-
-  // landmark labels in rows above the strip, with leaders
-  const topY = LINE - 9 - (maxUp + 1) * LANE;
-  const rows = [];
-  const lms = labels.map((l) => {
-    const w = l.name.length * 6.3;
-    const anchor = l.x + w / 2 > x1 ? 'end' : l.x - w / 2 < x0 ? 'start' : 'middle';
-    const left = anchor === 'start' ? l.x : anchor === 'end' ? l.x - w : l.x - w / 2;
-    const row = placeRow(rows, left, left + w, 8);
-    const ly = topY - 6 - row * 14;
-    return `<line class="leader" x1="${n1(l.x)}" x2="${n1(l.x)}" y1="${n1(l.y)}" y2="${n1(ly + 3)}"/><text class="lm" x="${n1(l.x)}" y="${n1(ly)}" text-anchor="${anchor}">${esc(l.name)}</text>`;
-  }).join('');
-  const T = topY - 6 - rows.length * 14 - 6;
-
-  // places and packages along the bottom
-  const botY = LINE + 9 + (maxDown + 1) * LANE + 6;
-  const places = f.places.map((p) => {
-    const x = X(p.mi - f.from);
-    const anchor = p.mi === f.from ? 'start' : p.mi === f.to ? 'end' : 'middle';
-    return `<line class="guide" x1="${n1(x)}" x2="${n1(x)}" y1="${LINE - 4}" y2="${LINE + 4}"/><text class="place" x="${n1(x)}" y="${botY + 10}" text-anchor="${anchor}">${esc(p.name)}</text>`;
-  }).join('');
-  const pkgs = f.packages.map((p) => {
-    const a = X(p.from - f.from) + 1, b = X(p.to - f.from) - 1;
-    return `<line class="pkg" x1="${n1(a)}" x2="${n1(b)}" y1="${botY + 24}" y2="${botY + 24}"/><text class="pkg-lbl" x="${n1((a + b) / 2)}" y="${botY + 38}" text-anchor="middle">${esc(p.name)}</text>`;
-  }).join('');
-  const H = botY + 46;
-
-  const nC = S.filter((s) => s.status === 'complete').length, nU = S.filter((s) => s.status === 'underway').length;
-  const legend = structures.types.map((t) => `<span><svg class="st-key" viewBox="-9 -9 18 18"><path d="${GLYPH[t.id]}"/></svg>${esc(t.label)}</span>`).join('')
-    + `<span><i style="background:var(--st-track)"></i>Complete</span><span><i style="background:var(--accent)"></i>Underway</span>`;
-  const table = S.map((st) => `<tr><td>${esc(st.name)}${st.landmark ? '' : ''}</td><td>${esc(structures.types.find((t) => t.id === st.type)?.label || st.type)}</td><td class="num">${st.mi}</td><td>${esc(st.package)}</td><td><span class="pill ${st.status === 'complete' ? 'complete' : 'active'}">${st.status === 'complete' ? 'Complete' : 'Underway'}</span></td><td class="num">${st.status === 'complete' ? esc(st.done || '') : esc(st.expected || '')}</td></tr>`).join('');
-
-  return `
-    <h3 class="subhead">Every major structure: ${nC} of ${structures.total} complete, ${nU} underway</h3>
-    <div class="legend strip-legend">${legend}</div>
-    <div class="scroll-x">
-      <svg class="strip" viewBox="0 ${n1(T)} ${W} ${n1(H - T)}" role="img" aria-label="Track chart of the 119 miles with one symbol per structure: ${nC} complete and ${nU} underway, clustered around Fresno and Hanford.">
-        <line class="line" x1="${x0}" x2="${x1}" y1="${LINE}" y2="${LINE}"/>
-        ${places}${pkgs}${lms}${glyphs}
-      </svg>
-    </div>
-    <p class="note">${esc(structures.note)} The Authority's own headline was "${esc(structures.officialCount.display)} complete" on ${ctx.fmtDate('2026-11-12')}; our tally adds structures it has since announced. Hover or tap any symbol. ${src(structures.sources)}</p>
-    <details class="table-view"><summary>Show all ${S.length} as a table</summary>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Structure</th><th>Type</th><th class="num">Mile</th><th>Package</th><th>Status</th><th class="num">Date</th></tr></thead><tbody>${table}</tbody></table></div>
-    </details>`;
 }
 
 // ---------- 7. Hero: the 119 miles in their landscape ----------
